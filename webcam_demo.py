@@ -20,7 +20,7 @@ GREEN = (94, 197, 34)
 ORANGE = (11, 158, 245)
 RED = (68, 68, 239)
 
-TRIAGE_COLORS = {"T1": RED, "T2": ORANGE, "T3": GREEN}
+POSTURE_COLORS = {"LYING": (230, 190, 90), "SITTING": (220, 160, 200), "STANDING": (200, 200, 200)}
 
 SIDEBAR_W = 380
 HEADER_H = 70
@@ -29,15 +29,16 @@ MONO = cv2.FONT_HERSHEY_DUPLEX
 
 
 def classify_posture(x1, y1, x2, y2):
+    """Geometric estimate only; cannot establish mobility or clinical urgency."""
     w = max(x2 - x1, 1)
     h = max(y2 - y1, 1)
     ratio = h / w
     if ratio > 1.6:
-        return "T3"
+        return "STANDING"
     elif ratio >= 1.0:
-        return "T2"
+        return "SITTING"
     else:
-        return "T1"
+        return "LYING"
 
 
 def draw_badge(img, text, x, y, color, font_scale=0.42):
@@ -48,7 +49,7 @@ def draw_badge(img, text, x, y, color, font_scale=0.42):
     return tw + pad * 2
 
 
-def draw_triage_box(img, label, full_name, count, color, x, y, w, h):
+def draw_posture_box(img, label, full_name, count, color, x, y, w, h):
     # Tinted background fill (9% alpha — subtle card fill)
     overlay = img.copy()
     cv2.rectangle(overlay, (x, y), (x + w, y + h), color, -1)
@@ -68,16 +69,16 @@ def draw_triage_box(img, label, full_name, count, color, x, y, w, h):
 
 def render_sidebar(width, height, fps, counts, total_dets, frame_count):
     sb = np.full((height, width, 3), SIDEBAR_BG, dtype=np.uint8)
-    cv2.putText(sb, "TRIAGE STATUS", (20, 32), MONO, 0.6, WHITE, 1, cv2.LINE_AA)
+    cv2.putText(sb, "ESTIMATED POSTURE", (20, 32), MONO, 0.6, WHITE, 1, cv2.LINE_AA)
     box_y = 50
     box_h = 80
     gap = 14
     for label, name, color in [
-        ("T1", "IMMEDIATE", RED),
-        ("T2", "DELAYED", ORANGE),
-        ("T3", "AMBULATORY", GREEN),
+        ("LYING", "NOT A CLINICAL ASSESSMENT", POSTURE_COLORS["LYING"]),
+        ("SITTING", "NOT A CLINICAL ASSESSMENT", POSTURE_COLORS["SITTING"]),
+        ("STANDING", "NOT A CLINICAL ASSESSMENT", POSTURE_COLORS["STANDING"]),
     ]:
-        draw_triage_box(sb, label, name, counts[label], color, 20, box_y, width - 40, box_h)
+        draw_posture_box(sb, label, name, counts[label], color, 20, box_y, width - 40, box_h)
         box_y += box_h + gap
 
     perf_y = box_y + 30
@@ -143,7 +144,7 @@ def main():
             frame_count += 1
             results = model.predict(frame, conf=CONF_THRESHOLD)
 
-            counts = {"T1": 0, "T2": 0, "T3": 0}
+            counts = dict.fromkeys(POSTURE_COLORS, 0)
             total = 0
 
             if results and results[0].boxes is not None:
@@ -160,10 +161,10 @@ def main():
                     xyxy_v = boxes.xyxy[i]
                     xyxy = xyxy_v.tolist() if hasattr(xyxy_v, "tolist") else list(xyxy_v)
                     x1, y1, x2, y2 = [int(v) for v in xyxy]
-                    triage = classify_posture(x1, y1, x2, y2)
-                    counts[triage] += 1
+                    posture = classify_posture(x1, y1, x2, y2)
+                    counts[posture] += 1
                     total += 1
-                    color = TRIAGE_COLORS[triage]
+                    color = POSTURE_COLORS[posture]
 
                     # Body fill (28% alpha — visible but not overpowering)
                     overlay = frame.copy()
@@ -192,8 +193,8 @@ def main():
                     cv2.line(frame, (x2, y2), (x2, y2 - bracket_len), color, bt)
 
                     # Label pill — solid color background, white text (high contrast)
-                    label = f"{triage}  |  {conf:.2f}"
-                    (tw, th), _ = cv2.getTextSize(label, MONO, 0.85, 2)
+                    label = f"{posture} ? | person {conf:.2f}"
+                    (tw, th), _ = cv2.getTextSize(label, MONO, 0.50, 2)
                     pad_x, pad_y = 16, 11
                     pill_w = tw + pad_x * 2
                     pill_h = th + pad_y * 2
@@ -205,7 +206,7 @@ def main():
                     cv2.rectangle(frame, (pill_x1, pill_y1), (pill_x2, pill_y2), color, -1)
                     # White text on top
                     cv2.putText(frame, label, (pill_x1 + pad_x, pill_y2 - pad_y),
-                                MONO, 0.85, (255, 255, 255), 2, cv2.LINE_AA)
+                                MONO, 0.50, (255, 255, 255), 2, cv2.LINE_AA)
 
             now = time.time()
             dt = max(now - last_t, 1e-6)

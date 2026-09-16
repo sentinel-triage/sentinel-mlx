@@ -1,0 +1,23 @@
+{
+  "model": "work/public-data/bloodshotnet-nano.pt",
+  "size": 640,
+  "split": "val",
+  "rect": false,
+  "mAP50": 0.6177106069598992,
+  "mAP50_95": 0.44127958935447953,
+  "fixed_threshold": {
+    "images": 400,
+    "TP": 421,
+    "FP": 188,
+    "FN": 310,
+    "precision": 0.6912972085385879,
+    "recall": 0.5759233926128591,
+    "negative_images": 170,
+    "false_alarm_images": 13,
+    "negative_image_false_alarm_rate": 0.07647058823529412,
+    "confidence_threshold": 0.25,
+    "match_iou": 0.5,
+    "elapsed_seconds": 7.2274329662323,
+    "note": "Mac evaluation; not iPhone latency or clinical validation"
+  }
+}
