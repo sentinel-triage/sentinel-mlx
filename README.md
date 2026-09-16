@@ -93,7 +93,7 @@ continues uninterrupted.
 
 ## Architecture
 
-Single-file Python application. No services, no servers, no async, no IPC.
+Local Python application with an optional temporal tracking module. No services, no servers, no async, no IPC.
 
 | Component | Implementation |
 |---|---|
@@ -164,3 +164,15 @@ veteran. Domain framing and use-case validation.
 ## Public-data training pilot (September 2026)
 
 See [the measured results](docs/TRAINING_RESULT_PT.md). A local blood-detector fine-tune did not outperform its public source model; a separate compact Core ML prototype preserves the better baseline. This is not an injury-severity classifier.
+
+
+## Stepwise research deliveries
+
+- [Execution status and next stages (Portuguese)](docs/ROADMAP_EXECUTION_PT.md)
+- [Optional ByteTrack IDs and observed posture duration](docs/TEMPORAL_TRACKING_PT.md): install `requirements-tracking.txt`, then run `python webcam_demo.py --track`.
+- [Blood pilot weights and evidence](https://github.com/nomad-link-id/sentinel-mlx/releases/tag/blood-pilot-2026-09-16): experimental Core ML W8 export, approximately 2.7 MB. Physical iPhone validation is pending.
+
+Tracking has automated and simulated integration coverage; the live MLX camera
+pipeline still needs hardware verification. Posture duration does not determine
+clinical urgency. The optional Ultralytics dependency and blood model carry
+separate AGPL-3.0 licensing terms; see their documentation before redistribution.

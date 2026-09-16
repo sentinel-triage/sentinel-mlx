@@ -8,7 +8,7 @@ Prioridade de hardware confirmada: iPhone 16 Pro e 17 Pro.
 | Etapa | Status | Evidência / dependência |
 |---|---|---|
 | Entrega anterior: pesquisa pública e piloto de sangue | Concluída como experimento | [Relatório](TRAINING_RESULT_PT.md), `research/blood-pilot/`, pesos na release de pesquisa |
-| Fase 0: IDs e tempo observado com ByteTrack | Em implementação | Próxima entrega de engenharia |
+| Fase 0: IDs e tempo observado com ByteTrack | Implementado; testes simulados passaram | [Verificação e limites](TEMPORAL_TRACKING_PT.md); câmera física pendente |
 | Fase 0: pipeline de postura com dados proxy | Pendente | Escolher fonte e separar rótulos proxy de verdade anotada |
 | Fase 0: HRNet/ViTPose e baselines de postura | Pendente | Não há métricas produzidas ainda |
 | Preprint | Pendente de revisão dos autores | Corrigir discrepâncias entre texto, código e medições antes de submissão |
