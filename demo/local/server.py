@@ -1,0 +1,81 @@
+"""Loopback-only posture demo. Images stay in RAM; model files supplied locally."""
+import argparse
+import io
+import json
+from pathlib import Path
+import sys
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse
+from PIL import Image
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'training'/'posture'))
+from model import PostureNet, tensor_image
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--checkpoint', type=Path, required=True)
+    p.add_argument('--data', type=Path)
+    p.add_argument('--port', type=int, default=8765)
+    a = p.parse_args()
+    torch.set_num_threads(2)
+    net = PostureNet().eval()
+    net.load_state_dict(torch.load(a.checkpoint, map_location='cpu', weights_only=True)['state_dict'])
+    lock = threading.Lock()
+    samples = []
+    if a.data:
+        manifest = json.loads((a.data/'manifest.json').read_text())
+        for c in range(4):
+            rows = [r for r in manifest['samples'] if r['split']=='test' and r['class_id']==c][:3]
+            for row in rows:
+                samples.append({'path': a.data/row['crop'], 'label': c})
+    html = Path(__file__).with_name('index.html').read_bytes()
+    class Handler(BaseHTTPRequestHandler):
+        def reply(self, code, data, mime='application/json'):
+            self.send_response(code)
+            self.send_header('Content-Type', mime)
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('X-Content-Type-Options', 'nosniff')
+            self.end_headers(); self.wfile.write(data)
+        def do_GET(self):
+            path = urlparse(self.path).path
+            if path == '/': return self.reply(200, html, 'text/html; charset=utf-8')
+            if path == '/health': return self.reply(200, b'{"ready":true,"backend":"PyTorch CPU","parameters":1001380}')
+            if path == '/samples':
+                return self.reply(200,json.dumps([{'id':i,'label':r['label']} for i,r in enumerate(samples)]).encode())
+            if path.startswith('/sample/'):
+                try:
+                    i=int(path.rsplit('/',1)[1]); assert 0<=i<len(samples)
+                    return self.reply(200,samples[i]['path'].read_bytes(),'image/jpeg')
+                except (ValueError, AssertionError): pass
+            self.reply(404,b'{"error":"Not found"}')
+        def do_POST(self):
+            if self.path != '/predict': return self.reply(404,b'{"error":"Not found"}')
+            # Only requests from this local page; no cross-origin inference.
+            origin = self.headers.get('Origin')
+            if origin and origin not in [f'http://localhost:{a.port}', f'http://127.0.0.1:{a.port}']:
+                return self.reply(403,b'{"error":"Origin not allowed"}')
+            try:
+                length=int(self.headers.get('Content-Length',0))
+                if not 0 < length <= 12*1024*1024: raise ValueError('Imagem muito grande (limite: 12 MB).')
+                raw=self.rfile.read(length)
+                with Image.open(io.BytesIO(raw)) as opened:
+                    if opened.width*opened.height > 24_000_000: raise ValueError('Use uma imagem com menos de 24 megapixels.')
+                    image=opened.convert('RGB')
+                inputs=tensor_image(image).unsqueeze(0)
+                start=time.perf_counter()
+                with lock,torch.inference_mode(): scores=net(inputs).softmax(1)[0].tolist()
+                self.reply(200,json.dumps({'scores':scores,'milliseconds':(time.perf_counter()-start)*1000}).encode())
+            except (ValueError,OSError,Image.DecompressionBombError) as e:
+                self.reply(400,json.dumps({'error':str(e)}).encode())
+        def log_message(self, format, *args): pass
+    server=ThreadingHTTPServer(('127.0.0.1',a.port),Handler)
+    print(f'SENTINEL ready: http://localhost:{a.port}',flush=True)
+    server.serve_forever()
+
+
+if __name__=='__main__':main()
