@@ -15,12 +15,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'training'/'posture')
 from model import PostureNet, tensor_image
 
 
+def detect_blood(model, image):
+    """Run on the full frame: blood need not overlap a detected person."""
+    result = model.predict(image, imgsz=640, conf=.25, iou=.7, rect=False,
+                           max_det=300, device='cpu', verbose=False, save=False)[0]
+    return [{'box': [float(v) for v in box], 'confidence': float(score)}
+            for box, score in zip(result.boxes.xyxy.tolist(), result.boxes.conf.tolist())]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--data', type=Path)
     p.add_argument('--port', type=int, default=8765)
     p.add_argument('--detector', type=Path)
+    p.add_argument('--blood', type=Path, help='Public BloodshotNet reference checkpoint')
     a = p.parse_args()
     torch.set_num_threads(2)
     net = PostureNet().eval()
@@ -29,6 +38,12 @@ def main():
     if a.detector:
         from ultralytics import YOLO
         detector = YOLO(str(a.detector))
+    blood_model = None
+    if a.blood:
+        from ultralytics import YOLO
+        blood_model = YOLO(str(a.blood))
+        if len(blood_model.names) != 1 or 'blood' not in str(blood_model.names).lower():
+            raise ValueError('Expected the single-class blood detector checkpoint.')
     lock = threading.Lock()
     samples = []
     if a.data:
@@ -51,7 +66,7 @@ def main():
             path = urlparse(self.path).path
             if path in ['/', '/live']: return self.reply(200, Path(__file__).with_name('live.html').read_bytes(), 'text/html; charset=utf-8')
             if path == '/photos': return self.reply(200, Path(__file__).with_name('index.html').read_bytes(), 'text/html; charset=utf-8')
-            if path == '/health': return self.reply(200, b'{"ready":true,"backend":"PyTorch CPU","parameters":1001380}')
+            if path == '/health': return self.reply(200, json.dumps({'ready':True,'backend':'PyTorch CPU','parameters':1001380,'blood_enabled':blood_model is not None,'blood_threshold':.25}).encode())
             if path == '/samples':
                 return self.reply(200,json.dumps([{'id':i,'label':r['label']} for i,r in enumerate(samples)]).encode())
             if path.startswith('/sample/'):
@@ -77,6 +92,7 @@ def main():
                     if detector is None: raise ValueError('Person detector unavailable.')
                     start=time.perf_counter()
                     persons=[]
+                    blood=[]
                     with lock,torch.inference_mode():
                         result=detector.predict(image,imgsz=480,classes=[0],conf=.35,max_det=12,device='cpu',verbose=False)[0]
                         for coords, confidence in zip(result.boxes.xyxy.tolist(),result.boxes.conf.tolist()):
@@ -87,7 +103,9 @@ def main():
                             crop=image.crop(box)
                             scores=net(tensor_image(crop).unsqueeze(0)).softmax(1)[0].tolist()
                             persons.append({'box':box,'scores':scores,'person_confidence':confidence})
-                    return self.reply(200,json.dumps({'persons':persons,'milliseconds':(time.perf_counter()-start)*1000,'width':image.width,'height':image.height}).encode())
+                        if blood_model is not None:
+                            blood = detect_blood(blood_model, image)
+                    return self.reply(200,json.dumps({'persons':persons,'blood':blood,'blood_enabled':blood_model is not None,'milliseconds':(time.perf_counter()-start)*1000,'width':image.width,'height':image.height}).encode())
                 inputs=tensor_image(image).unsqueeze(0)
                 start=time.perf_counter()
                 with lock,torch.inference_mode(): scores=net(inputs).softmax(1)[0].tolist()
