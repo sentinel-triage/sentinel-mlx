@@ -70,3 +70,14 @@ posture labels and colors remain. The blood chip appears only when the current
 frame has detections, and clears on stop/error; absence of the chip does not
 establish absence of blood. Verified at 393×852, with live inference, options
 open/close and Start→Stop→Start state transitions.
+
+### Portrait and landscape
+
+Portrait keeps the camera control below the feed. Phone landscape uses a compact
+header and a right-hand control rail, leaving the remaining area for the camera.
+Options becomes a side sheet in landscape. Safe-area insets accommodate device
+edges; camera images retain their aspect ratio without clipping detections.
+Browser checks passed at 393×852, 852×393 and 667×375 with no page overflow.
+Live analysis continued across portrait/landscape viewport changes; Options
+opened/closed in landscape. This is browser layout verification, not physical
+rotation testing on iPhone hardware.
