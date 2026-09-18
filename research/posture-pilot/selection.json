@@ -1,0 +1,62 @@
+{
+  "status": "frozen before test",
+  "selected": "posture-fp32.mlpackage",
+  "criterion": "<=1 percentage point loss in macro F1 and each class recall versus FP32/PyTorch, choose smallest passing",
+  "candidates": {
+    "fp16": {
+      "bytes": 2104879,
+      "macro_f1_drop": 0.011605793333245407,
+      "recall_drop": {
+        "lying": 0.0,
+        "sitting": 0.03199999999999992,
+        "standing": -0.01200000000000001,
+        "other": 0.02400000000000002
+      },
+      "passed": false
+    },
+    "w8": {
+      "bytes": 1154821,
+      "macro_f1_drop": 0.022421473650858448,
+      "recall_drop": {
+        "lying": 0.016000000000000014,
+        "sitting": 0.05599999999999994,
+        "standing": -0.008000000000000007,
+        "other": 0.02400000000000002
+      },
+      "passed": false
+    },
+    "w4": {
+      "bytes": 641132,
+      "macro_f1_drop": 0.5064473907201139,
+      "recall_drop": {
+        "lying": 0.01200000000000001,
+        "sitting": 0.712,
+        "standing": 0.32799999999999996,
+        "other": 0.632
+      },
+      "passed": false
+    },
+    "linear8-fp32": {
+      "bytes": 1186355,
+      "macro_f1_drop": 0.00802388966330625,
+      "recall_drop": {
+        "lying": 0.0040000000000000036,
+        "sitting": 0.01200000000000001,
+        "standing": 0.007999999999999896,
+        "other": 0.008000000000000007
+      },
+      "passed": false
+    },
+    "fp32": {
+      "bytes": 4084749,
+      "macro_f1_drop": 0.0,
+      "recall_drop": {
+        "lying": 0.0,
+        "sitting": 0.0,
+        "standing": 0.0,
+        "other": 0.0
+      },
+      "passed": true
+    }
+  }
+}

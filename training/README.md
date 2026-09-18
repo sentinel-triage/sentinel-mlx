@@ -2,9 +2,10 @@
 
 ## Estado
 
-Pipeline inicial, sem treinamento executado e sem pesos novos. Não há base
-anotada disponível. A auditoria tem testes locais; treinamento e exportação
-precisam de ambiente ML e dados reais para validação de ponta a ponta.
+O piloto de sangue foi executado; veja `docs/TRAINING_RESULT_PT.md`. O piloto
+separado de postura está em `training/posture/`, com evidências em
+`research/posture-pilot/`. O pipeline genérico abaixo continua destinado a caixas
+de detecção; não é o classificador de recortes de postura.
 
 ## Estratégia de precisão e leveza
 
@@ -89,8 +90,7 @@ condição. Isso não é limiar clínico nem aprovação operacional. Incerteza 
 classes raras impedem concluir equivalência. Repetir finalistas com múltiplas seeds.
 
 No aparelho: latência p50/p95 captura→tela, FPS por 30 minutos, pico de memória,
-bateria e aquecimento. Usar 16 Pro como referência mínima. FP16/INT8 ainda não
-foram exportados nem comparados. NMS-free exige decodificador apropriado no app.
+bateria e aquecimento. Usar 16 Pro como referência mínima. Exportações e comparações dos pilotos estão nos respectivos relatórios. NMS-free exige decodificador apropriado no app.
 
 Fontes: https://docs.ultralytics.com/modes/train/ e
 https://docs.ultralytics.com/integrations/coreml/
