@@ -20,10 +20,15 @@ def main():
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--data', type=Path)
     p.add_argument('--port', type=int, default=8765)
+    p.add_argument('--detector', type=Path)
     a = p.parse_args()
     torch.set_num_threads(2)
     net = PostureNet().eval()
     net.load_state_dict(torch.load(a.checkpoint, map_location='cpu', weights_only=True)['state_dict'])
+    detector = None
+    if a.detector:
+        from ultralytics import YOLO
+        detector = YOLO(str(a.detector))
     lock = threading.Lock()
     samples = []
     if a.data:
@@ -33,6 +38,7 @@ def main():
             for row in rows:
                 samples.append({'path': a.data/row['crop'], 'label': c})
     html = Path(__file__).with_name('index.html').read_bytes()
+    live_html = Path(__file__).with_name('live.html').read_bytes()
     class Handler(BaseHTTPRequestHandler):
         def reply(self, code, data, mime='application/json'):
             self.send_response(code)
@@ -43,7 +49,8 @@ def main():
             self.end_headers(); self.wfile.write(data)
         def do_GET(self):
             path = urlparse(self.path).path
-            if path == '/': return self.reply(200, html, 'text/html; charset=utf-8')
+            if path in ['/', '/live']: return self.reply(200, Path(__file__).with_name('live.html').read_bytes(), 'text/html; charset=utf-8')
+            if path == '/photos': return self.reply(200, Path(__file__).with_name('index.html').read_bytes(), 'text/html; charset=utf-8')
             if path == '/health': return self.reply(200, b'{"ready":true,"backend":"PyTorch CPU","parameters":1001380}')
             if path == '/samples':
                 return self.reply(200,json.dumps([{'id':i,'label':r['label']} for i,r in enumerate(samples)]).encode())
@@ -54,18 +61,33 @@ def main():
                 except (ValueError, AssertionError): pass
             self.reply(404,b'{"error":"Not found"}')
         def do_POST(self):
-            if self.path != '/predict': return self.reply(404,b'{"error":"Not found"}')
+            if self.path not in ['/predict', '/live-predict']: return self.reply(404,b'{"error":"Not found"}')
             # Only requests from this local page; no cross-origin inference.
             origin = self.headers.get('Origin')
             if origin and origin not in [f'http://localhost:{a.port}', f'http://127.0.0.1:{a.port}']:
                 return self.reply(403,b'{"error":"Origin not allowed"}')
             try:
                 length=int(self.headers.get('Content-Length',0))
-                if not 0 < length <= 12*1024*1024: raise ValueError('Imagem muito grande (limite: 12 MB).')
+                if not 0 < length <= 12*1024*1024: raise ValueError('Image too large (limit: 12 MB).')
                 raw=self.rfile.read(length)
                 with Image.open(io.BytesIO(raw)) as opened:
-                    if opened.width*opened.height > 24_000_000: raise ValueError('Use uma imagem com menos de 24 megapixels.')
+                    if opened.width*opened.height > 24_000_000: raise ValueError('Use an image under 24 megapixels.')
                     image=opened.convert('RGB')
+                if self.path == '/live-predict':
+                    if detector is None: raise ValueError('Person detector unavailable.')
+                    start=time.perf_counter()
+                    persons=[]
+                    with lock,torch.inference_mode():
+                        result=detector.predict(image,imgsz=480,classes=[0],conf=.35,max_det=12,device='cpu',verbose=False)[0]
+                        for coords, confidence in zip(result.boxes.xyxy.tolist(),result.boxes.conf.tolist()):
+                            import math
+                            x1,y1,x2,y2=coords
+                            box=[max(0,math.floor(x1)),max(0,math.floor(y1)),min(image.width,math.ceil(x2)),min(image.height,math.ceil(y2))]
+                            if box[2]<=box[0] or box[3]<=box[1]: continue
+                            crop=image.crop(box)
+                            scores=net(tensor_image(crop).unsqueeze(0)).softmax(1)[0].tolist()
+                            persons.append({'box':box,'scores':scores,'person_confidence':confidence})
+                    return self.reply(200,json.dumps({'persons':persons,'milliseconds':(time.perf_counter()-start)*1000,'width':image.width,'height':image.height}).encode())
                 inputs=tensor_image(image).unsqueeze(0)
                 start=time.perf_counter()
                 with lock,torch.inference_mode(): scores=net(inputs).softmax(1)[0].tolist()
