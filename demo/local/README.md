@@ -60,3 +60,13 @@ horizontal/vertical page overflow and all main controls remain visible, 50px tal
 Checked bottom-sheet open/close and score toggle, camera start/stop with metric
 reset, and live inference. This is a web UI preview running on the Mac; it is not
 a native iOS build or a physical iPhone performance/accessibility validation.
+
+### Minimal camera revision
+
+The default view now shows only the camera, live/off status, person count and
+one Start/Stop control. Options holds overlay settings, color key, detailed
+counts, timing, full screen and operating notes. Model scores default to hidden;
+posture labels and colors remain. The blood chip appears only when the current
+frame has detections, and clears on stop/error; absence of the chip does not
+establish absence of blood. Verified at 393×852, with live inference, options
+open/close and Start→Stop→Start state transitions.
