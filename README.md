@@ -176,3 +176,7 @@ Tracking has automated and simulated integration coverage; the live MLX camera
 pipeline still needs hardware verification. Posture duration does not determine
 clinical urgency. The optional Ultralytics dependency and blood model carry
 separate AGPL-3.0 licensing terms; see their documentation before redistribution.
+
+## Posture training pilot (September 2026)
+
+[Measured results](docs/POSTURE_RESULT_EN.md): a 1.00M-parameter MobileNet crop baseline achieved 76.18% macro F1 on 1,200 held-out POLAR crops. The selected Core ML FP32 export is 4.08 MB; smaller tested exports lost too much accuracy. This proxy experiment is not integrated into the live demo and does not establish disaster or iPhone performance.
