@@ -40,3 +40,23 @@ Integration smoke check: `/health` reported blood enabled; held-out local fixtur
 022406, 022423 and 022426 each returned one blood box with zero person boxes,
 confirming detection is independent of people. A blank white frame returned zero
 blood/person boxes. These four checks verify integration, not general accuracy.
+
+## iPhone-first field UI
+
+The live route uses a phone-width app layout (up to 480 CSS px), a flexible camera
+viewport, safe-area insets, 50px primary touch controls anchored at the bottom,
+and a modal bottom sheet for display layers. People/posture counts show current
+frame observations; blood uses a separate card. Colors continue to mean posture,
+not clinical triage. Desktop previews retain the phone layout.
+
+Settings control posture boxes, blood boxes and score visibility without stopping
+inference. Full screen expands the feed and includes a Return to app control.
+Stop clears images and metrics. A failed/timed-out inference clears stale results
+and visibly reconnects; requests have an 8-second timeout. Camera opening can be
+cancelled using Stop, and streams that finish opening after cancellation close.
+
+Browser verification: portrait 393×852 and 375×667; the smaller viewport has no
+horizontal/vertical page overflow and all main controls remain visible, 50px tall.
+Checked bottom-sheet open/close and score toggle, camera start/stop with metric
+reset, and live inference. This is a web UI preview running on the Mac; it is not
+a native iOS build or a physical iPhone performance/accessibility validation.
