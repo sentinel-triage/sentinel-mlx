@@ -92,3 +92,7 @@ device test or evidence of detection accuracy.
 Mac smoke check: class argmax agreed for 20/20 balanced POLAR validation crops
 and 20/20 blood images passed through the posture input path. Maximum probability
 drift was 0.02356 and 0.02720 respectively; this is not full-set numerical parity.
+
+CI attempt on 2026-09-30 did not start: GitHub reported recent account payment
+failure or spending-limit restriction. No source compilation failure or success
+can be inferred from that run. See `research/ios-preview/verification.json`.

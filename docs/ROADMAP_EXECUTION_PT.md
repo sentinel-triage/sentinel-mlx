@@ -14,7 +14,7 @@ Prioridade de hardware confirmada: iPhone 16 Pro e 17 Pro.
 | Preprint | Pendente de revisão dos autores | Corrigir discrepâncias entre texto, código e medições antes de submissão |
 | Fase 1: dataset de simulação | Pendente | Coleta, permissões e revisão institucional aplicável |
 | Fase 2: SENTINEL-Net e ablações | Pendente | Dados de postura e hipóteses testáveis |
-| Fase 3: iPhone | Fonte do app SwiftUI implementada; compilação iOS e teste físico pendentes | Sangue W8 + postura FP32; núcleo Swift testado no Mac; não há FPS de iPhone medido |
+| Fase 3: iPhone | Fonte do app SwiftUI implementada; compilação iOS bloqueada na conta GitHub; teste físico adiado | Sangue W8 + postura FP32; núcleo Swift testado no Mac; não há FPS de iPhone medido |
 | Fases 4–5: estudo e manuscrito | Pendentes | Participantes, protocolo, resultados reais |
 
 ## Como interpretar o roadmap
@@ -50,7 +50,7 @@ móvel selecionado é essa referência compactada, como registrado no relatório
 - **Cicatrizes:** sem base adequada verificada e sem modelo treinado.
 - **iPhone:** código nativo em `ios/`, modelos fixados por hash e CI de compilação
   preparado. Conversão de pixels, geometria e inferência verificadas no Mac;
-  build iOS e aceitação em aparelho são etapas distintas.
+  build iOS bloqueado por cobrança/limite do GitHub Actions. Aceitação em aparelho foi adiada.
 - **Coleta e estudo:** protocolo e esquema de anotação em `research/field-protocol/`.
   Nenhum dado de campo, parecer institucional ou estudo foi inventado.
 - **Testes reais:** adiados por orientação expressa da Lexi. As fases que dependem
@@ -59,3 +59,7 @@ móvel selecionado é essa referência compactada, como registrado no relatório
 O roadmap inteiro ainda não está concluído. Arquitetura compartilhada, comparação
 HRNet/ViTPose, ablações, base de trauma/cicatrizes, estudo e manuscrito dependem
 respectivamente de experimentos adicionais e das etapas de dados/validação.
+
+- **Robustez artificial:** avaliação pareada em 100 imagens detectou queda de recall
+  com desfoque. [Resultados](BLOOD_STRESS_EN.md); não é validação de desastre.
+- **Release de feridas:** https://github.com/nomad-link-id/sentinel-mlx/releases/tag/wound-pilot-2026-09-30

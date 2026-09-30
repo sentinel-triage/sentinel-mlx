@@ -55,7 +55,9 @@ final class CameraController: NSObject, ObservableObject, AVCaptureVideoDataOutp
                         self.session.startRunning()
                         DispatchQueue.main.async {
                             guard self.generation == token else {
-                                self.queue.async { self.session.stopRunning() }; return
+                                self.queue.async {
+                                    if self.activeGeneration == token { self.session.stopRunning() }
+                                }; return
                             }
                             self.busy = false; self.running = true; self.message = "Analyzing"
                         }
