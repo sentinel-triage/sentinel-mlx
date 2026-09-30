@@ -1,0 +1,32 @@
+{
+  "fp32": {
+    "images": 199,
+    "mean_dice": 0.6469736695289612,
+    "mean_iou": 0.5183137059211731,
+    "pixel_precision": 0.7445737719535828,
+    "pixel_recall": 0.6482197642326355,
+    "threshold": 0.5,
+    "empty_mask_convention": "Both empty => Dice/IoU=1",
+    "bytes": 77474,
+    "max_probability_difference": 3.713369369506836e-05,
+    "binary_pixel_agreement": 1.0,
+    "mac_coreml_prediction_ms_p50": 1.3654580106958747,
+    "mac_coreml_prediction_ms_p99": 3.573849330423403,
+    "timing_scope": "Mac CPU predict only; no preprocessing, camera or iPhone timing"
+  },
+  "fp16": {
+    "images": 199,
+    "mean_dice": 0.6467298865318298,
+    "mean_iou": 0.5184176564216614,
+    "pixel_precision": 0.7471612095832825,
+    "pixel_recall": 0.644364058971405,
+    "threshold": 0.5,
+    "empty_mask_convention": "Both empty => Dice/IoU=1",
+    "bytes": 52559,
+    "max_probability_difference": 0.25081002712249756,
+    "binary_pixel_agreement": 0.9997917413711548,
+    "mac_coreml_prediction_ms_p50": 0.9489590302109718,
+    "mac_coreml_prediction_ms_p99": 1.7149338393937832,
+    "timing_scope": "Mac CPU predict only; no preprocessing, camera or iPhone timing"
+  }
+}

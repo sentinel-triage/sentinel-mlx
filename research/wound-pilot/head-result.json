@@ -1,0 +1,20 @@
+{
+  "best_validation_dice": 0.5865378975868225,
+  "parameters": 13977,
+  "trainable_parameters": 3489,
+  "elapsed_seconds": 90.67251515388489,
+  "arguments": {
+    "data": "../public-data/fuseg",
+    "out": "../wounds/run-v1",
+    "epochs": "12",
+    "threads": "1"
+  },
+  "test_status": "No independent test evaluated; validation used for model selection.",
+  "checkpoint_sha256": "bc5ab3704d1ed4e4e23e349f356d90728a5f4f3d8e633e57e6e8b35d8f42004b",
+  "limitations": [
+    "Original train/validation split retained; no test labels obtained.",
+    "Patient identifiers not available; patient independence not established.",
+    "Chronic foot ulcers are not acute trauma or healed cutaneous scars.",
+    "Public research challenge; commercial redistribution permission not established."
+  ]
+}

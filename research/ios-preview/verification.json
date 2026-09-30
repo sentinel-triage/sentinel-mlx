@@ -1,0 +1,10 @@
+{
+  "date": "2026-09-29",
+  "shared_core": "Compiled with Apple Swift 6.3.3 on macOS",
+  "standalone_checks": "PASS: landscape restoration, padding-only and NaN rejection, NMS, Vision origin, RGB and raster row order",
+  "xctest_local": "Unavailable in this Command Line Tools installation; full Xcode needed",
+  "ios_build": "Pending CI / full Xcode; not claimed compiled",
+  "device_tests": "Deferred by user; none performed",
+  "models": "Pinned archive SHA-256 verified; native Core ML predictions executed on Mac",
+  "person_detector": "Apple Vision differs from web YOLO; end-to-end performance unmeasured"
+}

@@ -41,3 +41,10 @@ runs/
 evaluations/
 train-env/
 exports/
+
+# Native build products and downloaded models
+ios/Models/
+ios/.downloads/
+ios/SentinelCore/.build/
+ios/Sentinel.xcodeproj/
+ios/Sentinel/Info.plist

@@ -1,6 +1,6 @@
 # Execução por etapas — SENTINEL
 
-Atualizado em 18/09/2026. Documento de referência: roadmap fornecido pela Lexi.
+Atualizado em 30/09/2026. Documento de referência: roadmap fornecido pela Lexi.
 Prioridade de hardware confirmada: iPhone 16 Pro e 17 Pro.
 
 ## Entregas e próximos passos
@@ -14,7 +14,7 @@ Prioridade de hardware confirmada: iPhone 16 Pro e 17 Pro.
 | Preprint | Pendente de revisão dos autores | Corrigir discrepâncias entre texto, código e medições antes de submissão |
 | Fase 1: dataset de simulação | Pendente | Coleta, permissões e revisão institucional aplicável |
 | Fase 2: SENTINEL-Net e ablações | Pendente | Dados de postura e hipóteses testáveis |
-| Fase 3: iPhone | Exportação de sangue feita; app e teste físico pendentes | Core ML W8; não há FPS de iPhone medido |
+| Fase 3: iPhone | Fonte do app SwiftUI implementada; compilação iOS e teste físico pendentes | Sangue W8 + postura FP32; núcleo Swift testado no Mac; não há FPS de iPhone medido |
 | Fases 4–5: estudo e manuscrito | Pendentes | Participantes, protocolo, resultados reais |
 
 ## Como interpretar o roadmap
@@ -37,3 +37,25 @@ Pesos ficam em releases, com licença e resultados, sem imagens de vítimas.
 O piloto de sangue não substitui o detector de pessoas nem completa o treinamento
 de postura. O retreinamento local não superou a referência pública; o modelo
 móvel selecionado é essa referência compactada, como registrado no relatório.
+
+
+## Continuação — setembro de 2026
+
+- **Sangue:** base ampliada de 2.048 para 4.096 imagens de treino. Os manifestos
+  de validação e teste permanecem idênticos. Experimento 640 px / 8 épocas em
+  andamento; até concluir e comparar, o modelo publicado continua selecionado.
+- **Feridas:** piloto FUSeg treinado em 786 imagens e validado em 199. Ajuste fino
+  elevou Dice de 58,65% para 64,70%, com 13.977 parâmetros. É localização de
+  úlcera crônica; não classifica trauma nem cicatriz. [Relatório](WOUND_PILOT_EN.md).
+- **Cicatrizes:** sem base adequada verificada e sem modelo treinado.
+- **iPhone:** código nativo em `ios/`, modelos fixados por hash e CI de compilação
+  preparado. Conversão de pixels, geometria e inferência verificadas no Mac;
+  build iOS e aceitação em aparelho são etapas distintas.
+- **Coleta e estudo:** protocolo e esquema de anotação em `research/field-protocol/`.
+  Nenhum dado de campo, parecer institucional ou estudo foi inventado.
+- **Testes reais:** adiados por orientação expressa da Lexi. As fases que dependem
+  deles permanecem pendentes; simulação e bases públicas não encerram essa etapa.
+
+O roadmap inteiro ainda não está concluído. Arquitetura compartilhada, comparação
+HRNet/ViTPose, ablações, base de trauma/cicatrizes, estudo e manuscrito dependem
+respectivamente de experimentos adicionais e das etapas de dados/validação.
