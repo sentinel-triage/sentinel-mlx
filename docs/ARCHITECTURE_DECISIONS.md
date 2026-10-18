@@ -76,7 +76,7 @@ rationale, tradeoff.
 
 ---
 
-## ADR-006 · Apache 2.0 license
+## ADR-006 · Apache 2.0 license (superseded by ADR-006b, 2026-10-18)
 
 **Context.** Code licensing for public release.
 
@@ -97,3 +97,12 @@ Decisions not material enough to warrant their own ADR, documented here for comp
 - **No tracking / no IDs across frames.** Each frame is classified independently. Acceptable for the demo; documented in the roadmap as a follow-up.
 - **Hardcoded confidence threshold of 0.40.** Conservative default; would be parameterised in a production version.
 - **No telemetry, no analytics, no remote logging.** Aligns with the zero-network-egress claim.
+
+
+## ADR-006b · Restricted license, available on request (2026-10-18)
+
+**Decision.** Replace Apache 2.0 with a restricted, all-rights-reserved license; access for research/evaluation (including peer review and reproduction) on reasonable request to i@cortexa.social.
+
+**Rationale.** Owner decision to keep code and derived data under controlled access, consistent with the data-availability statement of the accompanying manuscript.
+
+**Note.** Copies obtained under earlier Apache 2.0 commits keep that license. Third-party data (POLAR, CC BY 4.0) keep their own terms.

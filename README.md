@@ -151,7 +151,7 @@ veteran. Domain framing and use-case validation.
 
 ## License
 
-[Apache 2.0](LICENSE).
+Restricted — available on request (see [LICENSE](LICENSE)). Code, weights and derived data are shared for research/evaluation on reasonable request to i@cortexa.social. Earlier commits were published under Apache 2.0.
 
 ---
 
