@@ -7,6 +7,7 @@ from pathlib import Path
 import torch
 import coremltools as ct
 from coremltools.optimize.coreml import OptimizationConfig, OpPalettizerConfig, palettize_weights, OpLinearQuantizerConfig, linear_quantize_weights
+from coremltools.optimize.coreml import _quantization_passes
 from model import PostureNet, CLASSES, IMAGE_SIZE
 
 
@@ -30,6 +31,9 @@ def main():
     exported.user_defined_metadata['limitations'] = 'Ground-truth crop pilot. No disaster, injury severity or iPhone performance validation.'
     exported.save(str(a.out/'posture-fp16.mlpackage'))
     for bits in [8, 4]:
+        # coremltools 9.0 closes its shared k-means pool when a pass is collected but keeps the
+        # closed handle, so the next palettization fails with "Pool not running".
+        _quantization_passes.palettize_weights._compress_pool = None
         config = OptimizationConfig(global_config=OpPalettizerConfig(mode='kmeans', nbits=bits, weight_threshold=512, num_kmeans_workers=2))
         compact = palettize_weights(exported, config=config)
         compact.user_defined_metadata['weight_palette_bits'] = f'{bits}; float computation, not full integer arithmetic'
