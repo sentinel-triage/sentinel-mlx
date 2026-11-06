@@ -11,6 +11,7 @@ Prioridade de hardware confirmada: iPhone 16 Pro e 17 Pro.
 | Fase 0: IDs e tempo observado com ByteTrack | Implementado; testes simulados passaram | [Verificação e limites](TEMPORAL_TRACKING_PT.md); câmera física pendente |
 | Fase 0: pipeline de postura com dados proxy | Piloto MobileNet treinado, exportado e avaliado no teste reservado | [Resultados](POSTURE_RESULT_EN.md), `training/posture/`, `research/posture-pilot/` |
 | Fase 0: head de postura compartilhado com o YOLO | Head MLX de 4 classes treinado com backbone congelado e avaliado no teste reservado; integrado à demo por `--posture-head` | [Resultados](POSTURE_HEAD_RESULT_EN.md), `training/posture_head/`, `research/posture-head/`; 7 classes, fine-tuning, privileged learning e iPhone pendentes |
+| Fase 0: detecção de pessoas deitadas | Passes em imagem girada elevam a recall de 80,1% para 89,5% no teste, sem treino; adicionam caixas duplicadas e custam 3 passes | [Resultados](LYING_DETECTION_RESULT_EN.md), `training/lying_detection/`, `research/lying-detection/`; falsos positivos em cenas sem pessoas pendentes |
 | Fase 0: HRNet/ViTPose e baselines de postura | Pendente | Não há métricas produzidas ainda |
 | Preprint | Pendente de revisão dos autores | Corrigir discrepâncias entre texto, código e medições antes de submissão |
 | Fase 1: dataset de simulação | Pendente | Coleta, permissões e revisão institucional aplicável |

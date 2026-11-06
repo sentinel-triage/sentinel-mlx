@@ -102,6 +102,16 @@ class SinglePassTests(unittest.TestCase):
         if len(output):
             np.testing.assert_allclose(output.sum(axis=1), 1, atol=1e-4)
 
+    def test_rotated_passes_keep_upright_boxes_and_stay_inside_the_frame(self):
+        runner = SinglePassPosture(self.yolo, PostureHead('multiscale_geometry'))
+        upright, _ = runner.predict(self.frame, conf=.001)
+        merged, output = runner.predict(self.frame, conf=.001, rotated=True)
+        self.assertEqual(len(merged), len(output))
+        self.assertGreaterEqual(len(merged), 1 if len(upright) else 0)
+        self.assertTrue((merged[:, [0, 2]] <= self.frame.shape[1]+1e-3).all())
+        self.assertTrue((merged[:, [1, 3]] <= self.frame.shape[0]+1e-3).all())
+        self.assertTrue((merged[:, :4] >= -1e-3).all())
+
     def test_no_person_returns_empty_arrays(self):
         detections, output = SinglePassPosture(self.yolo, PostureHead('multiscale')).predict(self.frame, conf=1.0)
         self.assertEqual(detections.shape, (0, 6)); self.assertEqual(output.shape, (0, 4))
@@ -152,8 +162,40 @@ class WebcamHeadTests(unittest.TestCase):
         first, second = [call.args[3].copy() for call in sidebar.call_args_list]
         self.assertEqual(first['LYING'], 1); self.assertEqual(second['OTHER'], 1)
         self.assertEqual(first['STANDING'] + second['STANDING'], 0)
-        self.assertEqual(runner.predict.call_args.kwargs['conf'], demo.CONF_THRESHOLD)
+        self.assertEqual(runner.predict.call_args.kwargs, {'conf': demo.CONF_THRESHOLD, 'rotated': False})
         capture.release.assert_called_once()
+
+
+class WebcamRotatedTests(unittest.TestCase):
+    def load_demo(self):
+        stub = ModuleType('yolo26mlx'); stub.YOLO = Mock()
+        with patch.dict(sys.modules, {'yolo26mlx': stub}):
+            spec = importlib.util.spec_from_file_location('sentinel_demo_rotated_test', ROOT/'webcam_demo.py')
+            demo = importlib.util.module_from_spec(spec); spec.loader.exec_module(demo)
+        return demo
+
+    def test_rotated_detection_uses_its_threshold_and_shows_low_confidence_boxes(self):
+        demo = self.load_demo()
+        box = np.array([[20, 50, 70, 150, .35, 0]], dtype=np.float32)
+        runner = Mock(); runner.predict.return_value = (box, np.array([[.7, .1, .1, .1]], dtype=np.float32))
+        capture = Mock(); capture.isOpened.return_value = True
+        capture.read.side_effect = [(True, np.zeros((480, 640, 3), np.uint8)), (False, None)]
+        with patch.object(demo, 'YOLO'), patch('posture_head.load_head'), \
+                patch('posture_head.SinglePassPosture', return_value=runner), \
+                patch.object(demo.cv2, 'VideoCapture', return_value=capture), \
+                patch.object(demo.cv2, 'namedWindow'), patch.object(demo.cv2, 'imshow'), \
+                patch.object(demo.cv2, 'waitKey', return_value=-1), patch.object(demo.cv2, 'destroyAllWindows'), \
+                patch.object(demo, 'render_sidebar', wraps=demo.render_sidebar) as sidebar, \
+                patch.object(sys, 'argv', ['webcam_demo.py', '--posture-head', 'h', '--rotated-detection']):
+            demo.main()
+        self.assertEqual(runner.predict.call_args.kwargs, {'conf': demo.ROTATED_CONF_THRESHOLD, 'rotated': True})
+        self.assertEqual(sidebar.call_args.args[3]['LYING'], 1)
+
+    def test_rotated_detection_rejects_unevaluated_combinations(self):
+        demo = self.load_demo()
+        for argv in (['--rotated-detection'], ['--posture-head', 'h', '--rotated-detection', '--track']):
+            with patch.object(sys, 'argv', ['webcam_demo.py', *argv]), patch('sys.stderr'), self.assertRaises(SystemExit):
+                demo.main()
 
 
 if __name__ == '__main__':

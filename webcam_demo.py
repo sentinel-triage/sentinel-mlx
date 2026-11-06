@@ -10,6 +10,7 @@ from temporal_tracking import Observation, TemporalTracker, estimate_posture
 
 MODEL_PATH = "models/yolo26n.npz"
 CONF_THRESHOLD = 0.40
+ROTATED_CONF_THRESHOLD = 0.30
 PERSON_CLASS = 0
 
 # BGR colors
@@ -119,7 +120,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--track', action='store_true', help='Enable ByteTrack IDs and observed posture duration')
     parser.add_argument('--posture-head', help='Learned posture head checkpoint; default is the aspect-ratio rule')
+    parser.add_argument('--rotated-detection', action='store_true',
+                        help='Also detect on rotated views at 0.30; finds more lying people, costs two more passes')
     args = parser.parse_args()
+    if args.rotated_detection and (args.track or not args.posture_head):
+        parser.error('--rotated-detection needs --posture-head and is not evaluated with --track')
     tracker = TemporalTracker() if args.track else None
     print(f"Loading {MODEL_PATH}...", flush=True)
     model = YOLO(MODEL_PATH)
@@ -145,7 +150,7 @@ def main():
                 print("Camera capture stopped", flush=True)
                 break
             frame_count += 1
-            threshold = 0.1 if tracker else CONF_THRESHOLD
+            threshold = 0.1 if tracker else ROTATED_CONF_THRESHOLD if args.rotated_detection else CONF_THRESHOLD
 
             counts = dict.fromkeys(POSTURE_COLORS, 0)
             total = 0
@@ -153,7 +158,7 @@ def main():
             detections = np.empty((0, 6), dtype=np.float32)
             postures = None
             if single_pass:
-                detections, probabilities = single_pass.predict(frame, conf=threshold)
+                detections, probabilities = single_pass.predict(frame, conf=threshold, rotated=args.rotated_detection)
                 postures = [LABELS[i] for i in probabilities.argmax(1)]
             else:
                 results = model.predict(frame, conf=threshold)
@@ -170,7 +175,7 @@ def main():
             else:
                 labels = postures or [classify_posture(*row[:4]) for row in detections]
                 observations = [Observation(-1, tuple(row[:4]), float(row[4]), label, 0)
-                                for row, label in zip(detections, labels) if row[4] >= CONF_THRESHOLD]
+                                for row, label in zip(detections, labels) if row[4] >= threshold]
             for obs in observations:
                 x1, y1, x2, y2 = map(int, obs.bbox)
                 conf, posture = obs.confidence, obs.posture

@@ -55,6 +55,8 @@ def main():
         runner.persons(output, original, info, .4)
     report = {'detector_predict_ms': timed(lambda: yolo.predict(frame, conf=.4), a.repeats, a.warmup),
               'single_pass_forward_and_boxes_ms': timed(shared_pass, a.repeats, a.warmup),
+              'predict_with_head_ms': timed(lambda: runner.predict(frame, conf=.4), a.repeats, a.warmup),
+              'predict_with_head_rotated_ms': timed(lambda: runner.predict(frame, conf=.3, rotated=True), a.repeats, a.warmup),
               'head_ms': {}, 'crop_coreml_cpu_ms': {}, 'crop_coreml_all_ms': {}}
     _, features = runner.forward(image)
     models = {'crop_coreml_cpu_ms': ct.models.MLModel(str(a.crop_model), compute_units=ct.ComputeUnit.CPU_ONLY),
