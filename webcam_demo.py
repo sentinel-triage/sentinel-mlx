@@ -22,7 +22,7 @@ GREEN = (94, 197, 34)
 ORANGE = (11, 158, 245)
 RED = (68, 68, 239)
 
-POSTURE_COLORS = {"LYING": (230, 190, 90), "SITTING": (220, 160, 200), "STANDING": (200, 200, 200)}
+POSTURE_COLORS = {"LYING": (230, 190, 90), "SITTING": (220, 160, 200), "STANDING": (200, 200, 200), "OTHER": (140, 140, 140)}
 
 SIDEBAR_W = 380
 HEADER_H = 70
@@ -118,10 +118,15 @@ def render_header(width):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--track', action='store_true', help='Enable ByteTrack IDs and observed posture duration')
+    parser.add_argument('--posture-head', help='Learned posture head checkpoint; default is the aspect-ratio rule')
     args = parser.parse_args()
     tracker = TemporalTracker() if args.track else None
     print(f"Loading {MODEL_PATH}...", flush=True)
     model = YOLO(MODEL_PATH)
+    single_pass = None
+    if args.posture_head:
+        from posture_head import LABELS, SinglePassPosture, load_head
+        single_pass = SinglePassPosture(model, load_head(args.posture_head))
     cap = cv2.VideoCapture(0)
     if not cap.isOpened():
         print("ERROR: cannot open camera 0", flush=True)
@@ -140,25 +145,32 @@ def main():
                 print("Camera capture stopped", flush=True)
                 break
             frame_count += 1
-            results = model.predict(frame, conf=0.1 if tracker else CONF_THRESHOLD)
+            threshold = 0.1 if tracker else CONF_THRESHOLD
 
             counts = dict.fromkeys(POSTURE_COLORS, 0)
             total = 0
 
             detections = np.empty((0, 6), dtype=np.float32)
-            if results and results[0].boxes is not None:
-                boxes = results[0].boxes
-                # Materialize arrays once on the camera/main thread.
-                xyxy = np.array(boxes.xyxy).reshape(-1, 4)
-                confidence = np.array(boxes.conf).reshape(-1)
-                classes = np.array(boxes.cls).reshape(-1)
-                detections = np.column_stack((xyxy, confidence, classes)).astype(np.float32)
-                detections = detections[detections[:, 5] == PERSON_CLASS]
-            if tracker:
-                observations = tracker.update(detections, time.monotonic())
+            postures = None
+            if single_pass:
+                detections, probabilities = single_pass.predict(frame, conf=threshold)
+                postures = [LABELS[i] for i in probabilities.argmax(1)]
             else:
-                observations = [Observation(-1, tuple(row[:4]), float(row[4]),
-                    classify_posture(*row[:4]), 0) for row in detections if row[4] >= CONF_THRESHOLD]
+                results = model.predict(frame, conf=threshold)
+                if results and results[0].boxes is not None:
+                    boxes = results[0].boxes
+                    # Materialize arrays once on the camera/main thread.
+                    xyxy = np.array(boxes.xyxy).reshape(-1, 4)
+                    confidence = np.array(boxes.conf).reshape(-1)
+                    classes = np.array(boxes.cls).reshape(-1)
+                    detections = np.column_stack((xyxy, confidence, classes)).astype(np.float32)
+                    detections = detections[detections[:, 5] == PERSON_CLASS]
+            if tracker:
+                observations = tracker.update(detections, time.monotonic(), postures)
+            else:
+                labels = postures or [classify_posture(*row[:4]) for row in detections]
+                observations = [Observation(-1, tuple(row[:4]), float(row[4]), label, 0)
+                                for row, label in zip(detections, labels) if row[4] >= CONF_THRESHOLD]
             for obs in observations:
                 x1, y1, x2, y2 = map(int, obs.bbox)
                 conf, posture = obs.confidence, obs.posture

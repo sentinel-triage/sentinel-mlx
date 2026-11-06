@@ -1,0 +1,148 @@
+{
+  "status": "frozen before any head was evaluated on test",
+  "criterion": "highest mean validation macro F1 across seeds 42-46; fixed in training/posture_head/README.md",
+  "candidates": {
+    "blueprint": {
+      "macro_f1_mean": 0.8213349680216485,
+      "macro_f1_sd": 0.005838503773331095,
+      "trainable_parameters": 99204,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.82181911021534,
+          "best_epoch": 14,
+          "seconds": 4.328373000025749,
+          "final_loss": 0.30566468024005494,
+          "params": 99204
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.8192030933670691,
+          "best_epoch": 20,
+          "seconds": 3.6741902499925345,
+          "final_loss": 0.30778557803481815,
+          "params": 99204
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.8300900558707377,
+          "best_epoch": 27,
+          "seconds": 3.721396707929671,
+          "final_loss": 0.3103217701675991,
+          "params": 99204
+        },
+        {
+          "seed": 45,
+          "macro_f1": 0.8216325504126294,
+          "best_epoch": 22,
+          "seconds": 3.6416787907946855,
+          "final_loss": 0.3034274427592754,
+          "params": 99204
+        },
+        {
+          "seed": 46,
+          "macro_f1": 0.813930030242466,
+          "best_epoch": 30,
+          "seconds": 3.7300779160577804,
+          "final_loss": 0.3177804724747936,
+          "params": 99204
+        }
+      ]
+    },
+    "multiscale": {
+      "macro_f1_mean": 0.8487599495908492,
+      "macro_f1_sd": 0.006799143277432781,
+      "trainable_parameters": 215716,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.8431031736983002,
+          "best_epoch": 30,
+          "seconds": 4.718701750040054,
+          "final_loss": 0.2929004493697236,
+          "params": 215716
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.8587564549826054,
+          "best_epoch": 20,
+          "seconds": 4.534938541939482,
+          "final_loss": 0.29875239960849287,
+          "params": 215716
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.8476854345807896,
+          "best_epoch": 28,
+          "seconds": 4.557028874987736,
+          "final_loss": 0.2919595340391,
+          "params": 215716
+        },
+        {
+          "seed": 45,
+          "macro_f1": 0.8519491038680322,
+          "best_epoch": 28,
+          "seconds": 4.536584208952263,
+          "final_loss": 0.29836816067496935,
+          "params": 215716
+        },
+        {
+          "seed": 46,
+          "macro_f1": 0.8423055808245186,
+          "best_epoch": 19,
+          "seconds": 4.4796850411221385,
+          "final_loss": 0.30578884564960995,
+          "params": 215716
+        }
+      ]
+    },
+    "multiscale_geometry": {
+      "macro_f1_mean": 0.8544838992825143,
+      "macro_f1_sd": 0.003205311656247458,
+      "trainable_parameters": 215972,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.8497818253729772,
+          "best_epoch": 11,
+          "seconds": 4.591205625096336,
+          "final_loss": 0.277315152939409,
+          "params": 215972
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.854494676905873,
+          "best_epoch": 23,
+          "seconds": 4.472200042102486,
+          "final_loss": 0.30348920477554203,
+          "params": 215972
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.8533162437024884,
+          "best_epoch": 21,
+          "seconds": 4.458597833989188,
+          "final_loss": 0.29682169801245134,
+          "params": 215972
+        },
+        {
+          "seed": 45,
+          "macro_f1": 0.8578926444551747,
+          "best_epoch": 15,
+          "seconds": 4.444653833983466,
+          "final_loss": 0.30567333893850446,
+          "params": 215972
+        },
+        {
+          "seed": 46,
+          "macro_f1": 0.8569341059760582,
+          "best_epoch": 22,
+          "seconds": 4.45940333395265,
+          "final_loss": 0.30251143328224617,
+          "params": 215972
+        }
+      ]
+    }
+  },
+  "selected": "multiscale_geometry"
+}

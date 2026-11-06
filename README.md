@@ -180,3 +180,7 @@ separate AGPL-3.0 licensing terms; see their documentation before redistribution
 ## Posture training pilot (September 2026)
 
 [Measured results](docs/POSTURE_RESULT_EN.md): a 1.00M-parameter MobileNet crop baseline achieved 76.18% macro F1 on 1,200 held-out POLAR crops. The selected Core ML FP32 export is 4.08 MB; smaller tested exports lost too much accuracy. This proxy experiment is not integrated into the live demo and does not establish disaster or iPhone performance.
+
+## Single-pass posture head (November 2026)
+
+[Measured results](docs/POSTURE_HEAD_RESULT_EN.md): a 216K-parameter MLX head on the frozen YOLO26n neck reached 82.67% ± 0.62 macro F1 over five seeds on the same held-out crops, against 77.16% ± 0.64 for the crop baseline. With boxes from the detector the scores were 79.20% and 75.02%. YOLO26n found only 80.0% of lying people, and the head did not improve lying F1 on detected boxes. Run it with `python webcam_demo.py --posture-head <checkpoint>`. This uses four proxy classes from stock photographs and does not establish disaster or iPhone performance.

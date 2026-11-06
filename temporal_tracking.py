@@ -37,8 +37,8 @@ class PostureClock:
         self.last_timestamp = timestamp
         self.frame += 1
         output = []
-        for track_id, box, confidence in current:
-            posture = estimate_posture(box)
+        for track_id, box, confidence, *supplied in current:
+            posture = supplied[0] if supplied else estimate_posture(box)
             previous = self.states.get(track_id)
             continuous = (previous is not None and previous['frame'] == self.frame - 1
                           and timestamp - previous['seen'] <= self.max_gap
@@ -76,7 +76,7 @@ class TemporalTracker:
             new_track_thresh=0.4, track_buffer=30, match_thresh=0.8, fuse_score=True))
         self.clock = PostureClock()
 
-    def update(self, detections, timestamp):
+    def update(self, detections, timestamp, postures=None):
         if not math.isfinite(timestamp) or (self.clock.last_timestamp is not None and timestamp <= self.clock.last_timestamp):
             raise ValueError('Timestamps must be finite and strictly increasing')
         values = np.asarray(detections, dtype=np.float32).reshape(-1, 6)
@@ -84,11 +84,13 @@ class TemporalTracker:
                  & (values[:, 3] > values[:, 1]) & (values[:, 5] == 0)
                  & (values[:, 4] > 0.1) & (values[:, 4] <= 1))
         values = values[valid]
+        labels = None if postures is None else [p for p, keep in zip(postures, valid) if keep]
         tracks = self.tracker.update(_Detections(values))
         current = []
         for row in tracks:
             index = int(row[-1])
             if 0 <= index < len(values):
                 detection = values[index]
-                current.append((int(row[4]), detection[:4], float(detection[4])))
+                extra = () if labels is None else (labels[index],)
+                current.append((int(row[4]), detection[:4], float(detection[4]), *extra))
         return self.clock.update(current, timestamp)

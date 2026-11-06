@@ -1,0 +1,76 @@
+{
+  "split": "test",
+  "boxes": "annotated",
+  "head": {
+    "runs": [
+      "multiscale_geometry-seed42",
+      "multiscale_geometry-seed43",
+      "multiscale_geometry-seed44",
+      "multiscale_geometry-seed45",
+      "multiscale_geometry-seed46"
+    ],
+    "seeds": 5,
+    "macro_f1_each_seed": [
+      0.831680071828377,
+      0.8335793139213237,
+      0.8185202445191162,
+      0.8267983470133603,
+      0.8229929673314619
+    ],
+    "macro_f1_mean": 0.8267141889227279,
+    "macro_f1_sd": 0.006180316170795094,
+    "accuracy_mean": 0.8263333333333334,
+    "accuracy_sd": 0.005910207742165708,
+    "per_class_f1_mean": {
+      "lying": 0.9042314149097667,
+      "sitting": 0.8103480200471103,
+      "standing": 0.832739249910355,
+      "other": 0.7595380708236792
+    },
+    "per_class_f1_sd": {
+      "lying": 0.007370047431975733,
+      "sitting": 0.010764085070404336,
+      "standing": 0.005540976181490208,
+      "other": 0.012787911962529465
+    }
+  },
+  "crop": {
+    "runs": [
+      "posture-v1",
+      "posture-v1-seed43",
+      "posture-v1-seed44",
+      "posture-v1-seed45",
+      "posture-v1-seed46"
+    ],
+    "seeds": 5,
+    "macro_f1_each_seed": [
+      0.7605141949504474,
+      0.7739020817080453,
+      0.7752393321187723,
+      0.7759731318584756,
+      0.7726206961454738
+    ],
+    "macro_f1_mean": 0.771649887356243,
+    "macro_f1_sd": 0.006355962775012254,
+    "accuracy_mean": 0.7736666666666666,
+    "accuracy_sd": 0.006656241849238638,
+    "per_class_f1_mean": {
+      "lying": 0.8779253948817309,
+      "sitting": 0.7432339535964301,
+      "standing": 0.7815524465639783,
+      "other": 0.6838877543828321
+    },
+    "per_class_f1_sd": {
+      "lying": 0.003769451699378205,
+      "sitting": 0.008291163181806659,
+      "standing": 0.009756938801344645,
+      "other": 0.015632758476567348
+    }
+  },
+  "head_minus_crop_macro_f1": 0.0550643015664849,
+  "head_minus_crop_95_interval": [
+    0.03352836844886878,
+    0.07626686227728689
+  ],
+  "bootstrap_unit": "source image, paired across models with seeds held fixed; does not establish subject independence or cover training randomness"
+}

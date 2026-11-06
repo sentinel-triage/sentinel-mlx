@@ -1,0 +1,153 @@
+"""Single-pass posture head on YOLO26n neck features. Research proxy, not clinical triage."""
+import json
+import mlx.core as mx
+from mlx.utils import tree_flatten
+import mlx.nn as nn
+import numpy as np
+
+CLASSES = ['lying', 'sitting', 'standing', 'other']
+LABELS = ['LYING', 'SITTING', 'STANDING', 'OTHER']
+VARIANTS = ['blueprint', 'multiscale', 'multiscale_geometry']
+STRIDES = (8, 16, 32)
+ROI_SIZE = 7
+ROI_CHANNELS = 448
+P5_CHANNELS = 256
+PERSON_CLASS = 0
+
+
+def roi_align(feature, boxes, stride, size=ROI_SIZE, oversample=2):
+    """Bilinear RoIAlign. feature (H, W, C), boxes (N, 4) in input pixels -> (N, size, size, C)."""
+    height, width = feature.shape[:2]
+    grid = size*oversample
+    steps = (mx.arange(grid)+.5)/grid
+    x1, y1, x2, y2 = [boxes[:, i:i+1]/stride for i in range(4)]
+    # Feature cell i has its center at input coordinate (i+.5)*stride.
+    xs = mx.clip(x1+(x2-x1)*steps-.5, 0, width-1)
+    ys = mx.clip(y1+(y2-y1)*steps-.5, 0, height-1)
+    x0, y0 = mx.floor(xs), mx.floor(ys)
+    wx, wy = (xs-x0)[:, None, :, None], (ys-y0)[:, :, None, None]
+    x0, y0 = x0.astype(mx.int32), y0.astype(mx.int32)
+    x1, y1 = mx.minimum(x0+1, width-1), mx.minimum(y0+1, height-1)
+
+    def at(y, x):
+        return feature[y[:, :, None], x[:, None, :]]
+    sampled = (at(y0, x0)*(1-wx)+at(y0, x1)*wx)*(1-wy)+(at(y1, x0)*(1-wx)+at(y1, x1)*wx)*wy
+    shape = (sampled.shape[0], size, oversample, size, oversample, sampled.shape[-1])
+    return sampled.reshape(shape).mean(axis=(2, 4))
+
+
+def box_geometry(boxes, width, height):
+    """Log aspect ratio and log relative area; RoIAlign warps boxes to squares and loses both."""
+    boxes = np.asarray(boxes, dtype=np.float32).reshape(-1, 4)
+    w, h = np.maximum(boxes[:, 2]-boxes[:, 0], 1), np.maximum(boxes[:, 3]-boxes[:, 1], 1)
+    return np.stack([np.log(h/w), np.log(w*h/(width*height))], axis=1).astype(np.float32)
+
+
+class PostureHead(nn.Module):
+    def __init__(self, variant, mean=None, std=None):
+        super().__init__()
+        if variant not in VARIANTS:
+            raise ValueError(f'Unknown variant: {variant}')
+        self.variant = variant
+        self.mean = mx.zeros((ROI_CHANNELS,)) if mean is None else mx.array(mean)
+        self.std = mx.ones((ROI_CHANNELS,)) if std is None else mx.array(std)
+        self.dropout = nn.Dropout(.3)
+        if variant == 'blueprint':
+            self.fc0 = nn.Linear(P5_CHANNELS, 256)
+            inputs = 256
+        else:
+            self.reduce = nn.Conv2d(ROI_CHANNELS, 32, 1)
+            inputs = 32*ROI_SIZE*ROI_SIZE+(2 if variant == 'multiscale_geometry' else 0)
+        self.fc1 = nn.Linear(inputs, 128)
+        self.fc2 = nn.Linear(128, len(CLASSES))
+        self.freeze(keys=['mean', 'std'], recurse=False)
+
+    def __call__(self, roi, geometry):
+        x = (roi-self.mean)/self.std
+        if self.variant == 'blueprint':
+            x = nn.relu(self.fc0(x[..., -P5_CHANNELS:].mean(axis=(1, 2))))
+        else:
+            x = nn.relu(self.reduce(x)).reshape(x.shape[0], -1)
+            if self.variant == 'multiscale_geometry':
+                x = mx.concatenate([x, geometry], axis=1)
+        return self.fc2(nn.relu(self.fc1(self.dropout(x))))
+
+
+def save_head(head, path, **metadata):
+    arrays = dict(tree_flatten(head.parameters()))
+    mx.save_safetensors(str(path), arrays, metadata={'variant': head.variant, 'classes': json.dumps(CLASSES),
+                                                     **{k: str(v) for k, v in metadata.items()}})
+
+
+def load_head(path):
+    arrays, metadata = mx.load(str(path), return_metadata=True)
+    if json.loads(metadata['classes']) != CLASSES:
+        raise ValueError(f'Unexpected classes in {path}')
+    head = PostureHead(metadata['variant'])
+    head.load_weights(list(arrays.items()))
+    head.eval()
+    return head
+
+
+def forward_with_features(net, x):
+    """DetectionModel._forward_once, also returning the neck features given to Detect."""
+    outputs, features, detect = [], None, net.model[-1]
+    for layer in net.model:
+        if layer.f != -1:
+            x = outputs[layer.f] if isinstance(layer.f, int) else [outputs[j] if j != -1 else x for j in layer.f]
+        if layer is detect:
+            features = x
+        x = layer(x)
+        outputs.append(x if layer.i in net.save else None)
+    return x, features
+
+
+class SinglePassPosture:
+    """One YOLO26n forward pass yields person boxes and, given a head, each box's posture."""
+    def __init__(self, yolo, head=None, compiled=True):
+        from yolo26mlx.engine.predictor import Predictor
+        # Reuses the detector's own pre- and post-processing so boxes match YOLO.predict.
+        self.predictor = Predictor(model=yolo.model, task='detect', names=yolo.names, stride=yolo.stride)
+        self.head = head
+
+        def forward(x):
+            output, features = forward_with_features(yolo.model, x)
+            return output, *features
+        self._forward = mx.compile(forward) if compiled else forward
+
+    def preprocess(self, source, imgsz=640):
+        image, _, original, info = self.predictor._preprocess_single(source, imgsz, True)
+        return image[None], original, info
+
+    def forward(self, image):
+        output, *features = self._forward(image)
+        mx.eval(output, *features)
+        return output, features
+
+    def persons(self, output, original, info, conf):
+        """Person detections as (N, 6) xyxy, confidence, class in original image pixels."""
+        boxes = self.predictor._postprocess(output, 0, original, '', info, conf).boxes
+        rows = np.column_stack((np.array(boxes.xyxy).reshape(-1, 4), np.array(boxes.conf).reshape(-1),
+                                np.array(boxes.cls).reshape(-1))).astype(np.float32)
+        return rows[rows[:, 5] == PERSON_CLASS]
+
+    @staticmethod
+    def roi(features, boxes, info):
+        """RoI features for boxes in original image pixels -> (N, 7, 7, 448)."""
+        shift = np.array([info['dw'], info['dh'], info['dw'], info['dh']], dtype=np.float32)
+        scaled = mx.array(np.asarray(boxes, dtype=np.float32).reshape(-1, 4)*info['ratio']+shift)
+        return mx.concatenate([roi_align(f[0], scaled, s) for f, s in zip(features, STRIDES)], axis=-1)
+
+    def classify(self, features, boxes, original, info):
+        height, width = original.shape[:2]
+        logits = self.head(self.roi(features, boxes, info), mx.array(box_geometry(boxes, width, height)))
+        return np.array(mx.softmax(logits, axis=1))
+
+    def predict(self, source, conf=.25, imgsz=640):
+        """Returns person detections (N, 6) and posture probabilities (N, 4)."""
+        image, original, info = self.preprocess(source, imgsz)
+        output, features = self.forward(image)
+        detections = self.persons(output, original, info, conf)
+        if len(detections) == 0:
+            return detections, np.empty((0, len(CLASSES)), dtype=np.float32)
+        return detections, self.classify(features, detections[:, :4], original, info)

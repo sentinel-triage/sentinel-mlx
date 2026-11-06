@@ -9,12 +9,13 @@ Prioridade de hardware confirmada: iPhone 16 Pro e 17 Pro.
 |---|---|---|
 | Entrega anterior: pesquisa pública e piloto de sangue | Concluída como experimento | [Relatório](TRAINING_RESULT_PT.md), `research/blood-pilot/`, pesos na release de pesquisa |
 | Fase 0: IDs e tempo observado com ByteTrack | Implementado; testes simulados passaram | [Verificação e limites](TEMPORAL_TRACKING_PT.md); câmera física pendente |
-| Fase 0: pipeline de postura com dados proxy | Piloto MobileNet treinado, exportado e avaliado no teste reservado | [Resultados](POSTURE_RESULT_EN.md), `training/posture/`, `research/posture-pilot/`; head compartilhado YOLO pendente |
+| Fase 0: pipeline de postura com dados proxy | Piloto MobileNet treinado, exportado e avaliado no teste reservado | [Resultados](POSTURE_RESULT_EN.md), `training/posture/`, `research/posture-pilot/` |
+| Fase 0: head de postura compartilhado com o YOLO | Head MLX de 4 classes treinado com backbone congelado e avaliado no teste reservado; integrado à demo por `--posture-head` | [Resultados](POSTURE_HEAD_RESULT_EN.md), `training/posture_head/`, `research/posture-head/`; 7 classes, fine-tuning, privileged learning e iPhone pendentes |
 | Fase 0: HRNet/ViTPose e baselines de postura | Pendente | Não há métricas produzidas ainda |
 | Preprint | Pendente de revisão dos autores | Corrigir discrepâncias entre texto, código e medições antes de submissão |
 | Fase 1: dataset de simulação | Pendente | Coleta, permissões e revisão institucional aplicável |
 | Fase 2: SENTINEL-Net e ablações | Pendente | Dados de postura e hipóteses testáveis |
-| Fase 3: iPhone | Fonte do app SwiftUI implementada; compilação iOS bloqueada na conta GitHub; teste físico adiado | Sangue W8 + postura FP32; núcleo Swift testado no Mac; não há FPS de iPhone medido |
+| Fase 3: iPhone | Fonte do app SwiftUI implementada; compilação para simulador verificada no CI; teste físico adiado | Sangue W8 + postura FP32; núcleo Swift testado no Mac; não há FPS de iPhone medido |
 | Fases 4–5: estudo e manuscrito | Pendentes | Participantes, protocolo, resultados reais |
 
 ## Como interpretar o roadmap
