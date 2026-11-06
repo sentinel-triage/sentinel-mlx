@@ -127,8 +127,9 @@ This is not an iPhone, sustained-load or full camera-to-display figure.
 
 ## Limits and next work
 
-- **No person-free scenes.** The false-positive rate on rubble, debris or empty rooms is
-  unknown, and it is the main risk of lowering the threshold.
+- **No person-free scenes in POLAR.** Measured later on AIDER: `R30` nearly doubles person
+  boxes on aerial disaster scenes, and about half of those it adds are not people. See the
+  [validation outside POLAR](EXTERNAL_VALIDATION_RESULT_EN.md).
 - **Proxy data.** Mostly posed or resting people in stock photographs. Rotation helps people
   lying across the frame, and casualties seen end-on or under debris may not benefit.
 - **`--rotated-detection` is off by default** and rejected with `--track`, whose tracker only
