@@ -24,8 +24,21 @@ and `bent` and `kneeling` to `other`.
 Person boxes per image for `U40` and `R30`, by scene type. Scenes can contain real people, so
 this is an upper bound on false positives, and a random sample of boxes is inspected by eye.
 
-**SARD** is the closest to real use: drone footage of actors simulating injured people. It
-needs an IEEE DataPort login, so it joins this protocol unchanged once it is available.
+**SARD** is real drone footage of actors simulating injured people. Its file is limited to
+IEEE DataPort subscribers, so it joins this protocol unchanged only if the authors provide it.
+
+**FPDS (E-FPDS, University of Alcalá), test split.** Added after the AIDER and C2A results and
+before any FPDS result, because SARD turned out to need a paid subscription. It is the first
+test near the intended camera: real people on the floor, filmed from about 76 cm, mostly
+indoors, labeled fallen or not fallen. Same frozen models, and its authors' rule that test is
+for reporting only is met, since nothing is tuned.
+
+- Detection recall for fallen and not fallen people, one-to-one at IoU ≥ 0.5, `U40` and `R30`.
+- Boxes per image that match no annotated person, for both options.
+- The `lying` class against the fallen label: recall, precision and F1 on annotated boxes and
+  on detector boxes with misses as errors, for head, crop model and aspect rule, five seeds.
+- How often not-fallen people are called `lying`. That label includes people lying on a sofa
+  or bed, so some of these are not errors.
 
 **Questions, answered in the report either way:**
 
@@ -33,6 +46,9 @@ needs an IEEE DataPort login, so it joins this protocol unchanged once it is ava
 2. Does `R30` still raise lying recall, and by how much?
 3. How many extra person boxes does `R30` add on disaster scenes?
 4. Does the head still beat the crop model?
+
+FPDS frames come from short sequences with few actors, so frames are not independent and the
+image bootstrap understates uncertainty.
 
 **After the C2A result.** Overlays showed annotation boxes spanning several people, so
 `diagnose_c2a_boxes.py` was added to separate that from detection errors. It selects nothing.
