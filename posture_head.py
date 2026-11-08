@@ -173,16 +173,20 @@ class SinglePassPosture:
         rows = self.detections(output, original, info, conf)
         return rows[rows[:, 5] == PERSON_CLASS]
 
-    def with_rotated(self, source, detections, conf, imgsz=640):
-        """Adds person boxes from 90 and 270 degree views. Two more detection passes; features stay upright."""
+    def rotated_views(self, source, conf, imgsz=640):
+        """Person boxes from the 90 and 270 degree views, in upright pixels. Two more detection passes."""
         height, width = (source.height, source.width) if isinstance(source, Image.Image) else source.shape[:2]
-        rows = [detections]
+        views = {}
         for degrees in ROTATIONS:
             image, original, info = self.preprocess(rotate_view(source, degrees), imgsz)
             output, _ = self.forward(image)
             found = self.persons(output, original, info, conf)
-            rows.append(np.column_stack((unrotate_boxes(found[:, :4], degrees, width, height), found[:, 4:])))
-        merged = np.concatenate(rows)
+            views[degrees] = np.column_stack((unrotate_boxes(found[:, :4], degrees, width, height), found[:, 4:]))
+        return views
+
+    def with_rotated(self, source, detections, conf, imgsz=640):
+        """Adds person boxes from 90 and 270 degree views. Two more detection passes; features stay upright."""
+        merged = np.concatenate([detections, *self.rotated_views(source, conf, imgsz).values()])
         return nms(merged) if len(merged) else merged
 
     @staticmethod

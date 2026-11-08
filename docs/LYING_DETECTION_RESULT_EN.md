@@ -63,7 +63,9 @@ point of it with the same passes and a higher threshold, so the rule chose `R30`
 
 If three passes are too costly, `U15` is the strongest one-pass option on validation
 (85.8%), though it gives the annotated lying person a second box more often (14.5%). It
-was not evaluated on test.
+was not evaluated on test. On E-FPDS, where the frozen rule picked `U15` among one-pass
+options, it kept about a third of the rotated gain for people on the floor; see the
+[validation outside POLAR](EXTERNAL_VALIDATION_RESULT_EN.md).
 
 ## Held-out test
 

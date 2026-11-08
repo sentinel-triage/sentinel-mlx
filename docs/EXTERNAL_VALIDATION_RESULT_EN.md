@@ -1,6 +1,7 @@
 # Validation outside POLAR — results
 
-Date: 6 November 2026. Research baseline, not deployment approval and not clinical triage.
+Date: 6 November 2026, decomposition of the E-FPDS gain added 8 November 2026. Research baseline,
+not deployment approval and not clinical triage.
 
 ## Summary
 
@@ -12,6 +13,11 @@ Frozen models were run on three datasets they had never seen, with nothing tuned
   89.0% of others. POLAR's 80.1% understated this gap.
 - **The rotated option recovers them.** `R30` reached **91.6%** (+36.6 points, 95% interval
   32.1–41.5, though frames are not independent), higher in all five test splits.
+- **Rotation does the work, not the lower threshold.** On E-FPDS validation, lowering the
+  threshold from 0.40 to 0.30 added 5.5 points of fallen recall and the rotated views added
+  33.5 more. The best one-pass option chosen there, `U15`, reached **66.2%** on test. That is
+  about a third of `R30`'s gain, with more unmatched boxes than `R30` (0.18 against 0.08 per
+  image). No one-pass threshold tested comes close to the rotated views.
 - **Its false boxes depend on the scene.** They stayed low indoors on E-FPDS (0.05 to 0.08
   unmatched boxes per image). On AIDER's aerial disaster scenes `R30` nearly doubled person
   boxes, and about half of a sample of those it adds were not people: fire, wrecked cars, a
@@ -34,6 +40,7 @@ and was not run. HERIDAL was downloaded but has no pose labels, so it was not us
 | Does `R30` raise lying recall? | Yes: +36.6 points | Barely: +2.6, and every pose rose alike | No person labels |
 | How many extra boxes does `R30` add? | About 0.03 per image | About 1.0 per image, but C2A's labels span groups | About 0.10 per image, roughly half not people |
 | Does the head beat the crop model? | Slightly on annotated boxes (+1.8), level with `R30` (+0.2) | Not usefully: both near chance | No person labels |
+| Does the gain come from rotation or the lower threshold? | Rotation: 33.5 of 39.0 points on validation | Not measured | Not measured |
 
 ## E-FPDS: test split
 
@@ -76,6 +83,68 @@ Frames come from short sequences with few actors, so these intervals understate 
 per-split table is a better guide to consistency. "Not fallen" includes people lying on a sofa or
 bed, so some `lying` calls on them are correct. Why the head trails the rule was not tested. In
 this set fallen people are mostly wide boxes and others mostly tall ones, which suits the rule.
+
+## E-FPDS: where `R30`'s gain comes from
+
+`R30` lowers the threshold and adds rotated views at once. To separate the two, every option
+of the lying-detection protocol was scored on E-FPDS validation, and the frozen rule picked
+which options test would see. [The addendum](../training/external_validation/README.md) was
+written before any validation result.
+
+Validation is 1,175 frames from two indoor splits. Split 12 is a public building with 614
+fallen and 4 not fallen people. Split 13 is a home with 151 fallen and 410 not fallen people,
+including people lying on a sofa or bed. 26 labels in split 13 have no image file and were skipped.
+
+| Validation option | Passes | Fallen recall | Not fallen recall | Unmatched boxes per image |
+|---|---:|---:|---:|---:|
+| `U40` (current demo) | 1 | 44.4% | 56.0% | 0.036 |
+| `U30` | 1 | 49.9% | 60.1% | 0.071 |
+| `U25` | 1 | 53.7% | 61.6% | 0.090 |
+| `U20` | 1 | 55.7% | 63.3% | 0.127 |
+| `U15` | 1 | 59.5% | 65.0% | 0.176 |
+| `U10` | 1 | 63.3% | 69.3% | 0.256 |
+| `R40` | 3 | 78.3% | 80.0% | 0.077 |
+| `R30` | 3 | 83.4% | 84.8% | 0.144 |
+| `R25` | 3 | 85.1% | 86.7% | 0.183 |
+
+| Fallen recall gain on validation | Points | 95% interval |
+|---|---:|---:|
+| Lower threshold alone, `U30` minus `U40` | +5.5 | 3.9 to 7.2 |
+| Rotated views at 0.30, `R30` minus `U30` | +33.5 | 30.1 to 36.9 |
+| Rotated views at 0.40, `R40` minus `U40` | +33.9 | 30.5 to 37.3 |
+| Both, `R30` minus `U40` | +39.0 | 35.4 to 42.4 |
+
+Both splits agree. Fallen recall in split 12 went from 45.8% (`U40`) to 50.5% (`U30`), 81.9%
+(`R40`) and 85.8% (`R30`); in split 13 from 39.1% to 47.7%, 63.6% and 73.5%. `R30` also raised
+not fallen recall in split 13 from 55.6% to 84.6%. That split's not fallen people include some
+lying on furniture, so the views probably help anyone lying down rather than falls in
+particular; this was not checked person by person.
+
+The frozen rule selected `R25` overall. It was 1.7 points above `R30`, beyond the 1-point tie
+margin. Among one-pass options it selected `U15`; `U10` failed the false-box gate. Test then
+scored `U40`, `R30`, `R25` and `U15`, once:
+
+| Test option | Fallen recall | Not fallen recall | Unmatched boxes per image | Boxes on the 14 frames with nobody | Head F1, detector boxes | Aspect rule F1, detector boxes |
+|---|---:|---:|---:|---:|---:|---:|
+| `U40` | 55.0% | 89.0% | 0.050 | 0 | 67.0% ± 1.2 | 68.0% |
+| `U15` | 66.2% | 94.1% | 0.180 | 1 | 75.4% ± 1.0 | 76.5% |
+| `R30` | 91.6% | 95.2% | 0.080 | 1 | 86.3% ± 2.1 | 89.2% |
+| `R25` | **93.1%** | 95.9% | 0.095 | 2 | 87.0% ± 2.1 | **89.9%** |
+
+| Fallen recall difference on test | Points | 95% interval |
+|---|---:|---:|
+| `U15` minus `U40` | +11.3 | 8.3 to 14.4 |
+| `R30` minus `U15` | +25.3 | 20.8 to 30.1 |
+| `R25` minus `R30` | +1.5 | 0.5 to 2.8 |
+
+`U40` and `R30` reproduced every value of the earlier test report, although boxes were now
+collected at 0.15 and filtered afterwards.
+
+The one-pass option kept 11.3 of `R30`'s 36.6 points and drew more unmatched boxes than
+`R30` in three of five test splits. `R25` adds 1.5 points over `R30` for 0.015 more unmatched
+boxes per image. Its false boxes on aerial scenes were not measured, and POLAR selected `R30`,
+so this does not change the demo, where rotated detection stays off by default. The aspect rule
+still leads the head by 2.9 points under `R25`.
 
 ## AIDER: person boxes on scenes without person annotations
 
@@ -144,8 +213,11 @@ inspection of `U40` boxes.
   ours to demonstrate, and matters for any system built on such a detector.
 - **`R30` is worth pursuing but not yet safe by default.** The gain at ground level is large.
   Its false boxes land on fire and wreckage in aerial scenes, so it needs a false-box measurement
-  on ground-level disaster video, and which part of the gain comes from rotation rather than the
-  lower threshold is unknown.
+  on ground-level disaster video.
+- **Finding people on the floor in one pass needs a different detector, not a lower
+  threshold.** Almost all of the gain comes from rotated views. Keeping one pass per frame would
+  need a detector trained to see people lying down, or rotated views spread across video frames.
+  Neither was tested. Until then, the system is single-pass for posture but not for detection.
 - **The head's claim must be narrowed.** It beats the crop model on POLAR, but a one-line rule
   beats it on fallen versus not fallen. A paper cannot claim the head dominates simple rules.
 - **POLAR numbers need a stated scope.** They do not transfer to drone views, and they understate
@@ -164,6 +236,10 @@ inspection of `U40` boxes.
 - AIDER has no person annotations, and its sample inspection is one reader's rough count.
 - AIDER and C2A are aerial views. The diagnostic on box sizes was added after the result; every
   other measure follows the protocol.
+- The decomposition was planned after the E-FPDS test result, which motivated it. Its choices
+  were made on validation, which has only two splits and correlated frames. Test results for
+  `U40` and `R30` were already known when the addendum was written; those for `U15` and `R25`
+  were not.
 
 ## Reproduction
 
@@ -172,11 +248,18 @@ python training/external_validation/score_aider.py --zip public-data/aider/AIDER
 python training/external_validation/evaluate_c2a.py --zip public-data/c2a/c2a.zip --weights models/yolo26n.npz --heads runs/head/multiscale_geometry-seed* --crops runs/posture-v1 runs/posture-v1-seed* --out research/external-validation/c2a-test.json
 python training/external_validation/diagnose_c2a_boxes.py --zip public-data/c2a/c2a.zip --weights models/yolo26n.npz --out research/external-validation/c2a-box-diagnostic.json
 python training/external_validation/evaluate_fpds.py --data public-data/fpds/test --weights models/yolo26n.npz --heads runs/head/multiscale_geometry-seed* --crops runs/posture-v1 runs/posture-v1-seed* --out research/external-validation/fpds-test.json
+python training/external_validation/evaluate_fpds.py --data public-data/fpds/valid --weights models/yolo26n.npz --options U40 U30 U25 U20 U15 U10 R40 R30 R25 --no-posture --select research/external-validation/fpds-option-selection.json --out research/external-validation/fpds-valid-options.json
+python training/external_validation/evaluate_fpds.py --data public-data/fpds/test --weights models/yolo26n.npz --options U40 R30 R25 U15 --heads runs/head/multiscale_geometry-seed* --crops runs/posture-v1 runs/posture-v1-seed* --out research/external-validation/fpds-test-options.json
 ```
 
+The first E-FPDS command now also writes per-split and difference fields; the values in
+`fpds-test.json` are unchanged.
+
 E-FPDS: test set from the [authors' page](https://gram.web.uah.es/data/datasets/fpds/index.html),
-extracted to `public-data/fpds/test`. SHA-256 of `test.tar.gz` as downloaded on 6 November 2026:
-`4ed08e7f89d5870261624d4192b3205c40d139291dcc4314683f611ba19c4006`.
+extracted to `public-data/fpds/test` and `public-data/fpds/valid`. SHA-256 of `test.tar.gz` as
+downloaded on 6 November 2026: `4ed08e7f89d5870261624d4192b3205c40d139291dcc4314683f611ba19c4006`;
+of the validation archive as downloaded on 8 November 2026:
+`7f77f2e97c9e8ef313ef3a294dafeddf4ea9aa49e4a772e30f140d96b6621a80`.
 
 AIDER: [Zenodo 3888300](https://zenodo.org/records/3888300), CC BY 4.0. C2A:
 [authors' repository](https://github.com/Ragib-Amin-Nihal/C2A). Package versions are in
