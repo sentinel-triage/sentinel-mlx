@@ -1,0 +1,310 @@
+{
+  "status": "frozen on validation before test was read",
+  "selected": {
+    "candidate": "head-polar-fpds",
+    "option": "U10",
+    "threshold": 0.1,
+    "scope": "head",
+    "data": "polar-fpds",
+    "lying": 0.9160636758321273,
+    "fallen": 0.8666666666666667,
+    "others": {
+      "sitting": 0.9822309970384995,
+      "standing": 0.9907216494845361,
+      "other": 0.9852873563218391,
+      "not_fallen": 0.6545893719806763
+    },
+    "unmatched": {
+      "polar": 0.10236332574031891,
+      "fpds": 0.15574468085106383
+    },
+    "score": 0.8913651712493971,
+    "passes_gates": true
+  },
+  "stage_two_needed": false,
+  "halfway_score": 0.7403748474787889,
+  "u40": {
+    "lying": 0.7872648335745297,
+    "fallen": 0.4444444444444444,
+    "others": {
+      "sitting": 0.9664363277393879,
+      "standing": 0.9814432989690721,
+      "other": 0.9595402298850575,
+      "not_fallen": 0.5603864734299517
+    },
+    "unmatched": {
+      "polar": 0.05780182232346241,
+      "fpds": 0.03574468085106383
+    },
+    "score": 0.615854639009487
+  },
+  "r30": {
+    "lying": 0.8958031837916064,
+    "fallen": 0.8339869281045752,
+    "others": {
+      "sitting": 0.9772951628825272,
+      "standing": 0.9876288659793815,
+      "other": 0.9698850574712644,
+      "not_fallen": 0.8478260869565217
+    },
+    "unmatched": {
+      "polar": 0.14393507972665148,
+      "fpds": 0.14382978723404255
+    },
+    "score": 0.8648950559480908
+  },
+  "candidates": [
+    {
+      "candidate": "head-polar",
+      "option": "U40",
+      "threshold": 0.4,
+      "scope": "head",
+      "data": "polar",
+      "lying": 0.8350217076700435,
+      "fallen": 0.3934640522875817,
+      "others": {
+        "sitting": 0.9595261599210266,
+        "standing": 0.9855670103092784,
+        "other": 0.9675862068965517,
+        "not_fallen": 0.5048309178743962
+      },
+      "unmatched": {
+        "polar": 0.033599088838268794,
+        "fpds": 0.013617021276595745
+      },
+      "score": 0.6142428799788126,
+      "passes_gates": false
+    },
+    {
+      "candidate": "head-polar",
+      "option": "U30",
+      "threshold": 0.3,
+      "scope": "head",
+      "data": "polar",
+      "lying": 0.8712011577424024,
+      "fallen": 0.47843137254901963,
+      "others": {
+        "sitting": 0.9693978282329714,
+        "standing": 0.9896907216494846,
+        "other": 0.973103448275862,
+        "not_fallen": 0.5652173913043478
+      },
+      "unmatched": {
+        "polar": 0.04214123006833713,
+        "fpds": 0.029787234042553193
+      },
+      "score": 0.674816265145711,
+      "passes_gates": true
+    },
+    {
+      "candidate": "head-polar",
+      "option": "U25",
+      "threshold": 0.25,
+      "scope": "head",
+      "data": "polar",
+      "lying": 0.8856729377713459,
+      "fallen": 0.5189542483660131,
+      "others": {
+        "sitting": 0.9733464955577492,
+        "standing": 0.9896907216494846,
+        "other": 0.9777011494252874,
+        "not_fallen": 0.5893719806763285
+      },
+      "unmatched": {
+        "polar": 0.049544419134396354,
+        "fpds": 0.04170212765957447
+      },
+      "score": 0.7023135930686795,
+      "passes_gates": true
+    },
+    {
+      "candidate": "head-polar",
+      "option": "U20",
+      "threshold": 0.2,
+      "scope": "head",
+      "data": "polar",
+      "lying": 0.9030390738060782,
+      "fallen": 0.5725490196078431,
+      "others": {
+        "sitting": 0.9763079960513327,
+        "standing": 0.9917525773195877,
+        "other": 0.980919540229885,
+        "not_fallen": 0.6183574879227053
+      },
+      "unmatched": {
+        "polar": 0.058798405466970384,
+        "fpds": 0.06127659574468085
+      },
+      "score": 0.7377940467069606,
+      "passes_gates": true
+    },
+    {
+      "candidate": "head-polar",
+      "option": "U15",
+      "threshold": 0.15,
+      "scope": "head",
+      "data": "polar",
+      "lying": 0.9131693198263386,
+      "fallen": 0.6248366013071895,
+      "others": {
+        "sitting": 0.9802566633761106,
+        "standing": 0.9927835051546392,
+        "other": 0.9841379310344828,
+        "not_fallen": 0.6497584541062802
+      },
+      "unmatched": {
+        "polar": 0.07218109339407745,
+        "fpds": 0.09191489361702128
+      },
+      "score": 0.7690029605667641,
+      "passes_gates": true
+    },
+    {
+      "candidate": "head-polar",
+      "option": "U10",
+      "threshold": 0.1,
+      "scope": "head",
+      "data": "polar",
+      "lying": 0.9232995658465991,
+      "fallen": 0.7084967320261438,
+      "others": {
+        "sitting": 0.983218163869694,
+        "standing": 0.9938144329896907,
+        "other": 0.9857471264367816,
+        "not_fallen": 0.678743961352657
+      },
+      "unmatched": {
+        "polar": 0.09652619589977221,
+        "fpds": 0.15148936170212765
+      },
+      "score": 0.8158981489363715,
+      "passes_gates": true
+    },
+    {
+      "candidate": "head-polar-fpds",
+      "option": "U40",
+      "threshold": 0.4,
+      "scope": "head",
+      "data": "polar-fpds",
+      "lying": 0.8248914616497829,
+      "fallen": 0.6901960784313725,
+      "others": {
+        "sitting": 0.9565646594274433,
+        "standing": 0.9804123711340206,
+        "other": 0.9657471264367816,
+        "not_fallen": 0.4613526570048309
+      },
+      "unmatched": {
+        "polar": 0.0328872437357631,
+        "fpds": 0.0374468085106383
+      },
+      "score": 0.7575437700405777,
+      "passes_gates": false
+    },
+    {
+      "candidate": "head-polar-fpds",
+      "option": "U30",
+      "threshold": 0.3,
+      "scope": "head",
+      "data": "polar-fpds",
+      "lying": 0.8567293777134588,
+      "fallen": 0.7503267973856209,
+      "others": {
+        "sitting": 0.9684106614017769,
+        "standing": 0.9845360824742269,
+        "other": 0.9733333333333334,
+        "not_fallen": 0.5169082125603864
+      },
+      "unmatched": {
+        "polar": 0.04470387243735763,
+        "fpds": 0.04595744680851064
+      },
+      "score": 0.8035280875495399,
+      "passes_gates": false
+    },
+    {
+      "candidate": "head-polar-fpds",
+      "option": "U25",
+      "threshold": 0.25,
+      "scope": "head",
+      "data": "polar-fpds",
+      "lying": 0.8683068017366136,
+      "fallen": 0.7777777777777778,
+      "others": {
+        "sitting": 0.9703849950641659,
+        "standing": 0.98659793814433,
+        "other": 0.9772413793103448,
+        "not_fallen": 0.5434782608695652
+      },
+      "unmatched": {
+        "polar": 0.05039863325740319,
+        "fpds": 0.06042553191489362
+      },
+      "score": 0.8230422897571956,
+      "passes_gates": false
+    },
+    {
+      "candidate": "head-polar-fpds",
+      "option": "U20",
+      "threshold": 0.2,
+      "scope": "head",
+      "data": "polar-fpds",
+      "lying": 0.8856729377713459,
+      "fallen": 0.8104575163398693,
+      "others": {
+        "sitting": 0.9763079960513327,
+        "standing": 0.98659793814433,
+        "other": 0.9811494252873563,
+        "not_fallen": 0.5748792270531401
+      },
+      "unmatched": {
+        "polar": 0.06150341685649203,
+        "fpds": 0.07829787234042553
+      },
+      "score": 0.8480652270556076,
+      "passes_gates": true
+    },
+    {
+      "candidate": "head-polar-fpds",
+      "option": "U15",
+      "threshold": 0.15,
+      "scope": "head",
+      "data": "polar-fpds",
+      "lying": 0.9001447178002895,
+      "fallen": 0.8405228758169935,
+      "others": {
+        "sitting": 0.9782823297137216,
+        "standing": 0.9896907216494846,
+        "other": 0.9836781609195402,
+        "not_fallen": 0.6111111111111112
+      },
+      "unmatched": {
+        "polar": 0.07574031890660592,
+        "fpds": 0.10127659574468086
+      },
+      "score": 0.8703337968086415,
+      "passes_gates": true
+    },
+    {
+      "candidate": "head-polar-fpds",
+      "option": "U10",
+      "threshold": 0.1,
+      "scope": "head",
+      "data": "polar-fpds",
+      "lying": 0.9160636758321273,
+      "fallen": 0.8666666666666667,
+      "others": {
+        "sitting": 0.9822309970384995,
+        "standing": 0.9907216494845361,
+        "other": 0.9852873563218391,
+        "not_fallen": 0.6545893719806763
+      },
+      "unmatched": {
+        "polar": 0.10236332574031891,
+        "fpds": 0.15574468085106383
+      },
+      "score": 0.8913651712493971,
+      "passes_gates": true
+    }
+  ]
+}

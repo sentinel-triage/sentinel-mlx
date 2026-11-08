@@ -1,0 +1,194 @@
+{
+  "split": "val",
+  "images": 7024,
+  "people": {
+    "lying": 691,
+    "sitting": 1013,
+    "standing": 970,
+    "other": 4350
+  },
+  "miss_reason_at_demo_threshold": {
+    "lying": {
+      "found": 577,
+      "low_confidence": 74,
+      "nothing": 4,
+      "poor_box": 36
+    },
+    "sitting": {
+      "found": 972,
+      "low_confidence": 30,
+      "poor_box": 11
+    },
+    "standing": {
+      "found": 956,
+      "poor_box": 4,
+      "low_confidence": 10
+    },
+    "other": {
+      "found": 4209,
+      "low_confidence": 87,
+      "poor_box": 47,
+      "nothing": 7
+    }
+  },
+  "lying_other_class_coco_ids": [],
+  "options": {
+    "U40": {
+      "threshold": 0.4,
+      "passes": 1,
+      "recall_overall": 0.9558656036446469,
+      "recall": {
+        "lying": 0.8350217076700435,
+        "sitting": 0.9595261599210266,
+        "standing": 0.9855670103092784,
+        "other": 0.9675862068965517
+      },
+      "unmatched_per_image": 0.033599088838268794,
+      "boxes_per_image": 0.9977220956719818,
+      "unmatched_elsewhere_per_image": 0.023633257403189067,
+      "annotated_person_with_second_box": 0.010962414578587699,
+      "annotated_person_with_second_box_by_class": {
+        "lying": 0.03328509406657019,
+        "sitting": 0.009871668311944718,
+        "standing": 0.006185567010309278,
+        "other": 0.008735632183908045
+      },
+      "lying_recall_gain": 0.0,
+      "lying_recall_gain_95_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "U30": {
+      "threshold": 0.3,
+      "passes": 1,
+      "recall_overall": 0.9648348519362187,
+      "recall": {
+        "lying": 0.8712011577424024,
+        "sitting": 0.9693978282329714,
+        "standing": 0.9896907216494846,
+        "other": 0.973103448275862
+      },
+      "unmatched_per_image": 0.04214123006833713,
+      "boxes_per_image": 1.0230637813211845,
+      "unmatched_elsewhere_per_image": 0.02847380410022779,
+      "annotated_person_with_second_box": 0.021212984054669703,
+      "annotated_person_with_second_box_by_class": {
+        "lying": 0.060781476121562955,
+        "sitting": 0.019743336623889437,
+        "standing": 0.010309278350515464,
+        "other": 0.017701149425287357
+      },
+      "lying_recall_gain": 0.0361794500723589,
+      "lying_recall_gain_95_interval": [
+        0.02315484804630963,
+        0.05065123010130246
+      ]
+    },
+    "U25": {
+      "threshold": 0.25,
+      "passes": 1,
+      "recall_overall": 0.9696753986332574,
+      "recall": {
+        "lying": 0.8856729377713459,
+        "sitting": 0.9733464955577492,
+        "standing": 0.9896907216494846,
+        "other": 0.9777011494252874
+      },
+      "unmatched_per_image": 0.049544419134396354,
+      "boxes_per_image": 1.0415717539863325,
+      "unmatched_elsewhere_per_image": 0.03402619589977221,
+      "annotated_person_with_second_box": 0.02847380410022779,
+      "annotated_person_with_second_box_by_class": {
+        "lying": 0.08393632416787265,
+        "sitting": 0.02665350444225074,
+        "standing": 0.01134020618556701,
+        "other": 0.023908045977011495
+      },
+      "lying_recall_gain": 0.05065123010130246,
+      "lying_recall_gain_95_interval": [
+        0.03473227206946461,
+        0.06660636758321258
+      ]
+    },
+    "U20": {
+      "threshold": 0.2,
+      "passes": 1,
+      "recall_overall": 0.9740888382687927,
+      "recall": {
+        "lying": 0.9030390738060782,
+        "sitting": 0.9763079960513327,
+        "standing": 0.9917525773195877,
+        "other": 0.980919540229885
+      },
+      "unmatched_per_image": 0.058798405466970384,
+      "boxes_per_image": 1.0647779043280183,
+      "unmatched_elsewhere_per_image": 0.04000569476082005,
+      "annotated_person_with_second_box": 0.039151480637813214,
+      "annotated_person_with_second_box_by_class": {
+        "lying": 0.11432706222865413,
+        "sitting": 0.0384995064165844,
+        "standing": 0.016494845360824743,
+        "other": 0.032413793103448274
+      },
+      "lying_recall_gain": 0.06801736613603471,
+      "lying_recall_gain_95_interval": [
+        0.05065123010130246,
+        0.08683068017366136
+      ]
+    },
+    "U15": {
+      "threshold": 0.15,
+      "passes": 1,
+      "recall_overall": 0.9777904328018223,
+      "recall": {
+        "lying": 0.9131693198263386,
+        "sitting": 0.9802566633761106,
+        "standing": 0.9927835051546392,
+        "other": 0.9841379310344828
+      },
+      "unmatched_per_image": 0.07218109339407745,
+      "boxes_per_image": 1.0968109339407746,
+      "unmatched_elsewhere_per_image": 0.04740888382687927,
+      "annotated_person_with_second_box": 0.05680523917995444,
+      "annotated_person_with_second_box_by_class": {
+        "lying": 0.17655571635311143,
+        "sitting": 0.05133267522211254,
+        "standing": 0.02577319587628866,
+        "other": 0.04597701149425287
+      },
+      "lying_recall_gain": 0.07814761215629518,
+      "lying_recall_gain_95_interval": [
+        0.05933429811866864,
+        0.09840810419681623
+      ]
+    },
+    "U10": {
+      "threshold": 0.1,
+      "passes": 1,
+      "recall_overall": 0.9803530751708428,
+      "recall": {
+        "lying": 0.9232995658465991,
+        "sitting": 0.983218163869694,
+        "standing": 0.9938144329896907,
+        "other": 0.9857471264367816
+      },
+      "unmatched_per_image": 0.09652619589977221,
+      "boxes_per_image": 1.1467824601366743,
+      "unmatched_elsewhere_per_image": 0.061930523917995445,
+      "annotated_person_with_second_box": 0.07958428246013667,
+      "annotated_person_with_second_box_by_class": {
+        "lying": 0.24457308248914617,
+        "sitting": 0.07403751233958539,
+        "standing": 0.03505154639175258,
+        "other": 0.06459770114942529
+      },
+      "lying_recall_gain": 0.08827785817655565,
+      "lying_recall_gain_95_interval": [
+        0.06801736613603471,
+        0.10998552821997098
+      ]
+    }
+  },
+  "note": "POLAR annotates one person per image, so unmatched boxes include real people: an upper bound on false positives. Stock photographs; no person-free scenes."
+}

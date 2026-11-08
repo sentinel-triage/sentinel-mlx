@@ -11,7 +11,7 @@ sys.path[:0] = [str(ROOT), str(ROOT/'training'/'posture'), str(ROOT/'training'/'
 from evaluate_c2a import Models, greedy_match, recall_gain
 from model import aspect_prediction
 from posture_head import SinglePassPosture
-from score_options import OPTIONS as ALL_OPTIONS, option_boxes, select
+from score_options import OPTIONS as ALL_OPTIONS, option_boxes, save_outcomes, select
 from yolo26mlx import YOLO
 
 LYING = 0
@@ -87,6 +87,7 @@ def main():
     p.add_argument('--options', nargs='+', default=DEFAULT_OPTIONS, choices=list(ALL_OPTIONS))
     p.add_argument('--no-posture', action='store_true', help='detection only')
     p.add_argument('--select', type=Path, help='freeze the option choice; validation only')
+    p.add_argument('--dump', type=Path, help='save per-person outcomes')
     p.add_argument('--device', default='mps'); a = p.parse_args()
     if not a.no_posture and not (a.heads and a.crops):
         p.error('--heads and --crops are required unless --no-posture')
@@ -149,6 +150,8 @@ def main():
     if len(everything) > len(labels):
         report['labels_without_image'] = len(everything)-len(labels)
     found = {o: np.concatenate(detected[o]['found']) for o in options}
+    if a.dump:
+        save_outcomes(a.dump, [str(labels[i].relative_to(a.data)) for i in images], images, np.where(fallen, 'fallen', 'not_fallen'), found)
     for option in options:
         hit = found[option]
         report['detection'][option] = {

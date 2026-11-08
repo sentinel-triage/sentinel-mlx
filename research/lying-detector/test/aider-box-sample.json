@@ -1,0 +1,9 @@
+{
+  "method": "48 boxes drawn at random (numpy seed 2026) from the 2,239 boxes of the fine-tuned detector, seed 42, threshold 0.10, on AIDER. Inspected by eye by one reader; a rough count, not an annotation.",
+  "people": [5, 7, 9, 11, 12, 15, 16, 19, 25, 28, 29, 31, 33, 36, 39, 42, 44],
+  "not_people": [0, 1, 2, 3, 4, 6, 8, 10, 13, 20, 21, 26, 27, 30, 32, 35, 37, 41, 43, 46, 47],
+  "unclear": [14, 17, 18, 22, 23, 24, 34, 38, 40, 45],
+  "counts": {"people": 17, "not_people": 21, "unclear": 10},
+  "fire_scenes": {"sampled": 7, "flames_or_fire": 5, "people": 2},
+  "not_people_examples": "flames, cars, rubble, map-like aerial views, buildings, a shadow, a lion, a floating boom"
+}

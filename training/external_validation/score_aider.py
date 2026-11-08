@@ -8,8 +8,9 @@ import zipfile
 import numpy as np
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT/'training'/'lying_detection')]
 from posture_head import SinglePassPosture
+from score_options import OPTIONS, option_boxes
 from yolo26mlx import YOLO
 
 
@@ -21,7 +22,10 @@ def count_rates(counts):
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--zip', type=Path, required=True)
     p.add_argument('--weights', type=Path, required=True); p.add_argument('--out', type=Path, required=True)
-    p.add_argument('--boxes', type=Path, required=True); a = p.parse_args()
+    p.add_argument('--boxes', type=Path, required=True, help='saves the boxes of the last option')
+    p.add_argument('--options', nargs='+', default=['U40', 'R30'], choices=list(OPTIONS)); a = p.parse_args()
+    low = min(OPTIONS[o][0] for o in a.options)
+    rotated = any(OPTIONS[o][1] for o in a.options)
     archive = zipfile.ZipFile(a.zip)
     names = sorted(n for n in archive.namelist() if n.lower().endswith(('.jpg', '.jpeg', '.png')))
     runner = SinglePassPosture(YOLO(str(a.weights), verbose=False), compiled=False)
@@ -32,19 +36,21 @@ def main():
             image = opened.convert('RGB')
         prepared, original, info = runner.preprocess(image)
         output, _ = runner.forward(prepared)
-        upright = runner.persons(output, original, info, .30)
-        merged = runner.with_rotated(image, upright, .30)
+        views = {0: runner.persons(output, original, info, low)}
+        if rotated:
+            views |= runner.rotated_views(image, low)
         scene = name.split('/')[-2]
-        counts.setdefault(scene, {'U40': [], 'R30': []})
-        counts[scene]['U40'].append(int((upright[:, 4] >= .40).sum()))
-        counts[scene]['R30'].append(len(merged))
-        if len(merged):
-            rows.append(np.column_stack((np.full(len(merged), index), merged[:, :5])))
+        counts.setdefault(scene, {o: [] for o in a.options})
+        for option in a.options:
+            found = option_boxes(views, *OPTIONS[option])
+            counts[scene][option].append(len(found))
+        if len(found):
+            rows.append(np.column_stack((np.full(len(found), index), found[:, :5])))
         if (index+1) % 1000 == 0:
             print(index+1, flush=True)
-    everything = {o: sum((v[o] for v in counts.values()), []) for o in ['U40', 'R30']}
+    everything = {o: sum((v[o] for v in counts.values()), []) for o in a.options}
     report = {'images': len(names), 'all_scenes': {o: count_rates(c) for o, c in everything.items()},
-              'by_scene': {scene: {'images': len(v['U40']), **{o: count_rates(v[o]) for o in ['U40', 'R30']}} for scene, v in sorted(counts.items())},
+              'by_scene': {scene: {'images': len(v[a.options[0]]), **{o: count_rates(v[o]) for o in a.options}} for scene, v in sorted(counts.items())},
               'note': 'AIDER has no person annotations and scenes can contain real people, so these are upper bounds on false positives. Aerial views; not a handheld camera.'}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, indent=2))

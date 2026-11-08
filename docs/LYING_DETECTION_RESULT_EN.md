@@ -138,5 +138,7 @@ This is not an iPhone, sustained-load or full camera-to-display figure.
   starts tracks at 0.40 and was not evaluated with these boxes.
 - **Not on iPhone.** The app uses Apple's person detector, which this work did not evaluate.
 - **Next options, untested:** suppressing contained boxes; spreading rotated views across
-  video frames, to keep one pass per frame for people who are not moving; fine-tuning the
-  detector on POLAR's training split, which would also require retraining the posture head.
+  video frames, to keep one pass per frame for people who are not moving.
+- **Fine-tuning the detector was tested later.** Training only its head left the posture head
+  valid and brought back one pass, at a cost in false boxes. See the
+  [results](LYING_DETECTOR_RESULT_EN.md).

@@ -1,0 +1,192 @@
+{
+  "images": 973,
+  "images_without_people": 14,
+  "fallen": 391,
+  "not_fallen": 830,
+  "detection": {
+    "U40": {
+      "fallen_recall": 0.7135549872122762,
+      "not_fallen_recall": 0.8602409638554217,
+      "unmatched_boxes_per_image": 0.03597122302158273,
+      "boxes_on_images_without_people": 0,
+      "fallen_recall_by_split": {
+        "split4": 0.6346153846153846,
+        "split5": 0.5918367346938775,
+        "split6": 1.0,
+        "split7": 0.8,
+        "split8": 0.7182320441988951
+      },
+      "not_fallen_recall_by_split": {
+        "split4": 1.0,
+        "split5": 0.8991477272727273,
+        "split7": 0.7948717948717948,
+        "split8": 0.5595238095238095
+      },
+      "unmatched_boxes_per_image_by_split": {
+        "split4": 0.03418803418803419,
+        "split5": 0.028933092224231464,
+        "split6": 0.023809523809523808,
+        "split7": 0.0392156862745098,
+        "split8": 0.05714285714285714
+      }
+    },
+    "U10": {
+      "fallen_recall": 0.8491048593350383,
+      "not_fallen_recall": 0.927710843373494,
+      "unmatched_boxes_per_image": 0.19938335046248715,
+      "boxes_on_images_without_people": 3,
+      "fallen_recall_by_split": {
+        "split4": 0.6538461538461539,
+        "split5": 0.7959183673469388,
+        "split6": 1.0,
+        "split7": 1.0,
+        "split8": 0.9281767955801105
+      },
+      "not_fallen_recall_by_split": {
+        "split4": 1.0,
+        "split5": 0.9659090909090909,
+        "split7": 0.8974358974358975,
+        "split8": 0.6190476190476191
+      },
+      "unmatched_boxes_per_image_by_split": {
+        "split4": 0.24786324786324787,
+        "split5": 0.18806509945750452,
+        "split6": 0.07142857142857142,
+        "split7": 0.23529411764705882,
+        "split8": 0.21904761904761905
+      }
+    },
+    "recall_differences": {
+      "U10 - U40": {
+        "fallen": {
+          "gain": 0.13554987212276215,
+          "interval_95": [
+            0.10178006553899194,
+            0.16915714396766168
+          ]
+        },
+        "not_fallen": {
+          "gain": 0.06746987951807226,
+          "interval_95": [
+            0.05103186225615546,
+            0.08411271117900791
+          ]
+        }
+      }
+    }
+  },
+  "posture": {
+    "annotated_boxes": {
+      "head": {
+        "fallen_recall": 0.906393861892583,
+        "lying_precision": 0.8859116344271112,
+        "f1": 0.8958083472735557,
+        "not_fallen_called_lying": 0.054939759036144585,
+        "f1_sd": 0.01964621823548166
+      },
+      "crop": {
+        "fallen_recall": 0.90230179028133,
+        "lying_precision": 0.8547020038065642,
+        "f1": 0.8776178358201319,
+        "not_fallen_called_lying": 0.07253012048192772,
+        "f1_sd": 0.0129631710250686
+      },
+      "aspect_rule": {
+        "fallen_recall": 0.9616368286445013,
+        "lying_precision": 0.8909952606635071,
+        "f1": 0.9249692496924969,
+        "not_fallen_called_lying": 0.05542168674698795,
+        "f1_sd": 0.0
+      },
+      "head_minus_crop_f1": {
+        "difference": 0.018190511453423874,
+        "interval_95": [
+          0.0018791071507631902,
+          0.03392611715926206
+        ]
+      },
+      "head_minus_aspect_f1": {
+        "difference": -0.029160902418941204,
+        "interval_95": [
+          -0.04586721997429544,
+          -0.012875557670976883
+        ]
+      }
+    },
+    "detector_boxes_U40": {
+      "head": {
+        "fallen_recall": 0.6731457800511509,
+        "lying_precision": 0.9902682494887239,
+        "f1": 0.8013785481529851,
+        "not_fallen_called_lying": 0.003641456582633053,
+        "f1_sd": 0.010936617515153044
+      },
+      "crop": {
+        "fallen_recall": 0.6588235294117647,
+        "lying_precision": 0.9500663821466391,
+        "f1": 0.7779975740091081,
+        "not_fallen_called_lying": 0.019047619047619046,
+        "f1_sd": 0.007556759526179438
+      },
+      "aspect_rule": {
+        "fallen_recall": 0.690537084398977,
+        "lying_precision": 0.989010989010989,
+        "f1": 0.8132530120481928,
+        "not_fallen_called_lying": 0.004201680672268907,
+        "f1_sd": 0.0
+      },
+      "head_minus_crop_f1": {
+        "difference": 0.023380974143877076,
+        "interval_95": [
+          0.010962823317798267,
+          0.03705270699561894
+        ]
+      },
+      "head_minus_aspect_f1": {
+        "difference": -0.011874463895207632,
+        "interval_95": [
+          -0.026266409336847367,
+          0.0019516559252942968
+        ]
+      }
+    },
+    "detector_boxes_U10": {
+      "head": {
+        "fallen_recall": 0.8025575447570332,
+        "lying_precision": 0.9667725479309878,
+        "f1": 0.876945953225953,
+        "not_fallen_called_lying": 0.014025974025974029,
+        "f1_sd": 0.01039994613444167
+      },
+      "crop": {
+        "fallen_recall": 0.7867007672634271,
+        "lying_precision": 0.9379985100820601,
+        "f1": 0.8556015753696599,
+        "not_fallen_called_lying": 0.026493506493506493,
+        "f1_sd": 0.007318929742390875
+      },
+      "aspect_rule": {
+        "fallen_recall": 0.8235294117647058,
+        "lying_precision": 0.9698795180722891,
+        "f1": 0.8907330567081605,
+        "not_fallen_called_lying": 0.012987012987012988,
+        "f1_sd": 0.0
+      },
+      "head_minus_crop_f1": {
+        "difference": 0.021344377856293173,
+        "interval_95": [
+          0.009147447091981523,
+          0.03484288575448904
+        ]
+      },
+      "head_minus_aspect_f1": {
+        "difference": -0.013787103482207463,
+        "interval_95": [
+          -0.027483943250633087,
+          -0.0007782972863610089
+        ]
+      }
+    }
+  },
+  "note": "Real people, mostly indoors, camera at about 76 cm. Frames come from short sequences with few actors, so the image bootstrap understates uncertainty. Not fallen includes people lying on a sofa or bed. Not a disaster setting and not clinical validation."
+}

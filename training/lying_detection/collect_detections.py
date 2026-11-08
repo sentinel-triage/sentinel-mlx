@@ -21,6 +21,7 @@ def main():
     p = argparse.ArgumentParser(); p.add_argument('--zip', type=Path, required=True)
     p.add_argument('--data', type=Path, required=True); p.add_argument('--weights', type=Path, required=True)
     p.add_argument('--split', choices=['val', 'test'], required=True); p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--upright-only', action='store_true', help='skip the rotated passes')
     a = p.parse_args()
     if a.out.exists():
         raise FileExistsError(a.out)
@@ -42,7 +43,7 @@ def main():
         with Image.open(io.BytesIO(archive.read(source))) as opened:
             image = opened.convert('RGB')
         index = len(truth)
-        for degrees in (0, *ROTATIONS):
+        for degrees in ((0,) if a.upright_only else (0, *ROTATIONS)):
             view = image if degrees == 0 else rotate_view(image, degrees)
             prepared, original, info = runner.preprocess(view)
             output, _ = runner.forward(prepared)

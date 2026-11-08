@@ -89,9 +89,17 @@ def select(options, classes, baseline=BASELINE):
     return min(tied, key=lambda n: (options[n]['passes'], -options[n]['threshold'])), sorted(passing)
 
 
+def save_outcomes(path, names, images, groups, found):
+    """Per-person found flags for each option, so two detectors can be compared person by person."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, names=np.asarray(names), images=np.asarray(images), groups=np.asarray(groups),
+                        **{f'found_{option}': np.asarray(hit, dtype=bool) for option, hit in found.items()})
+
+
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--detections', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True); p.add_argument('--select', type=Path)
+    p.add_argument('--dump', type=Path, help='save per-person outcomes')
     p.add_argument('--options', nargs='+', default=list(OPTIONS)); a = p.parse_args()
     data = np.load(a.detections)
     truth, classes = data['truth'], [str(c) for c in data['classes']]
@@ -118,6 +126,8 @@ def main():
                          'unmatched_elsewhere_per_image': float(np.mean([e[1] for e in extras])),
                          'annotated_person_with_second_box': float(doubled.mean()),
                          'annotated_person_with_second_box_by_class': {c: float(doubled[target == k].mean()) for k, c in enumerate(classes)}}
+    if a.dump:
+        save_outcomes(a.dump, data['images'], np.arange(len(target)), np.array(classes)[target], found)
     rng = np.random.default_rng(2026)
     lying = np.flatnonzero(target == LYING)
     samples = [rng.choice(lying, len(lying)) for _ in range(2000)]

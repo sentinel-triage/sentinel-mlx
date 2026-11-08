@@ -17,7 +17,8 @@ Frozen models were run on three datasets they had never seen, with nothing tuned
   threshold from 0.40 to 0.30 added 5.5 points of fallen recall and the rotated views added
   33.5 more. The best one-pass option chosen there, `U15`, reached **66.2%** on test. That is
   about a third of `R30`'s gain, with more unmatched boxes than `R30` (0.18 against 0.08 per
-  image). No one-pass threshold tested comes close to the rotated views.
+  image). No one-pass threshold tested comes close to the rotated views. A
+  [fine-tuned detector](LYING_DETECTOR_RESULT_EN.md) later did, at more false boxes.
 - **Its false boxes depend on the scene.** They stayed low indoors on E-FPDS (0.05 to 0.08
   unmatched boxes per image). On AIDER's aerial disaster scenes `R30` nearly doubled person
   boxes, and about half of a sample of those it adds were not people: fire, wrecked cars, a

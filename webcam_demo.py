@@ -11,6 +11,7 @@ from temporal_tracking import Observation, TemporalTracker, estimate_posture
 MODEL_PATH = "models/yolo26n.npz"
 CONF_THRESHOLD = 0.40
 ROTATED_CONF_THRESHOLD = 0.30
+FINE_TUNED_CONF_THRESHOLD = 0.10
 PERSON_CLASS = 0
 
 # BGR colors
@@ -122,12 +123,17 @@ def main():
     parser.add_argument('--posture-head', help='Learned posture head checkpoint; default is the aspect-ratio rule')
     parser.add_argument('--rotated-detection', action='store_true',
                         help='Also detect on rotated views at 0.30; finds more lying people, costs two more passes')
+    parser.add_argument('--detector-weights',
+                        help='Fine-tuned weights, a file named yolo26n.npz, used at 0.10; default is the COCO detector at 0.40')
     args = parser.parse_args()
     if args.rotated_detection and (args.track or not args.posture_head):
         parser.error('--rotated-detection needs --posture-head and is not evaluated with --track')
+    if args.detector_weights and (args.track or args.rotated_detection):
+        parser.error('--detector-weights is not evaluated with --track or --rotated-detection')
     tracker = TemporalTracker() if args.track else None
-    print(f"Loading {MODEL_PATH}...", flush=True)
-    model = YOLO(MODEL_PATH)
+    weights = args.detector_weights or MODEL_PATH
+    print(f"Loading {weights}...", flush=True)
+    model = YOLO(weights)
     single_pass = None
     if args.posture_head:
         from posture_head import LABELS, SinglePassPosture, load_head
@@ -150,7 +156,8 @@ def main():
                 print("Camera capture stopped", flush=True)
                 break
             frame_count += 1
-            threshold = 0.1 if tracker else ROTATED_CONF_THRESHOLD if args.rotated_detection else CONF_THRESHOLD
+            threshold = (0.1 if tracker else ROTATED_CONF_THRESHOLD if args.rotated_detection
+                         else FINE_TUNED_CONF_THRESHOLD if args.detector_weights else CONF_THRESHOLD)
 
             counts = dict.fromkeys(POSTURE_COLORS, 0)
             total = 0

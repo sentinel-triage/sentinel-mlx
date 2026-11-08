@@ -1,0 +1,47 @@
+{
+  "images": 6433,
+  "all_scenes": {
+    "U10": {
+      "boxes_per_image": 0.3144722524483134,
+      "images_with_a_box": 0.19726410694854657
+    }
+  },
+  "by_scene": {
+    "collapsed_building": {
+      "images": 511,
+      "U10": {
+        "boxes_per_image": 0.4344422700587084,
+        "images_with_a_box": 0.2583170254403131
+      }
+    },
+    "fire": {
+      "images": 521,
+      "U10": {
+        "boxes_per_image": 0.4932821497120921,
+        "images_with_a_box": 0.3742802303262956
+      }
+    },
+    "flooded_areas": {
+      "images": 526,
+      "U10": {
+        "boxes_per_image": 0.08935361216730038,
+        "images_with_a_box": 0.06463878326996197
+      }
+    },
+    "normal": {
+      "images": 4390,
+      "U10": {
+        "boxes_per_image": 0.2223234624145786,
+        "images_with_a_box": 0.1571753986332574
+      }
+    },
+    "traffic_incident": {
+      "images": 485,
+      "U10": {
+        "boxes_per_image": 1.0742268041237113,
+        "images_with_a_box": 0.44948453608247424
+      }
+    }
+  },
+  "note": "AIDER has no person annotations and scenes can contain real people, so these are upper bounds on false positives. Aerial views; not a handheld camera."
+}

@@ -197,6 +197,40 @@ class WebcamRotatedTests(unittest.TestCase):
             with patch.object(sys, 'argv', ['webcam_demo.py', *argv]), patch('sys.stderr'), self.assertRaises(SystemExit):
                 demo.main()
 
+    def run_demo_once(self, demo, argv):
+        box = np.array([[20, 50, 70, 150, .12, 0]], dtype=np.float32)
+        runner = Mock(); runner.predict.return_value = (box, np.array([[.7, .1, .1, .1]], dtype=np.float32))
+        capture = Mock(); capture.isOpened.return_value = True
+        capture.read.side_effect = [(True, np.zeros((480, 640, 3), np.uint8)), (False, None)]
+        with patch.object(demo, 'YOLO') as yolo, patch('posture_head.load_head'), \
+                patch('posture_head.SinglePassPosture', return_value=runner), \
+                patch.object(demo.cv2, 'VideoCapture', return_value=capture), \
+                patch.object(demo.cv2, 'namedWindow'), patch.object(demo.cv2, 'imshow'), \
+                patch.object(demo.cv2, 'waitKey', return_value=-1), patch.object(demo.cv2, 'destroyAllWindows'), \
+                patch.object(demo, 'render_sidebar', wraps=demo.render_sidebar) as sidebar, \
+                patch.object(sys, 'argv', ['webcam_demo.py', *argv]):
+            demo.main()
+        return yolo, runner, sidebar
+
+    def test_fine_tuned_weights_load_at_their_frozen_threshold_in_one_pass(self):
+        demo = self.load_demo()
+        yolo, runner, sidebar = self.run_demo_once(demo, ['--posture-head', 'h', '--detector-weights', 'runs/x/yolo26n.npz'])
+        yolo.assert_called_once_with('runs/x/yolo26n.npz')
+        self.assertEqual(runner.predict.call_args.kwargs, {'conf': demo.FINE_TUNED_CONF_THRESHOLD, 'rotated': False})
+        self.assertEqual(sidebar.call_args.args[3]['LYING'], 1)
+
+    def test_the_default_detector_and_threshold_do_not_change(self):
+        demo = self.load_demo()
+        yolo, runner, _ = self.run_demo_once(demo, ['--posture-head', 'h'])
+        yolo.assert_called_once_with(demo.MODEL_PATH)
+        self.assertEqual(runner.predict.call_args.kwargs, {'conf': demo.CONF_THRESHOLD, 'rotated': False})
+
+    def test_fine_tuned_weights_reject_unevaluated_combinations(self):
+        demo = self.load_demo()
+        for extra in (['--track'], ['--posture-head', 'h', '--rotated-detection']):
+            with patch.object(sys, 'argv', ['webcam_demo.py', '--detector-weights', 'w', *extra]), patch('sys.stderr'), self.assertRaises(SystemExit):
+                demo.main()
+
 
 if __name__ == '__main__':
     unittest.main()

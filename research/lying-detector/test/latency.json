@@ -1,0 +1,21 @@
+{
+  "current_U40": {
+    "p50_ms": 8.186562568880618,
+    "p95_ms": 8.35702084004879,
+    "mean_boxes": 1.085,
+    "samples": 200
+  },
+  "current_R30": {
+    "p50_ms": 25.375812547281384,
+    "p95_ms": 25.70228681433946,
+    "mean_boxes": 1.27,
+    "samples": 200
+  },
+  "fine_tuned_U10": {
+    "p50_ms": 8.295020903460681,
+    "p95_ms": 8.538266026880592,
+    "mean_boxes": 1.255,
+    "samples": 200
+  },
+  "note": "Detection plus posture head per frame, compiled as in the demo, after one warm-up round, on an Apple M4, 200 E-FPDS test frames spaced evenly. Not an iPhone, sustained-load or camera-to-display figure."
+}
