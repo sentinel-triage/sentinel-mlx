@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT/'training'/'external_validation'), str(ROOT/'training'/'keypoints')]
 from evaluate_fpds import labelled_frames
 from evaluate_keypoints_fpds import match_frames
+from build_deposit import BOX_COLUMNS, POSE_COLUMNS, assert_no_labels, columns_at, detection_table
 from supplementary_tables import bootstrap_weights, runtime_comparison, learned_alpha, metric_matrix, p_value, paired, value_and_interval
 from pose_features import (first_study_people, person_boxes, COLUMNS, HIPS, KNEES, LYING, SHOULDERS, SITTING, STANDING, class_scores, features, fit_lr, fit_mlp, group_rows, keypoint_rule, matched_rows)
 
@@ -147,6 +148,27 @@ class PersonBoxesTests(unittest.TestCase):
 
     def test_no_boxes_gives_an_empty_five_column_array(self):
         self.assertEqual(person_boxes(self.Model(None), 'image', .25, 640).shape, (0, 5))
+
+
+class DepositTests(unittest.TestCase):
+    def test_detection_rows_name_the_image_and_keep_the_float32(self):
+        value = np.float32(123.456789)
+        header, rows = detection_table(np.array(['a.jpg', 'b.jpg']), np.array([[1, value, 2, 3, 4, .5]], dtype=np.float32), BOX_COLUMNS)
+        self.assertEqual(header, ['image', *BOX_COLUMNS])
+        self.assertEqual(rows[0][0], 'b.jpg')
+        self.assertEqual(np.float32(float(rows[0][1])), value)
+
+    def test_columns_that_look_like_labels_are_refused(self):
+        assert_no_labels(['image', 'tau', 'keypoint_mlp', *POSE_COLUMNS])
+        for column in ('target', 'class_id', 'action', 'label'):
+            with self.assertRaises(ValueError):
+                assert_no_labels(['image', column])
+
+    def test_predictions_read_back_per_threshold_with_missed_as_minus_one(self):
+        rows = [['a.jpg', '0.25', 'lying'], ['a.jpg', '0.40', 'missed'], ['b.jpg', '0.40', 'standing']]
+        images, columns = columns_at(['image', 'tau', 'method'], rows, '0.40')
+        self.assertEqual(images, ['a.jpg', 'b.jpg'])
+        self.assertEqual(columns['method'].tolist(), [-1, STANDING])
 
 
 class RuntimeComparisonTests(unittest.TestCase):
