@@ -77,3 +77,13 @@ python training/keypoints/collect_pose.py --weights public-data/yolo26n-pose/yol
 python training/keypoints/evaluate_keypoints_fpds.py --cache runs/keypoints/pose-fpds-test.npz --fpds public-data/fpds/test --models runs/keypoints/models.joblib --reference runs/keypoints/reference-fpds-test.npz --out research/keypoints/fpds-test.json
 python training/keypoints/diagnose_misses.py --cache runs/keypoints/pose-fpds-test.npz --fpds public-data/fpds/test --reference runs/keypoints/reference-fpds-test.npz --out research/keypoints/fpds-test-misses.json
 ```
+
+## Supplementary Tables S1 and S2
+
+The manuscript's first study reports overall scores and per-class recall, and refers to supplementary tables for precision, F1 and the threshold 0.25. The per-class outputs of that run were not available when the tables were prepared, so `collect_first_study.py` and `supplementary_tables.py` repeat its design in one new run: the same 2,655 people, no duplicate filter and no minimum box size, YOLO26n under Ultralytics for person boxes (`yolo26n.pt`, assets release v8.4.0, SHA-256 `9b09cc8b…4fef`), the same pose model, the same folds and 2,000 bootstrap resamples. The report compares the new run with the manuscript's point estimates for the original. With `--mlx-cache` it also scores the deployed heuristic on person boxes from YOLO26n in MLX, under `runtime_comparison`; the manuscript's limitation (iii) quotes those values.
+
+```bash
+python training/keypoints/collect_first_study.py --polar-zip public-data/polar/POLAR.zip --detector public-data/yolo26n/yolo26n.pt --pose-weights public-data/yolo26n-pose/yolo26n-pose.pt --pose-cache runs/keypoints/pose-polar.npz --out runs/keypoints/first-study-ultralytics.npz
+python training/keypoints/collect_first_study.py --runtime mlx --polar-zip public-data/polar/POLAR.zip --detector models/yolo26n.npz --pose-weights public-data/yolo26n-pose/yolo26n-pose.pt --pose-cache runs/keypoints/pose-polar.npz --out runs/keypoints/first-study-mlx.npz
+python training/keypoints/supplementary_tables.py --cache runs/keypoints/first-study-ultralytics.npz --mlx-cache runs/keypoints/first-study-mlx.npz --out research/keypoints/supplementary-tables.json --tex paper/jrtip-v6/sentinel_jrtip_v6_supplementary.tex
+```

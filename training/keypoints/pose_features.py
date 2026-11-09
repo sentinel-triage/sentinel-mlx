@@ -15,6 +15,7 @@ from prepare import MAP, validate_person
 
 LYING, SITTING, STANDING = 0, 1, 2
 THRESHOLDS = {'0.25': .25, '0.40': .40}
+FIRST_STUDY_ACTIONS = {'lying': LYING, 'sit': SITTING, 'stand': STANDING}
 KEYPOINTS, COLUMNS = 17, 5+17*3   # x1 y1 x2 y2 score, then x y confidence per keypoint
 SHOULDERS, HIPS, KNEES = [5, 6], [11, 12], [13, 14]
 MIN_CONFIDENCE, TORSO_LYING, THIGH_SITTING = .3, 60, 50
@@ -90,6 +91,32 @@ def class_scores(target, predicted, classes):
         precision, recall = hits/max(int((predicted == value).sum()), 1), hits/max(int((target == value).sum()), 1)
         scores[name] = {'precision': precision, 'recall': recall, 'f1': 2*precision*recall/max(precision+recall, 1e-12)}
     return {'macro_f1': float(np.mean([s['f1'] for s in scores.values()])), 'accuracy': float((target == predicted).mean()), 'per_class': scores}
+
+
+def person_boxes(model, image, confidence, size):
+    """Boxes and scores of COCO class 0 from one Ultralytics pass on CPU, as rows of x1, y1, x2, y2, score."""
+    boxes = model.predict(image, conf=confidence, imgsz=size, device='cpu', classes=[0], verbose=False)[0].boxes
+    if boxes is None or len(boxes) == 0:
+        return np.empty((0, 5), dtype=np.float32)
+    return np.column_stack([boxes.xyxy.cpu().numpy(), boxes.conf.cpu().numpy()]).astype(np.float32)
+
+
+def first_study_people(archive):
+    """The manuscript's first POLAR study: test images with one person labelled lying, sitting or standing.
+
+    That study came before the duplicate filter and the minimum box size, so neither applies."""
+    people = []
+    for name in sorted(n for n in archive.namelist() if n.startswith('Annotations/test/') and n.endswith('.json')):
+        record = json.loads(archive.read(name))
+        if len(record['persons']) != 1:
+            continue
+        person = record['persons'][0]
+        active = [action for action, on in person['actions'].items() if on]
+        if len(active) == 1 and active[0] in FIRST_STUDY_ACTIONS:
+            b = person['bndbox']
+            people.append({'source_image': f'images/test/{record["filename"]}', 'box': [float(b[k]) for k in ('xmin', 'ymin', 'xmax', 'ymax')],
+                           'class_id': FIRST_STUDY_ACTIONS[active[0]]})
+    return people
 
 
 def polar_test_people(archive, data):

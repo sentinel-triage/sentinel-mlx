@@ -1,14 +1,18 @@
+import io
+import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+import zipfile
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT/'training'/'external_validation'), str(ROOT/'training'/'keypoints')]
 from evaluate_fpds import labelled_frames
 from evaluate_keypoints_fpds import match_frames
-from pose_features import (COLUMNS, HIPS, KNEES, LYING, SHOULDERS, SITTING, STANDING, class_scores, features, fit_lr, fit_mlp, group_rows, keypoint_rule, matched_rows)
+from supplementary_tables import bootstrap_weights, runtime_comparison, learned_alpha, metric_matrix, p_value, paired, value_and_interval
+from pose_features import (first_study_people, person_boxes, COLUMNS, HIPS, KNEES, LYING, SHOULDERS, SITTING, STANDING, class_scores, features, fit_lr, fit_mlp, group_rows, keypoint_rule, matched_rows)
 
 
 def row(box, score=.9, points=None):
@@ -97,6 +101,112 @@ class RecipeTests(unittest.TestCase):
         self.assertEqual(mlp.alpha, 1e-3)
         self.assertTrue(mlp.early_stopping)
         self.assertEqual(fit_lr(x, y)[-1].C, 1.)
+
+
+class FirstStudyTests(unittest.TestCase):
+    def test_keeps_small_boxes_and_only_three_actions(self):
+        def record(name, action, box=(1, 2, 14, 50)):
+            actions = {'stand': 0, 'sit': 0, 'lying': 0, 'run': 0, action: 1}
+            return json.dumps({'filename': name, 'width': 100, 'height': 100, 'persons': [{'bndbox': dict(zip(('xmin', 'ymin', 'xmax', 'ymax'), box)), 'actions': actions}]})
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w') as archive:
+            archive.writestr('Annotations/test/a.json', record('a.jpg', 'stand'))
+            archive.writestr('Annotations/test/b.json', record('b.jpg', 'run'))
+            archive.writestr('Annotations/train/c.json', record('c.jpg', 'lying'))
+        people = first_study_people(zipfile.ZipFile(buffer))
+        self.assertEqual([p['source_image'] for p in people], ['images/test/a.jpg'])
+        self.assertEqual(people[0]['class_id'], STANDING)
+        self.assertEqual(people[0]['box'], [1., 2., 14., 50.])
+
+
+class PersonBoxesTests(unittest.TestCase):
+    class Array:
+        def __init__(self, values):
+            self.values = np.array(values, dtype=np.float32)
+
+        def cpu(self):
+            return self
+
+        def numpy(self):
+            return self.values
+
+    class Model:
+        def __init__(self, boxes):
+            self.boxes, self.kwargs = boxes, None
+
+        def predict(self, image, **kwargs):
+            self.kwargs = kwargs
+            return [type('Result', (), {'boxes': self.boxes})()]
+
+    def test_asks_for_people_only_and_keeps_box_and_score(self):
+        boxes = type('Boxes', (), {'xyxy': self.Array([[1, 2, 3, 4], [5, 6, 7, 8]]), 'conf': self.Array([.9, .3]), '__len__': lambda self: 2})()
+        model = self.Model(boxes)
+        found = person_boxes(model, 'image', .25, 640)
+        np.testing.assert_array_almost_equal(found, [[1, 2, 3, 4, .9], [5, 6, 7, 8, .3]])
+        self.assertEqual(model.kwargs, {'conf': .25, 'imgsz': 640, 'device': 'cpu', 'classes': [0], 'verbose': False})
+
+    def test_no_boxes_gives_an_empty_five_column_array(self):
+        self.assertEqual(person_boxes(self.Model(None), 'image', .25, 640).shape, (0, 5))
+
+
+class RuntimeComparisonTests(unittest.TestCase):
+    cache = {'names': np.array(['a', 'b']), 'boxes': np.array([[0, 0, 10, 40], [0, 0, 40, 10]], dtype=np.float32), 'target': np.array([STANDING, LYING]),
+             'detector': np.array([[0, 0, 0, 10, 40, .9], [1, 0, 0, 40, 10, .9]], dtype=np.float32)}
+
+    def test_counts_people_each_runtime_misses(self):
+        mlx = {**self.cache, 'detector': self.cache['detector'][:1]}
+        at = runtime_comparison(self.cache, mlx, bootstrap_weights(2, resamples=20))['0.40']
+        self.assertEqual((at['ultralytics']['unmatched'], at['mlx']['unmatched']), (0, 1))
+        self.assertEqual(at['ultralytics']['per_class']['lying']['recall']['value'], 1)
+        self.assertEqual(at['mlx']['per_class']['lying']['recall']['value'], 0)
+        self.assertEqual((at['mlx_minus_ultralytics']['only_mlx_correct'], at['mlx_minus_ultralytics']['only_ultralytics_correct']), (0, 1))
+
+    def test_refuses_caches_of_different_people(self):
+        with self.assertRaises(ValueError):
+            runtime_comparison(self.cache, {**self.cache, 'target': np.array([LYING, LYING])}, bootstrap_weights(2, resamples=2))
+
+
+class SupplementaryStatisticsTests(unittest.TestCase):
+    target = np.array([LYING, LYING, SITTING, STANDING, STANDING])
+    predicted = np.array([LYING, -1, SITTING, SITTING, STANDING])
+
+    def test_matrix_matches_class_scores_with_misses(self):
+        row_ = metric_matrix(self.target, self.predicted, np.ones(5))[0]
+        expected = class_scores(self.target, self.predicted, {'standing': STANDING, 'sitting': SITTING, 'lying': LYING})
+        np.testing.assert_allclose(row_[:3], [expected['per_class']['standing'][k] for k in ('precision', 'recall', 'f1')])
+        np.testing.assert_allclose(row_[6:9], [expected['per_class']['lying'][k] for k in ('precision', 'recall', 'f1')])
+        self.assertAlmostEqual(row_[9], expected['macro_f1'])
+        self.assertAlmostEqual(row_[10], expected['accuracy'])
+
+    def test_resamples_are_repeatable_and_keep_the_sample_size(self):
+        first, second = bootstrap_weights(5, resamples=20, seed=7), bootstrap_weights(5, resamples=20, seed=7)
+        np.testing.assert_array_equal(first, second)
+        self.assertTrue((first.sum(1) == 5).all())
+
+    def test_paired_counts_and_exact_mcnemar(self):
+        target = np.zeros(10, dtype=int)
+        base, new = np.array([0, 0, 1, 1, 1, 1, 1, 1, 1, 1]), np.array([1, 1, 0, 0, 0, 0, 0, 0, 0, 0])
+        result = paired(target, base, new, bootstrap_weights(10, resamples=50))
+        self.assertEqual((result['only_method_correct'], result['only_heuristic_correct']), (8, 2))
+        self.assertAlmostEqual(result['mcnemar_exact_p'], .109375)
+
+    def test_learned_alpha_marks_misses(self):
+        rows, target = [], []
+        for i in range(30):
+            wide = i % 2 == 0
+            rows.append(row([0, 0, 200, 50] if wide else [0, 0, 50, 200]))
+            target.append(LYING if wide else STANDING)
+        chosen, found = np.stack(rows), np.ones(30, dtype=bool)
+        found[3] = False
+        predicted = learned_alpha(np.array(target), found, chosen)
+        self.assertEqual(predicted[3], -1)
+        self.assertEqual(int((predicted == np.array(target)).sum()), 29)
+
+    def test_text_of_values(self):
+        self.assertEqual(value_and_interval({'value': .5, 'interval_95': [.4, .6]}), '0.500 (0.400--0.600)')
+        self.assertEqual(value_and_interval({'value': .013, 'interval_95': [-.004, .03]}, signed=True), '+0.013 (--0.004 to 0.030)')
+        self.assertEqual(p_value(.002), '0.002')
+        self.assertEqual(p_value(2.3e-9), '2.3 $\\times$ 10$^{-9}$')
 
 
 class FrameListTests(unittest.TestCase):
