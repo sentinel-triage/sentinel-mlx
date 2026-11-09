@@ -125,7 +125,7 @@ Post hoc, at 0.40, selecting nothing. Recall %, pose against `U40`:
 Split 5 holds 704 of the 830 not fallen people. 266 not fallen people were found by `U40` and not by the pose
 model, and 25 the other way round. Those the pose model missed have a median height of 14.2% of the frame, against
 37.5% for those it found. 251 of the 332 misses had no box at all in the frame. The nine sampled misses from split 5
-that were inspected all showed people upright at the far end of a corridor, and the one from split 8 a person in a dark doorway. On E-FPDS validation, the same model at 0.40 found
+that the author checked against the AI assistant's description all showed people upright at the far end of a corridor. In the AI assistant's look, the one from split 8 showed a person in a dark doorway. On E-FPDS validation, the same model at 0.40 found
 87.9% of not fallen people, so this depends on the scenes.
 
 For fallen people, the pose model found 97 that `U40` missed and missed 27 that `U40` found.

@@ -161,7 +161,7 @@ positives.
 | Normal | 4,390 | 0.069 | 0.139 | 4.6% | 8.9% |
 | All | 6,433 | 0.102 | 0.198 | 5.5% | 10.9% |
 
-Random samples of 48 boxes each were inspected by eye. This is one reader's rough count, and
+Random samples of 48 boxes each were inspected by the AI assistant. This is a rough count that no person checked, and
 some blurred figures are hard to judge:
 
 | Sample | Not a person | Person or plausibly one |
@@ -234,7 +234,7 @@ inspection of `U40` boxes.
   the AIDER and C2A results, before any E-FPDS result.
 - C2A people are pasted cut-outs, so results may reflect compositing artifacts. C2A has no
   license file; images were used for evaluation only and are not redistributed.
-- AIDER has no person annotations, and its sample inspection is one reader's rough count.
+- AIDER has no person annotations, and its sample inspection is the AI assistant's rough count.
 - AIDER and C2A are aerial views. The diagnostic on box sizes was added after the result; every
   other measure follows the protocol.
 - The decomposition was planned after the E-FPDS test result, which motivated it. Its choices

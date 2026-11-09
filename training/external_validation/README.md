@@ -22,7 +22,7 @@ and `bent` and `kneeling` to `other`.
 
 **AIDER, all classes.** Real aerial disaster and normal scenes with no person annotations.
 Person boxes per image for `U40` and `R30`, by scene type. Scenes can contain real people, so
-this is an upper bound on false positives, and a random sample of boxes is inspected by eye.
+this is an upper bound on false positives, and a random sample of boxes is inspected visually by the AI assistant.
 
 **SARD** is real drone footage of actors simulating injured people. Its file is limited to
 IEEE DataPort subscribers, so it joins this protocol unchanged only if the authors provide it.

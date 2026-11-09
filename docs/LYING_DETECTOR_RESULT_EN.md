@@ -138,10 +138,11 @@ Person boxes per image, an upper bound on false positives.
 
 Images with at least one box went from 5.5% (`U40`) and 10.9% (`R30`) to 20.0%.
 
-A random sample of 48 of seed 42's 2,239 boxes was inspected by eye. This is one reader's rough
-count: 17 were people, 21 were not, and 10 were unclear. Those that were not included flames,
-cars, rubble, buildings, map-like aerial views, a shadow and a lion. Of the 7 boxes sampled in
-fire scenes, 5 were flames. The sample counts all boxes, not only those added over `R30`. AIDER
+A random sample of 48 of seed 42's 2,239 boxes was counted by the author, without seeing the AI
+assistant's labels: 20 were people, 11 were flames and 17 were something else. Of the 7 boxes
+sampled in fire scenes, 5 were flames. This is a rough count. The assistant's earlier count (17
+people, 21 not, 10 unclear) agreed on 36 of the 38 boxes it classified. Those it classed as not
+people included cars, rubble, buildings, map-like aerial views, a shadow and a lion. The sample counts all boxes, not only those added over `R30`. AIDER
 is aerial, while the intended camera is handheld or head-worn, so this may not carry over.
 
 ## Speed

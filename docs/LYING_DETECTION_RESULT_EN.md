@@ -99,7 +99,7 @@ on unannotated people. The head's lying recall remains below the crop model's.
 
 An inspection of 48 randomly sampled boxes that `R30` adds on validation found about 6 to 8
 not on any person, including blurred objects and dark regions. The rest were partial boxes
-on the annotated person or boxes on other people. This is one reader's rough count.
+on the annotated person or boxes on other people. This is the AI assistant's rough count, which no person checked.
 
 Boxes from different views can overlap too little for NMS at IoU 0.5 to merge them. Running
 the real demo on lying people that `U40` misses, 2 of 10 frames showed three `LYING` boxes
