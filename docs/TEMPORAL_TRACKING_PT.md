@@ -16,7 +16,7 @@ python webcam_demo.py --track
 
 Sem `--track`, a demonstração mantém o modo sem rastreador. O pacote opcional
 fixa Ultralytics 8.4.153 e lap 0.5.12. Ultralytics tem licença AGPL-3.0 ou
-comercial; a licença Apache do repositório não substitui a das dependências.
+comercial; a licença do repositório não substitui a das dependências.
 Esse backend desktop traz dependências como PyTorch: não é a implementação
 nativa proposta para o iPhone.
 

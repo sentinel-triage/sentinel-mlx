@@ -161,8 +161,9 @@ Whole model: 2,591,854 YOLO26n parameters plus 215,972 in the head, about 2.81M.
   label changes, so a flickering head shortens it. The blueprint's per-track smoothing
   is not implemented.
 - **Not implemented:** backbone fine-tuning, HRNet privileged learning, the other baselines.
-- **License.** `yolo-mlx` and the YOLO26 weights are AGPL-3.0. The head trains on and runs
-  with them, which needs review against the restricted license proposed in PR #3.
+- **License.** `yolo-mlx` and the YOLO26 weights are AGPL-3.0, and the head trains on and runs
+  with them. The repository follows that license; see ADR-006b in the
+  [architecture decisions](ARCHITECTURE_DECISIONS.md).
 
 ## Reproduction
 

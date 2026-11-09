@@ -147,7 +147,12 @@ veteran. Domain framing and use-case validation.
 
 ## License
 
-[Apache 2.0](LICENSE).
+[GNU AGPL-3.0-only](LICENSE). Copyright (C) 2026 Igor Eduardo.
+
+The demo and evaluation code depend on `yolo-mlx` and Ultralytics, both AGPL-3.0, so the project
+as a whole follows that license. The repository is private and the code is shared on reasonable
+request (i@cortexa.social). Datasets and third-party weights keep their own terms. Copies obtained
+under earlier commits keep the Apache 2.0 license they came with.
 
 ---
 
