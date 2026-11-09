@@ -20,6 +20,10 @@ DEFAULT_OPTIONS = ['U40', 'R30']
 GROUPS = ['fallen', 'not_fallen']
 
 
+def labelled_frames(data):
+    return [path for path in sorted(Path(data).glob('split*/*.txt')) if path.with_suffix('.png').exists()]
+
+
 def read_labels(text):
     """E-FPDS lines are 'fall left right top bottom', with fall 1 for fallen and -1 for not fallen."""
     rows = np.array([line.split() for line in text.strip().splitlines()], dtype=np.float32).reshape(-1, 5)
@@ -88,6 +92,7 @@ def main():
     p.add_argument('--no-posture', action='store_true', help='detection only')
     p.add_argument('--select', type=Path, help='freeze the option choice; validation only')
     p.add_argument('--dump', type=Path, help='save per-person outcomes')
+    p.add_argument('--dump-posture', type=Path, help='save per-person class predictions of every model and option')
     p.add_argument('--device', default='mps'); a = p.parse_args()
     if not a.no_posture and not (a.heads and a.crops):
         p.error('--heads and --crops are required unless --no-posture')
@@ -97,7 +102,7 @@ def main():
     low = min(ALL_OPTIONS[o][0] for o in options)
     rotated = any(ALL_OPTIONS[o][1] for o in options)
     everything = sorted(a.data.glob('split*/*.txt'))
-    labels = [path for path in everything if path.with_suffix('.png').exists()]
+    labels = labelled_frames(a.data)
     runner = SinglePassPosture(YOLO(str(a.weights), verbose=False), compiled=False)
     models = None if a.no_posture else Models(runner, a.heads, a.crops, a.device)
     images, fallen, splits, image_splits = [], [], [], []
@@ -184,6 +189,11 @@ def main():
         report['posture'][f'detector_boxes_{option}'] = {'head': summarize(fallen, heads), 'crop': summarize(fallen, crops), 'aspect_rule': summarize(fallen, aspect),
                                                          'head_minus_crop_f1': paired_f1_difference(fallen, heads, crops, images),
                                                          'head_minus_aspect_f1': paired_f1_difference(fallen, heads, aspect, images)}
+    if a.dump_posture:
+        a.dump_posture.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(a.dump_posture, names=np.array([str(labels[i].relative_to(a.data)) for i in images]), images=images, fallen=fallen,
+                            **{f'found_{o}': found[o] for o in options},
+                            **{f'{m}_{o}': np.concatenate(detected[o][m], axis=-1) for o in options for m in ('head', 'crop', 'aspect')})
     report['note'] = ('Real people, mostly indoors, camera at about 76 cm. Frames come from short sequences with few actors, so the image bootstrap understates uncertainty. '
                       'Not fallen includes people lying on a sofa or bed. Not a disaster setting and not clinical validation.')
     a.out.parent.mkdir(parents=True, exist_ok=True)
