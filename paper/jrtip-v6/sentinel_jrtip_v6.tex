@@ -1,0 +1,497 @@
+\documentclass[pdflatex,sn-mathphys-num,iicol]{sn-jnl}
+%% SENTINEL -> JRTIP. v6, edited from sentinel_jrtip_v5.tex (itself edited from v4, generated from manuscript_sentinel_jrtip_v4.md). NOT SUBMITTED.
+\usepackage{graphicx,multirow,amsmath,amssymb,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+\title[SENTINEL: real-time on-device posture attention mapping]{Real-Time On-Device Posture Attention Mapping for Triage Assistance: A Detector-Box Heuristic versus Learned Keypoint Classifiers under Zero Network Egress}
+\author*{\fnm{Igor} \sur{Eduardo}}\email{i@cortexa.social}
+\affil*{\orgname{Independent researcher}}
+\abstract{\textbf{Purpose.} Mass casualty incidents often occur where communications are denied or degraded, so visual decision support must run on-device. We present Sentinel, a real-time system that detects persons and maps posture as an attention aid for human triage, and quantify its limits.
+\textbf{Methods.} Sentinel runs YOLO26n in MLX and classifies each detection by box aspect ratio. On 2,655 POLAR persons we compare this rule with classifiers on YOLO26n-pose keypoints, then refit them for E-FPDS (a low camera). We measure detection of people on the floor on both datasets, comparing the deployed threshold, rotated passes and a fine-tuned detection head, with choices frozen on validation.
+\textbf{Results.} On POLAR the rule reaches macro-F1 0.652 and a keypoint MLP 0.853, for about 2 ms more per image; on E-FPDS the rule leads on the same pose boxes (fallen F1 0.795 versus 0.749). At the deployed threshold the detector finds only 0.550 of fallen people on E-FPDS, against 0.890 of others. Rotated passes reach 0.916 at three per frame; a lower threshold alone, 0.662. The fine-tuned head reaches 0.848 in one pass (8.3 versus 25.4 ms per frame), but doubles unmatched boxes against rotated passes and draws boxes on flames.
+\textbf{Conclusion.} Detection, not posture, is the first limit for people on the floor, and POLAR's keypoint gain did not transfer. One fine-tuned pass recovers most fallen people within the frame budget, with more false boxes, and its E-FPDS result is not independent of training. Results do not concern real casualties; Sentinel is not a medical device.
+}
+\keywords{real-time detection, on-device inference, posture classification, YOLO26, keypoints, fallen person detection, edge AI, mass casualty triage, DDIL}
+\maketitle
+\section{Introduction}\label{introduction}
+
+Mass casualty incidents (natural disasters, industrial accidents, active-threat events) present a resource-allocation problem: casualties outnumber responders, and someone must decide who receives attention first {[}1{]}. START {[}2{]} and SALT {[}3{]} achieve this through rapid manual assessment of ambulation, respiration, perfusion and mental status. They are effective but cognitively demanding under stress and give no automated scene-level overview.
+
+The environments where triage matters most are often those where connectivity is unreliable or absent, described as DDIL. Any system that depends on cloud inference can fail there, and post-disaster infrastructure collapse creates comparable conditions for civilian responders. Automated visual support must therefore run on-device, in real time, with zero network egress. This makes the problem a real-time image-processing problem first: the per-frame budget must cover detection, posture inference and rendering on portable hardware.
+
+Lightweight detectors {[}4, 8, 9{]} and on-device frameworks such as MLX {[}5, 6{]} make real-time inference on portable devices practical. YOLO26 reports 40.9 mAP50-95 on COCO at 1.7 ms T4 TensorRT latency for its nano model {[}8{]}, and a pure-MLX implementation reports accuracy within 0.5\% of official results {[}7{]}. For a triage aid two questions remain open: how much posture accuracy can be obtained inside the frame budget and at what cost, and whether a detector with COCO weights finds people who are lying on the floor at all.
+
+Sentinel was built in a 7-day cycle during the webAI YOLO26 MLX Build Challenge (May 2026). Its first version used a zero-parameter aspect-ratio rule on detector boxes. This paper reports the system and then asks two quantitative questions. How does that rule compare with a keypoint rule and with small learned classifiers on pose keypoints, in accuracy and in latency, on POLAR and on a different dataset? And how many people on the floor does the detector find, and can that number be raised without leaving one detection pass per frame?
+
+\subsection{Contributions}\label{contributions}
+
+This is a systems and evaluation contribution; we claim no novelty for any single component. Aspect-ratio and posture-based fall detection are prior art {[}19, 20{]}, and posture-based casualty assessment has been shown in drone triage systems {[}24, 25{]}.
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  An on-device pipeline combining person detection, posture-based attention mapping and zero network egress for DDIL settings, demonstrated with the network physically disabled.
+\item
+  A geometric analysis of the aspect-ratio heuristic, with its failure boundaries.
+\item
+  A controlled evaluation on 2,655 POLAR instances of four posture classifiers (aspect-ratio rule, learned aspect-ratio threshold, keypoint rule, learned keypoint LR/MLP) at the deployed and a permissive detection threshold, with clustered bootstrap CIs and paired tests.
+\item
+  A CPU latency breakdown of each pipeline and of the per-person posture cost, with explicit hardware documentation.
+\item
+  Two documented platform issues (an AVFoundation threading crash and an MLX lazy-evaluation deadlock) with workarounds.
+\item
+  A measurement of how many people on the floor YOLO26n finds at the deployed threshold, on POLAR and on a low-camera fallen-person dataset (E-FPDS), separating the effect of a lower threshold from that of rotated detection passes.
+\item
+  A detection-head fine-tune that restores one detection pass per frame, selected on validation and scored once on test with three seeds, with posture scored on its boxes, its false boxes measured on aerial disaster scenes and its latency measured on an Apple M4.
+\item
+  A cross-dataset test of the keypoint classifiers: refitted on POLAR, checked against the original cross-validated scores and scored once on E-FPDS against the aspect-ratio rule on the same boxes.
+\end{enumerate}
+
+\section{Related work}\label{related-work}
+
+\textbf{Triage protocols.} START {[}2{]} assigns four priority levels from ambulation, respiration, perfusion and mental status; SALT adds lifesaving interventions {[}3{]}. Both are manual. Simulation studies examine prehospital triage accuracy and scene time {[}16{]} and augmented-virtuality triage training {[}14{]}. The first step of START, directing ambulatory casualties to a collection point, is itself a visual posture assessment.
+
+\textbf{AI-assisted triage.} AI triage has mainly targeted emergency departments using vital signs and history {[}12, 13{]}; camera-based vital-sign estimation (remote photoplethysmography) is a separate line of work {[}22{]}. Lu et al.~{[}24{]} built a UAV-based triage system on 5G networking. Mösch et al.~{[}25{]} reported 89\% triage accuracy in a 15-subject outdoor UAS pilot combining remote vital-sign estimation with pose classification. ATRACT {[}26{]} combines drone video and wearable sensors for battlefield casualty assessment. Augmented-reality tools {[}10, 11{]} support SALT without vision-based posture; ARTEMIS {[}27{]} deploys speech and deep learning on a quadruped robot; Drishti {[}15{]} uses YOLOv8 for crowd monitoring without posture or triage framing. Table 1 summarises the properties relevant here.
+
+\begin{table*}[t]\caption{Vision-based triage and emergency-response systems (``--'': not reported or not demonstrated in the cited work)}\label{tab:v1}\centering\footnotesize
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+System
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Real-time detection
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Posture-based
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fully on-device
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Zero egress
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DDIL framing
+\end{minipage} \\
+\midrule\noalign{}
+Lu et al.~2023 {[}24{]} & $\checkmark$ & $\checkmark$ & -- & -- & -- \\
+Mösch et al.~2024 {[}25{]} & $\checkmark$ & $\checkmark$ & -- & -- & -- \\
+ATRACT 2026 {[}26{]} & $\checkmark$ & $\checkmark$ & -- & -- & -- \\
+ARTTS {[}11{]} & -- & -- & $\checkmark$ & $\checkmark$ & -- \\
+ARTEMIS {[}27{]} & -- & -- & -- & -- & -- \\
+Sentinel & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table*}
+
+\textbf{Real-time detection.} YOLO26 {[}4, 9{]} introduces NMS-free end-to-end detection and DFL-free box regression; across five scales it reports 40.9--57.5 mAP50-95 on COCO at 1.7--11.8 ms T4 TensorRT latency {[}8{]}.
+
+\textbf{Posture classification.} Bounding-box aspect ratio has been used for fall detection {[}20{]}, as has silhouette-based posture recognition {[}19{]}. Keypoint-based estimators (HRNet {[}17{]}, ViTPose {[}18{]}) allow finer posture classification at higher cost, and lightweight crop classifiers {[}21{]} offer intermediate trade-offs. Our learned baselines deliberately use the cheapest option, a small head on the keypoints already produced by a nano pose model, so that the latency comparison stays within the same model family.
+
+\textbf{Fallen-person detection.} Maldonado-Bascón et al.~{[}31{]} detect people from a camera on a patrol robot, classify falls with a support vector machine and publish the FPDS dataset; Lafuente-Arroyo et al.~{[}32{]} embed fallen-person detection on a mobile platform. We use the dataset's extended version, E-FPDS, as the closest public test we found of a low viewpoint. Our question differs: whether a general person detector already deployed in a real-time pipeline misses these people, and what restores them inside the frame budget.
+
+\section{System design}\label{system-design}
+
+\subsection{Principles}\label{principles}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Zero network egress.} No data leave the device during operation; the demonstration was recorded with WiFi disabled.
+\item
+  \textbf{Posture, not severity.} A monocular RGB camera observes body posture, not pulse, bleeding or airway status.
+\item
+  \textbf{Assist, not decide.} The output is an attention map of who is upright and who is down; the responder decides.
+\end{enumerate}
+
+\textbf{Display labels.} The demonstrator overlay (repository commit 76f4fae, \texttt{webcam\_demo.py}) shows the three posture classes with START-style colour labels: lying $\rightarrow$ ``T1 IMMEDIATE'' (red), sitting $\rightarrow$ ``T2 DELAYED'' (orange), standing $\rightarrow$ ``T3 AMBULATORY'' (green). These labels are a fixed display mapping of the posture output of Eq. (1) only; the system does not assess breathing, perfusion or mental status and assigns no triage category. Throughout this paper the classes are reported as lying, sitting and standing.
+
+\subsection{Pipeline}\label{pipeline}
+
+The demonstrator (\texttt{webcam\_demo.py}, single-file Python) runs a synchronous main-thread loop. It was distilled from a FastAPI/WebSocket design abandoned because of the issues in Section 4. Per frame it reads the camera, runs YOLO26n (MLX), keeps COCO class 0 detections with confidence $\geq$ $\tau$ = 0.40, computes $\alpha$ = h/w per detection, classifies posture (Eq. 1) and renders the overlay with per-class counts and FPS.
+Each frame is classified independently: the demonstrator keeps no identities or state across frames (no tracking and no time-down estimate), so persistence is left to the responder. Cross-frame tracking is future work.
+
+\subsection{Detection model}\label{detection-model}
+
+YOLO26n with released COCO-pretrained weights, unmodified: 640 $\times$ 640 input, 2.6 M parameters, 6.7 GFLOPs (fused), COCO mAP50-95 40.9\% {[}8{]}. $\tau$ = 0.40 was chosen empirically during development for indoor scenes. Section~\ref{sec:floor-options} describes optional changes to detection.
+
+\subsection{Aspect-ratio heuristic}\label{aspect-ratio-heuristic}
+
+f($\alpha$) = standing if $\alpha$ \textgreater{} 1.6; sitting if 1.0 $\leq$ $\alpha$ $\leq$ 1.6; lying if $\alpha$ \textless{} 1.0. (1)
+
+For a fronto-parallel standing person with shoulder width W\_s $\approx$ H/4 {[}23{]}, $\alpha$ $\approx$ 4.0; for a person lying flat (length $\approx$ H, depth $\approx$ H/6), $\alpha$ $\approx$ 0.25; for a seated person (visible trunk $\approx$ H/2, width $\approx$ W\_s), $\alpha$ $\approx$ 2.0. The idealised seated value lies above the 1.6 threshold, which anticipates the sitting/standing confusion measured in Section 6. Three systematic failure modes all violate the fronto-parallel assumption: (i) truncation, where an upper-body box approaches a square and a standing person is read as sitting; (ii) curled postures, where a fetal position yields $\alpha$ $\geq$ 1.0; and (iii) overlapping subjects, where a merged box reflects neither person.
+
+\subsection{Keypoint-based alternatives}\label{keypoint-based-alternatives}
+
+\textbf{Keypoint rule.} On YOLO26n-pose (COCO-17 keypoints): torso angle from vertical (shoulder midpoint to hip midpoint) \textgreater{} 60° gives lying; otherwise a mean thigh angle (hip to knee) \textgreater{} 50° gives sitting; otherwise standing. If shoulders or hips have keypoint confidence \textless{} 0.3, the rule falls back to Eq. 1. Thresholds were fixed before evaluation.
+\textbf{Learned heads.} Each person is described by 52 features: the 17 keypoints' x and y offsets from the box centre, normalised by the longer box side, the 17 keypoint confidences, and log $\alpha$. We train (a) multinomial logistic regression (L2, C = 1) and (b) an MLP (64--32 hidden units, ReLU, $\alpha$ = 10$^{-3}$, early stopping), both after standardisation (scikit-learn 1.9.1). As an ablation, (c) logistic regression on log $\alpha$ alone (a learned version of Eq. 1) isolates how much of the gain comes from re-fitting thresholds rather than from keypoints.
+
+\subsection{Single-pass posture head}\label{sec:head}
+
+Later versions add a head that reads the detector's own features, so that one forward pass yields boxes and posture. For each box, bilinear region sampling takes a 7 $\times$ 7 grid from each of the P3, P4 and P5 neck maps of the frozen detector. A 1 $\times$ 1 convolution reduces the concatenated maps to 32 channels, the result is flattened and joined with the log aspect ratio and log relative area of the box, and a 128-unit layer precedes the output over four classes (lying, sitting, standing, other). The head has 215,972 parameters and runs in MLX. As a baseline we trained a MobileNet crop classifier (1,001,380 parameters) on the same data.
+
+\subsection{Options for people on the floor}\label{sec:floor-options}
+
+A detector with COCO weights may miss a person lying across the frame. We evaluate two changes to detection, both optional in the demonstrator. \textbf{Rotated views.} The frame is also passed through the detector rotated by 90° and 270°; boxes are mapped back and merged with the upright boxes by non-maximum suppression at IoU 0.5. Posture still reads the upright features. This costs two more detection passes per frame. \textbf{Fine-tuned detection head.} Only YOLO26n's Detect module (309,659 parameters) is retrained. The neck is unchanged, so the frozen posture head stays valid.
+
+We write U40 for one upright pass at $\tau$ = 0.40 (the deployed setting), R30 for upright and rotated passes at $\tau$ = 0.30, and FT10 for one pass of the fine-tuned detector at $\tau$ = 0.10; U15 and R25 follow the same pattern.
+
+\section{Engineering issues}\label{engineering-issues}
+
+\textbf{4.1 AVFoundation threading crash} (macOS 26.3, OpenCV 4.13, Python 3.14). Camera capture from a non-main thread crashes with SIGTRAP in CFRelease inside the capture delegate, consistent with a reference-counting problem when AVCaptureSession is owned off the main thread. Workaround: capture on the main thread.
+\textbf{4.2 MLX lazy-evaluation deadlock} (yolo-mlx 0.3.1, Metal backend, multi-threaded context). Inference returns, but iterating over boxes hangs at the first \texttt{box.xyxy{[}0{]}.tolist()}: \texttt{.xyxy}, \texttt{.conf} and \texttt{.cls} are lazy MLX arrays, and the deferred \texttt{mx.eval()} deadlocks under threads. The bug does not show during zero-detection warm-up. Workaround: call \texttt{mx.eval()} on all box properties and convert to NumPy before iterating. The single-threaded demonstrator avoids the condition.
+\textbf{4.3 Fine-tuning collapse.} Fine-tuning YOLO26n on a Roboflow posture dataset collapsed (loss near zero by epoch 2, mAP 0.0 thereafter), most likely through a label-format or coordinate-normalisation mismatch. It was not pursued at the time. A later head-only fine-tune, with box mapping verified by tests, did not collapse (Section~\ref{sec:floor-results}).
+
+\section{Evaluation protocol}\label{evaluation-protocol}
+
+\subsection{Posture classification on POLAR}\label{sec:study-posture}
+
+\textbf{Data.} POLAR (Ma and Liang, Mendeley Data, CC BY 4.0) {[}28{]}, via a YOLO-format mirror whose class map (2 = sit, 7 = stand, 8 = lying) we checked against median ground-truth box ratios (lying 0.93, sit 1.41, stand 2.51). We used the test split and kept persons labelled standing, sitting or lying: 2,655 instances in 2,655 images (936 / 1,043 / 676). The other six action classes were excluded. POLAR contains everyday web images, not MCI scenes.
+\textbf{Detection and matching.} YOLO26n (person) and YOLO26n-pose were run once per image at confidence 0.25 (Ultralytics 8.4.178 {[}29{]}, PyTorch 2.14.1, CPU); all boxes and scores were stored and re-thresholded offline at $\tau$ $\in$ \{0.25, 0.40\}. Because YOLO26 is NMS-free end-to-end, per-box filtering is equivalent to running at $\tau$. A ground-truth person is matched to the highest-IoU box with score $\geq$ $\tau$ if IoU $\geq$ 0.5; unmatched instances count as errors for every detector-based method. The heuristic is also applied to ground-truth boxes to isolate classification from detection.
+\textbf{Learned heads.} Because only the test split carries labels in the mirror we used, learned heads were evaluated by 5-fold stratified cross-validation over matched instances (seed 20261016), with out-of-fold predictions pooled. Each image contains exactly one evaluated person, so folds are image-disjoint. No hyperparameters were tuned.
+\textbf{Statistics.} Per-class precision, recall and F1, macro-F1 and accuracy; 95\% percentile bootstrap CIs with 2,000 resamples clustered by image. Paired comparisons with the deployed heuristic use the same bootstrap resamples for the macro-F1 difference and an exact McNemar test on per-instance correctness.
+\textbf{Latency.} 100 POLAR test images; 10 warm-up runs; wall-clock per image (\texttt{time.perf\_counter}) including image decode, letterbox to 640, inference, post-processing and posture classification; 1 and 2 PyTorch threads; process at \texttt{nice\ 19}. Hardware: shared cloud VM, Intel Xeon (model not exposed), 8 vCPUs, 16 GB RAM, Linux 6.12, Python 3.13.5, PyTorch 2.14.1+cpu, no GPU. Load average was 0.97 at the start of the run and 1.98 at the end. Per-person costs were timed in isolation (10,000 or 2,000 repetitions).
+
+\subsection{Single-pass head and detection of people on the floor}\label{sec:study-floor}
+
+\textbf{Scope.} This second study was run later, in MLX (yolo-mlx 0.3.1) on an Apple M4, with POLAR's official train, validation and test annotations rather than the mirror of Section~\ref{sec:study-posture}. Options, gates and selection rules were written before the corresponding results. Choices were frozen on validation before test was opened for the option concerned. Later reruns of U40 and R30 reproduced their earlier test values exactly.
+
+\textbf{Data.} \emph{POLAR}, deduplicated and restricted to images with one annotated person: 20,942 training images and, on test, 7,049 people (674 lying, 1,037 sitting, 932 standing, 4,406 other). Posture models use a subset balanced by class: 4,800 train, 1,000 validation and 1,200 test people. \emph{E-FPDS} {[}31{]}: real people, mostly indoors, filmed by a camera at about 76 cm and labelled fallen or not fallen, where not fallen includes people lying on a sofa or bed. Validation has 1,175 frames in two splits and test 973 frames with 391 fallen and 830 not fallen people in five splits. \emph{AIDER} {[}33{]}: 6,433 real aerial images of disaster and normal scenes with no person labels, so person boxes are an upper bound on false positives. \emph{C2A} {[}34{]}: 2,043 synthetic aerial test images with 72,523 people pasted on disaster scenes.
+
+\textbf{Single-pass head.} Three variants were compared on validation over five seeds, and the selected one, described in Section~\ref{sec:head}, was scored on test. A missed person counts as an error on detector boxes.
+
+\textbf{Fine-tuning.} The starting point is the COCO weights, with all 80 classes kept and only the person class labelled. Each image was turned 90° or 270° with probability 0.5, with boxes mapped exactly, then mirrored with probability 0.5 and letterboxed to 640. Each epoch used all 2,190 lying POLAR images and 1,500 sampled from each other class; other people that the untouched detector found at $\geq$ 0.40 were added as pseudo-labels (753 in all). Where a candidate names E-FPDS, its train split was added (4,162 frames, excluding one split that appears to be filmed in the same home as a validation split). Training used the library's end-to-end loss and AdamW at 1.19 $\times$ 10$^{-4}$ decaying linearly to 1\% over 8 epochs, with batch 16, weight decay 1.25 $\times$ 10$^{-4}$, gradient clipping at 10, frozen BatchNorm statistics and an exponential average of the trainable weights, whose final value is the model. No epoch was chosen from a score. After each run the neck weights and BatchNorm statistics were verified to be unchanged.
+
+\textbf{Selection.} Candidates were the head trained on POLAR alone and on POLAR and E-FPDS, with whole-network training reserved for the case that neither reached half of the distance between U40 and R30. Each was scored on POLAR and E-FPDS validation at $\tau$ $\in$ \{0.40, 0.30, 0.25, 0.20, 0.15, 0.10\}. The score is the mean of E-FPDS fallen recall and POLAR lying recall. Against U40, a candidate could add at most 0.20 unmatched boxes per image on each dataset and lose at most 0.005 recall on POLAR sitting, standing and other and on E-FPDS not fallen people. Within 0.01 of the best score, head-only training, then POLAR-only data, then the higher threshold were preferred. The chosen recipe was also trained with two more seeds, and all three were scored at the frozen threshold.
+
+\textbf{Measures.} Detection recall at IoU $\geq$ 0.5 and unmatched boxes per image; E-FPDS matching is greedy and one-to-one. Unmatched boxes on POLAR include unannotated real people. Differences use a paired bootstrap over images with 2,000 resamples. E-FPDS frames come from short sequences with few actors, so these intervals understate uncertainty, and we also report results per split. Latency covers pre-processing, detection, box post-processing and the posture head, on 200 evenly spaced E-FPDS test frames on an Apple M4, compiled as in the demonstrator, after one warm-up round.
+
+\textbf{Order of analyses.} E-FPDS was added after the AIDER and C2A results. The decomposition of R30's gain and the fine-tuning were planned after the E-FPDS test results for U40 and R30 were known; no test result for any other option or for a fine-tuned detector was known at that point.
+
+\subsection{Keypoint classifiers on E-FPDS}\label{sec:study-kp}
+
+\textbf{Scope.} The classifiers of Section~\ref{sec:study-posture} were fitted inside cross-validation folds and not saved. For this analysis, made after the study of Section~\ref{sec:study-floor}, we refitted them from the recipe of Section~\ref{keypoint-based-alternatives}. The protocol was written before any keypoint result on E-FPDS. E-FPDS test had already been used for the other models, and no choice here was made from it. The code was rehearsed on E-FPDS validation, from which nothing was chosen, and E-FPDS test was then scored once. YOLO26n-pose (Ultralytics assets v8.4.0) ran once per image at confidence 0.25 on CPU, with Ultralytics 8.4.153 and PyTorch 2.14.0, and boxes were re-thresholded offline at $\tau$ $\in$ \{0.25, 0.40\}.
+
+\textbf{Check of the refit.} The design of Section~\ref{sec:study-posture} was repeated on POLAR's official test annotations: 2,643 people after removing duplicates, three classes, five folds and the same seed. The criterion, set in advance, was an MLP macro-F1 at $\tau$ = 0.40 inside the interval of Table~\ref{tab:v2}.
+
+\textbf{Fit and test.} The classifiers were fitted on the 4,800 training people and four classes used for the single-pass head, restricted to those the pose model found at each $\tau$, with five seeds for the MLP. They were scored on the 1,200 held-out POLAR people and on E-FPDS test (Section~\ref{sec:study-floor}), where lying counts as fallen. Nothing from E-FPDS was used for fitting. A missed person counts as an error. The primary measure is the MLP's fallen F1 at $\tau$ = 0.40, and $\tau$ = 0.25 is reported as the permissive setting. Differences use the paired image bootstrap of Section~\ref{sec:study-floor}, against the aspect-ratio rule on the same pose boxes and against the head on U40. A rerun of the head on U40, made for its per-person predictions, reproduced the earlier E-FPDS report exactly.
+
+\section{Results}\label{results}
+
+\subsection{Accuracy at the deployed threshold ($\tau$ = 0.40)}\label{accuracy-at-the-deployed-threshold-ux3c4-0.40}
+
+\begin{table*}[t]\caption{Accuracy and macro-F1 (95\% CI), $\tau$ = 0.40, n = 2,655}\label{tab:v2}\centering\footnotesize
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Accuracy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Macro-F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unmatched
+\end{minipage} \\
+\midrule\noalign{}
+Heuristic, GT boxes & 0.663 (0.646--0.681) & 0.667 (0.650--0.684) & 0 \\
+Heuristic, YOLO26n boxes (deployed) & 0.637 (0.619--0.656) & 0.652 (0.634--0.671) & 176 \\
+Learned $\alpha$ threshold (LR on log $\alpha$) & 0.687 (0.670--0.705) & 0.703 (0.686--0.720) & 133 \\
+Keypoint rule (YOLO26n-pose) & 0.676 (0.658--0.694) & 0.683 (0.664--0.702) & 133 \\
+Keypoint LR & 0.835 (0.821--0.849) & 0.847 (0.834--0.861) & 133 \\
+Keypoint MLP & 0.841 (0.826--0.855) & 0.853 (0.838--0.867) & 133 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]\caption{Per-class recall (95\% CI), $\tau$ = 0.40 (precision and F1 in Supplementary Table S1)}\label{tab:v3}\centering\footnotesize
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Standing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sitting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lying
+\end{minipage} \\
+\midrule\noalign{}
+Heuristic, GT boxes & 0.831 (0.807--0.854) & 0.490 (0.460--0.522) & 0.698 (0.665--0.734) \\
+Heuristic, YOLO26n boxes & 0.841 (0.817--0.864) & 0.475 (0.444--0.505) & 0.607 (0.569--0.645) \\
+Learned $\alpha$ threshold & 0.739 (0.711--0.767) & 0.702 (0.673--0.730) & 0.590 (0.554--0.628) \\
+Keypoint rule & 0.926 (0.909--0.943) & 0.550 (0.520--0.580) & 0.522 (0.484--0.560) \\
+Keypoint LR & 0.917 (0.898--0.934) & 0.849 (0.827--0.869) & 0.700 (0.666--0.733) \\
+Keypoint MLP & 0.923 (0.905--0.940) & 0.855 (0.832--0.877) & 0.704 (0.669--0.740) \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table*}
+
+Lying precision was 0.696 (0.659--0.732) for the deployed heuristic and 0.893 (0.866--0.918) for the keypoint MLP.
+
+\begin{table*}[t]\caption{Paired comparison with the deployed heuristic ($\tau$ = 0.40)}\label{tab:v4}\centering\footnotesize
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+$\Delta$Macro-F1 (95\% CI)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Only method correct / only heuristic correct
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+McNemar exact p
+\end{minipage} \\
+\midrule\noalign{}
+Heuristic, GT boxes & +0.015 (--0.002 to 0.032) & 280 / 211 & 0.002 \\
+Learned $\alpha$ threshold & +0.050 (0.035--0.066) & 305 / 174 & 2.3 $\times$ 10$^{-9}$ \\
+Keypoint rule & +0.030 (0.010--0.051) & 385 / 283 & 9 $\times$ 10$^{-5}$ \\
+Keypoint LR & +0.195 (0.176--0.213) & 635 / 111 & 5 $\times$ 10$^{-90}$ \\
+Keypoint MLP & +0.201 (0.182--0.218) & 646 / 106 & 2.8 $\times$ 10$^{-95}$ \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table*}
+
+\subsection{Effect of the detection threshold}\label{effect-of-the-detection-threshold}
+
+At $\tau$ = 0.25 the results of the earlier evaluation are reproduced exactly (heuristic on detector boxes macro-F1 0.658, 0.639--0.675; keypoint rule 0.687, 0.669--0.704), which serves as a consistency check of the re-implementation. Raising $\tau$ to 0.40 increased unmatched instances from 137 to 176 (detector) and from 103 to 133 (pose), and lowered heuristic lying recall from 0.633 to 0.607. Keypoint MLP macro-F1 was 0.863 (0.848--0.875) at $\tau$ = 0.25. Full $\tau$ = 0.25 tables: Supplementary Table S2.
+
+\subsection{Latency on CPU}\label{latency-on-cpu}
+
+\begin{table*}[t]\caption{Per-image wall-clock latency on CPU (100 images, ms; no GPU)}\label{tab:v5}\centering\footnotesize
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pipeline
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 thread, median (p95)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2 threads, median (p95)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+FPS at median, 2 threads
+\end{minipage} \\
+\midrule\noalign{}
+YOLO26n + aspect-ratio heuristic & 20.6 (41.8) & 18.2 (25.0) & 55.1 \\
+YOLO26n-pose + keypoint rule & 22.0 (31.4) & 19.9 (29.5) & 50.3 \\
+YOLO26n-pose + keypoint LR & 22.4 (31.7) & 20.3 (30.0) & 49.4 \\
+YOLO26n-pose + keypoint MLP & 22.3 (31.6) & 20.2 (29.8) & 49.5 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table*}
+
+Isolated per-person cost: aspect-ratio rule 0.33 $\mu$s; keypoint rule 15.9 $\mu$s; LR head including feature construction 181 $\mu$s; MLP head 240 $\mu$s (scikit-learn {[}30{]}, single-sample calls; batching would reduce this). On this machine, switching from the deployed pipeline to pose + MLP costs about 2 ms per image at the median. POLAR images are smaller than 720p camera frames, and camera capture and rendering are excluded, so these figures are not comparable with the M4 demonstrator.
+
+\textbf{Apple M4 demonstrator (single session).} On an Apple M4 (32 GB, macOS 26.3, yolo-mlx 0.3.1) the end-to-end demonstrator ran at about 16 FPS at 720p (about 45 ms per frame, including capture, resizing and rendering) with WiFi disabled and under 500 MB RSS. This is an observation from one session, not a latency distribution. A scripted measurement that excludes capture and rendering is in Table~\ref{tab:floor}.
+
+\subsection{Single-pass posture head}
+
+On the 1,200 held-out POLAR people, the four-class head reached macro-F1 0.827 $\pm$ 0.006 over five seeds on annotated boxes, against 0.772 $\pm$ 0.006 for the crop classifier (paired difference +0.055 (0.034--0.076)). On detector boxes at $\tau$ = 0.40, counting misses as errors, it reached 0.792 against 0.750, but lying F1 did not improve (0.781 against 0.784). These are four classes on a different split from Table~\ref{tab:v2}, so the two tables are not directly comparable.
+
+\subsection{People on the floor}\label{sec:floor-results}
+
+\begin{table*}[t]\caption{Detection and posture on held-out test data. U40, U15 and R30 use the current detector; FT10 is the fine-tuned head (mean $\pm$ SD over three detector seeds). U15 was frozen on E-FPDS validation among one-pass options and not run on POLAR test. Posture F1 counts a missed person as an error; head values are means over five head seeds.}\label{tab:floor}\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule\noalign{}
+Measure & U40 & U15 & R30 & FT10 \\
+\midrule\noalign{}
+Detection passes per frame & 1 & 1 & 3 & 1 \\
+\multicolumn{5}{@{}l}{\textit{E-FPDS, 973 frames, 391 fallen and 830 not fallen people}} \\
+Fallen recall & 0.550 & 0.662 & 0.916 & 0.848 $\pm$ 0.001 \\
+Not fallen recall & 0.890 & 0.941 & 0.952 & 0.912 $\pm$ 0.016 \\
+Unmatched boxes per image & 0.050 & 0.180 & 0.080 & 0.160 $\pm$ 0.034 \\
+Boxes on the 14 frames with nobody & 0 & 1 & 1 & 2 (1--3) \\
+Fallen F1, head & 0.670 & 0.754 & 0.863 & 0.876 \\
+Fallen F1, aspect-ratio rule & 0.680 & 0.765 & 0.892 & 0.890 \\
+\multicolumn{5}{@{}l}{\textit{POLAR, 7,049 people}} \\
+Lying recall, 674 people & 0.801 & -- & 0.895 & 0.925 $\pm$ 0.004 \\
+Sitting recall, 1,037 people & 0.959 & -- & 0.965 & 0.981 $\pm$ 0.001 \\
+Standing recall, 932 people & 0.977 & -- & 0.980 & 0.991 $\pm$ 0.001 \\
+Other recall, 4,406 people & 0.964 & -- & 0.976 & 0.986 $\pm$ 0.000 \\
+Unmatched boxes per image & 0.062 & -- & 0.153 & 0.114 $\pm$ 0.004 \\
+Head macro-F1, 1,200 people & 0.792 & -- & 0.808 & 0.815 \\
+Head lying F1, 1,200 people & 0.781 & -- & 0.839 & 0.862 \\
+\multicolumn{5}{@{}l}{\textit{Apple M4, detection and posture head, ms per frame}} \\
+Median (p95) & 8.2 (8.4) & -- & 25.4 (25.7) & 8.3 (8.5) \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table*}
+
+\textbf{The detector is the first limit.} On POLAR test, U40 found 0.801 of lying people against 0.959--0.977 of the other classes. Of the 134 lying people it missed, 74 had a person box below the threshold, 28 had a person box covering only part of them, 26 were covered by a box of another class, mostly bed, and 6 had nothing near them. The gap is larger at a low camera: on E-FPDS test, U40 found 0.550 of fallen people against 0.890 of others (Table~\ref{tab:floor}).
+
+\textbf{Rotated views recover most of them.} R30 raised E-FPDS fallen recall by +0.366 (0.321--0.415) and was higher in all five test splits. On POLAR, lying recall rose by +0.093 (0.068--0.120), and no other class lost recall. The annotated person had a second box in 5.3\% of POLAR test images, up from 1.8\%.
+
+\textbf{A lower threshold does not.} On E-FPDS validation, moving from $\tau$ = 0.40 to 0.30 added +0.055 (0.039--0.072) of fallen recall, and rotated views at 0.30 added a further +0.335 (0.301--0.369). U15, the one-pass option frozen on validation, reached 0.662 on test (+0.113 (0.083--0.144) over U40) with 0.180 unmatched boxes per image. Among all options the frozen rule chose R25, which reached 0.931, +0.015 (0.005--0.028) above R30.
+
+\textbf{A fine-tuned head restores one pass.} On validation, the head trained on POLAR and E-FPDS at $\tau$ = 0.10 was selected with a score of 0.891, against 0.865 for R30 and 0.616 for U40. It passed both gates and went past the halfway point (0.740), so whole-network training was not run. The head trained on POLAR alone scored 0.816, with E-FPDS fallen recall 0.708 against 0.867. Seeds 43 and 44 of the chosen recipe scored 0.903 and 0.907.
+
+On test, FT10 found 0.848 of fallen people on E-FPDS and 0.925 of lying people on POLAR (Table~\ref{tab:paired}). A frame took a median of 8.3 ms, against 8.2 ms for U40 and 25.4 ms for R30. On E-FPDS validation FT10 had led R30 on fallen people by 0.033 to 0.061, depending on the seed. On test it trailed, and split 4 accounts for that shortfall (Table~\ref{tab:splits}): 36 fewer fallen people found there and about 9 more across the other splits. Why split 4 is hard for one pass was not investigated.
+
+\begin{table*}[t]\caption{Recall differences of FT10 on test, with paired bootstrap 95\% CIs}\label{tab:paired}\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule\noalign{}
+Group & FT10 -- U40 & FT10 -- R30 \\
+\midrule\noalign{}
+E-FPDS fallen & +0.298 (0.253--0.344) & --0.067 (--0.105 to --0.030) \\
+E-FPDS not fallen & +0.022 (0.009--0.036) & --0.039 (--0.055 to --0.024) \\
+POLAR lying & +0.124 (0.100--0.149) & +0.031 (0.012--0.050) \\
+POLAR sitting & +0.022 (0.013--0.031) & +0.015 (0.008--0.024) \\
+POLAR standing & +0.013 (0.007--0.021) & +0.011 (0.005--0.018) \\
+POLAR other & +0.022 (0.017--0.026) & +0.010 (0.006--0.013) \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]\caption{E-FPDS fallen recall by test split}\label{tab:splits}\centering\footnotesize
+\begin{tabular}{@{}rrrrr@{}}
+\toprule\noalign{}
+Split & Fallen people & U40 & R30 & FT10 \\
+\midrule\noalign{}
+4 & 104 & 0.529 & 1.000 & 0.657 \\
+5 & 49 & 0.449 & 0.857 & 0.823 \\
+6 & 42 & 0.690 & 1.000 & 1.000 \\
+7 & 15 & 0.600 & 0.867 & 0.956 \\
+8 & 181 & 0.552 & 0.867 & 0.921 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\textbf{Small people.} On C2A, where the median pasted person is about 21 pixels at detector input, detection recall was 0.054 for U40 and 0.079 for R30, for every pose alike. These options do not address people that small.
+
+\subsection{False boxes}
+
+On E-FPDS, FT10 drew 0.160 unmatched boxes per image, twice R30's 0.080, and seed spread was large (0.137 to 0.199). On AIDER it drew 0.346 person boxes per image, against 0.198 for R30 and 0.102 for U40 (Table~\ref{tab:aider}), and 0.200 of images had at least one box, against 0.109 and 0.055. Fire scenes changed most: 0.479 boxes per image against 0.015 for U40. In one reader's rough count of 48 randomly sampled FT10 boxes, 17 were people, 21 were not and 10 were unclear; of the 7 in fire scenes, 5 were flames.
+
+\begin{table}[t]\caption{Person boxes per image on AIDER, an upper bound on false positives}\label{tab:aider}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule\noalign{}
+Scene & Images & U40 & R30 & FT10 \\
+\midrule\noalign{}
+Collapsed building & 511 & 0.117 & 0.233 & 0.479 \\
+Fire & 521 & 0.015 & 0.094 & 0.479 \\
+Flooded area & 526 & 0.019 & 0.086 & 0.094 \\
+Normal & 4,390 & 0.069 & 0.139 & 0.246 \\
+Traffic incident & 485 & 0.565 & 0.932 & 1.236 \\
+All & 6,433 & 0.102 & 0.198 & 0.346 $\pm$ 0.030 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table}
+
+\subsection{Posture on the new boxes}
+
+On POLAR, with FT10 boxes the head reached macro-F1 0.815 and lying F1 0.862, against 0.808 and 0.839 with R30 and 0.792 and 0.781 with U40. On E-FPDS its fallen F1 was 0.876, against 0.863 with R30. No interval was computed for these posture differences. The aspect-ratio rule remained ahead of the head on this binary task: 0.890 on FT10 boxes (Table~\ref{tab:floor}) and, on annotated boxes, 0.925 against 0.896 $\pm$ 0.020 (difference --0.029 (--0.046 to --0.013)).
+
+\subsection{Keypoint classifiers outside POLAR}\label{sec:kp-results}
+
+\textbf{The refit matches the original.} On POLAR test with three classes at $\tau$ = 0.40, the refitted MLP reached macro-F1 0.851, against 0.853 (0.838--0.867) in Table~\ref{tab:v2}, so the criterion was met. Logistic regression reached 0.849 against 0.847, the pose model left 133 people unmatched in both runs, and at $\tau$ = 0.25 the MLP reached 0.868 against 0.863. The hand-set rule came out higher than the original (0.707 against 0.683, with sitting recall 0.616 against 0.550). How the original treated low-confidence knees was not recorded; here they are used as given. Knees only separate sitting from standing, so this cannot change a lying call.
+
+\textbf{Held-out POLAR.} On the 1,200 held-out people and four classes, the MLP on pose boxes at $\tau$ = 0.40 reached macro-F1 0.772 $\pm$ 0.004 over five seeds and lying F1 0.783, against 0.792 and 0.781 for the head on U40. No interval was computed for this difference. Classes and data differ from Table~\ref{tab:v2}, so the two macro-F1 values are not comparable.
+
+\begin{table*}[t]\caption{Keypoint classifiers on E-FPDS test (973 frames, 391 fallen and 830 not fallen people). Recall is detection recall at IoU $\geq$ 0.5. F1 is fallen F1, counting a missed person as an error. The keypoint classifiers were trained on POLAR only; the MLP is the mean of five seeds, and FT10 the mean of three detector seeds. ``--'': not run, since keypoints exist only on pose boxes and the head reads the YOLO26n neck.}\label{tab:kp}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule\noalign{}
+Boxes & Passes & Fallen recall & Not fallen recall & MLP & LR & Keypoint rule & Aspect-ratio rule & Head \\
+\midrule\noalign{}
+YOLO26n-pose, $\tau$ = 0.40 & 1 & 0.729 & 0.600 & 0.749 & 0.739 & 0.738 & 0.795 & -- \\
+YOLO26n-pose, $\tau$ = 0.25 & 1 & 0.798 & 0.640 & 0.801 & 0.790 & 0.781 & 0.837 & -- \\
+U40 & 1 & 0.550 & 0.890 & -- & -- & -- & 0.680 & 0.670 \\
+R30 & 3 & 0.916 & 0.952 & -- & -- & -- & 0.892 & 0.863 \\
+FT10 & 1 & 0.848 & 0.912 & -- & -- & -- & 0.890 & 0.876 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{table*}
+
+\textbf{On E-FPDS the rule leads on the same boxes.} At $\tau$ = 0.40 on pose boxes, fallen F1 was 0.795 for the aspect-ratio rule and 0.749 for the MLP, a difference for the MLP of --0.046 (--0.065 to --0.029) (Table~\ref{tab:kp}). Among the people the pose model found it was 0.940 against 0.892, a difference of --0.048 (--0.068 to --0.030). Logistic regression and the hand-set rule were lower than the MLP. At $\tau$ = 0.25 the difference was --0.036 (--0.052 to --0.021).
+
+\textbf{The pose model misses different people.} At $\tau$ = 0.40 it found 0.729 of fallen people, +0.179 (0.127--0.231) against U40, and 0.600 of not fallen people, --0.290 (--0.329 to --0.251). Split 5 holds 704 of the 830 not fallen people, and there it found 0.570 against 0.928 for U40. The not fallen people it missed had a median height of 0.142 of the frame, against 0.375 for those it found, and the nine sampled misses from split 5 that we inspected showed people upright at the far end of a corridor. On E-FPDS validation the same model found 0.879 of not fallen people, so this depends on the scene.
+
+\textbf{Against the other pipelines.} The MLP on pose boxes led the head on U40 by +0.080 (0.030--0.128) in fallen F1. Since the rule does better than the MLP on those same boxes, this gain comes from the pose model's detections and not from the keypoints. Not fallen people the pose model misses cannot become false alarms, so F1 favours it here and should be read beside not fallen recall. R30 and FT10 remained ahead on fallen F1 and on not fallen recall.
+
+\section{Discussion}\label{discussion}
+
+\textbf{On POLAR, the rule's ceiling is mostly geometric.} The heuristic on ground-truth boxes (0.667) is only slightly better than on detector boxes (0.652; paired $\Delta$ +0.015, CI includes 0). On this dataset, detection quality is therefore not the main limit; the box shape is. Re-fitting the thresholds (learned $\alpha$) helps sitting recall (0.475 to 0.702) but costs standing recall, ending at +0.050 macro-F1. The idealised seated ratio ($\approx$ 2.0, Section 3.4) predicts exactly this trade-off. A single scalar cannot separate sitting from standing.
+\textbf{On POLAR, keypoints only pay off when learned.} The hand-set keypoint rule is close to the heuristic (+0.030) and has the lowest lying recall (0.522), because torso angle \textgreater{} 60° misses partially reclined and foreshortened bodies. The same keypoints fed to a small classifier gain +0.20 macro-F1 and raise lying recall to about 0.70 at precision about 0.89.
+\textbf{Real-time cost.} On CPU the pose model is slightly slower than the detector (about 2 ms median), and the head adds about 0.24 ms per person. For a scene with ten persons this remains well within a 30 FPS budget on this hardware. On POLAR's three postures the accuracy gain is worth this cost; on fallen versus not fallen it did not appear (Section~\ref{sec:kp-results}).
+\textbf{Lying is the critical class.} Under START logic a non-ambulatory person needs attention. Even the best model misses about 30\% of lying instances in POLAR, and the deployed rule misses about 39\%. An attention aid must therefore be presented as a supplement to, never a filter on, responder scanning.
+\textbf{For people on the floor, detection comes first.} POLAR's stock photographs understate the problem. At the deployed threshold the detector missed almost half of the fallen people seen from a low camera, and no posture model can recover a person with no box. We tested only YOLO26n, but the failure needs no model of ours to appear, so other pipelines built on COCO-trained detectors should measure it. Nor is the pose model the same detector with keypoints added: at the same threshold it found more fallen people than YOLO26n and far fewer distant people, so adopting it changes who is missed.
+\textbf{One pass or three.} A lower threshold is not a substitute: it trades false boxes for a small part of the gain. FT10 keeps the frame budget of the deployed detector and led R30 on POLAR, while R30 found more fallen people on E-FPDS. The fine-tune is therefore a real-time alternative to rotated views, not a replacement that dominates them.
+\textbf{False boxes are the price.} For an attention aid, a box on a flame competes with a box on a person. Rotated views and the fine-tuned head both add such boxes, and in fire scenes the fine-tuned head adds by far the most, so both remain off by default in the demonstrator until false boxes are measured on ground-level disaster video.
+\textbf{A simple rule still works on fallen versus not fallen.} On E-FPDS the zero-parameter rule beat both the learned head and the keypoint MLP, each on the same boxes, which tempers the POLAR result of Section~\ref{accuracy-at-the-deployed-threshold-ux3c4-0.40}: fallen people there are mostly wide boxes and others mostly tall ones. The rule cannot separate sitting from other postures, which this binary task does not reward. The learned models were fitted on POLAR's stock photographs and none on low-camera views, so this does not show that keypoints carry no information about a fall. Why they trail the rule was not tested.
+\textbf{Relation to fall detection.} Fall detectors combine posture with temporal cues such as descent speed {[}19, 20{]}. Sentinel classifies static posture per frame. Temporal smoothing is a natural next step but was not evaluated.
+
+\section{Limitations}\label{limitations}
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  POLAR shows everyday postures, not casualties, debris, smoke or low light; no claim about MCI performance is made. (ii) The keypoint heads were cross-validated within the POLAR test split; POLAR train/val labels were not available in the mirror used, and near-duplicate images across folds cannot be excluded, which may inflate the learned results. Section~\ref{sec:kp-results} adds a held-out test in four classes and a cross-dataset test of fallen versus not fallen, but not a held-out repeat of the three-class result. (iii) In the studies of Sections~\ref{sec:study-posture} and \ref{sec:study-kp}, accuracy was measured with the Ultralytics PyTorch build, not the MLX runtime; MLX parity {[}7{]} was not re-verified on POLAR. (iv) Latency was measured on a shared cloud CPU; no GPU, Jetson or other embedded target was available, and power and thermals were not measured. (v) The end-to-end M4 figure is a single-session observation. (vi) Hyperparameters were not tuned, and only one seed was used for the MLP of Section~\ref{sec:study-posture}. (vii) No user study has been conducted. (viii) The E-FPDS result for FT10 is not independent of training: FT10 trained on that dataset's train split, and rooms and possibly actors repeat across its splits. The POLAR-only head, which is independent of E-FPDS, was not run on test. (ix) E-FPDS is mostly indoors with few actors simulating falls, its frames are correlated and its validation set has two splits. (x) No dataset here shows real casualties or ground-level disaster scenes. AIDER and C2A are aerial, C2A people are pasted cut-outs, AIDER has no person labels and its box inspection is one reader's rough count. (xi) Rotated training images have gravity pointing sideways, which real frames do not, and POLAR's pseudo-labels come from the detector being retrained. (xii) Selection used one detector seed and test three. (xiii) The classifiers of Section~\ref{sec:kp-results} are refits of models that were not saved, checked by their scores only, and they ran in PyTorch on CPU, not in MLX. Pose on rotated views and a fine-tuned pose model were not tried, and one split holds most of E-FPDS's not fallen test people. (xiv) New latency figures are from an Apple M4 and are not iPhone, sustained-load or camera-to-display measurements, and neither detection option was evaluated with cross-frame tracking.
+\end{enumerate}
+
+\section{Conclusion}\label{conclusion}
+
+On consumer hardware, Sentinel shows that real-time on-device posture attention mapping is feasible under a zero-egress constraint. On POLAR, the deployed aspect-ratio rule (macro-F1 0.652, lying recall 0.607) is limited mainly by box geometry, and a small classifier on nano-pose keypoints raises macro-F1 to 0.853 for about 2 ms of extra CPU latency per image. Refitted and tested on E-FPDS, that classifier did not beat the rule on fallen versus not fallen (fallen F1 0.749 against 0.795 on the same boxes). For people on the floor the first limit is detection: at the deployed threshold YOLO26n found 0.550 of fallen people on E-FPDS. Rotated views recover 0.916 at three passes per frame. A head-only fine-tune recovers 0.848 in one pass, at 8.3 ms per frame on an Apple M4, with more false boxes, including on flames, and that result is not independent of its dataset. Field validity needs an MCI-specific dataset, false-box measurement on ground-level disaster video, embedded-hardware benchmarks and a responder study. \textbf{Sentinel is not a medical device} and must not be used for clinical triage decisions.
+
+\bmhead{Declarations}
+\textbf{Funding.} No funding was received for this work.
+\textbf{Competing interests.} The author has no competing interests to declare.
+\textbf{Ethics approval.} Not applicable: only existing public datasets were used; no new data from human participants were collected.
+\textbf{Data availability.} POLAR is publicly available (doi:10.17632/hvnsh7rwz7.1, CC BY 4.0) and is not redistributed. Our derived outputs (per-instance predictions, detector and pose outputs, aggregate metrics; no POLAR images or labels) will be deposited on Harvard Dataverse under restricted access with a research-only license, available on request {[}DOI to be added at deposit{]}. E-FPDS (\url{https://gram.web.uah.es/data/datasets/fpds/index.html}; its page states no license and was used for training and evaluation), AIDER (doi:10.5281/zenodo.3888300, CC BY 4.0) and C2A (\url{https://github.com/Ragib-Amin-Nihal/C2A}; no license file) are not redistributed. Aggregate results of the studies in Sections~\ref{sec:study-floor} and \ref{sec:study-kp} are held with the code.
+\textbf{Code availability.} Held in a private repository under a restricted, all-rights-reserved license; available from the author on reasonable request (i@cortexa.social) for research and evaluation, including peer review. The fine-tuned detector weights derive from YOLO26 weights released under AGPL-3.0 and from E-FPDS, and are not distributed.
+\textbf{Author contributions.} I.E. is the sole author: conception, system implementation, evaluation and writing.
+\textbf{Use of generative AI.} Generative AI assistants were used under the author's direction to help write and run the evaluation scripts (feature extraction, cross-validation, bootstrap and latency benchmarking), to convert the manuscript to LaTeX and for language editing of drafts written from the author's analyses. For the study in Section~\ref{sec:study-posture}, the author specified the protocol and reviewed the code and outputs. For the studies in Sections~\ref{sec:study-floor} and \ref{sec:study-kp}, an AI coding assistant also drafted the protocols, wrote and ran the training and evaluation code and drafted the corresponding text, under the author's direction and with the author approving each step. The author takes full responsibility for the content. No AI tool is listed as an author.
+\textbf{Acknowledgements.} Sentinel was developed during the webAI YOLO26 MLX Build Challenge (May 2026). The author thanks webAI for the YOLO26-MLX framework and starter repository, and the organisers at HackAI, AITX and Antler.
+
+\begin{thebibliography}{99}
+\bibitem{r1} Lerner, E.B., Schwartz, R.B., Coule, P.L., Weinstein, E.S. et al.~Mass casualty triage: an evaluation of the data and development of a proposed national guideline. Disaster Med. Public Health Prep. 2(S1):S25--S34 (2008). doi:10.1097/DMP.0b013e318182194e
+\bibitem{r2} Benson, M., Koenig, K.L., Schultz, C.H. Disaster triage: START, then SAVE---a new method of dynamic triage for victims of a catastrophic earthquake. Prehosp. Disaster Med. 11(2):117--124 (1996). doi:10.1017/S1049023X0004276X
+\bibitem{r3} SALT mass casualty triage: concept endorsed by the American College of Emergency Physicians et al.~Disaster Med. Public Health Prep. 2(4):245--246 (2008). doi:10.1097/DMP.0b013e31818d191e
+\bibitem{r4} Sapkota, R., Cheppally, R.H., Sharda, A., Karkee, M. YOLO26: key architectural enhancements and performance benchmarking for real-time object detection. arXiv:2509.25164 (2025)
+\bibitem{r5} Apple Machine Learning Research. MLX: an array framework for Apple Silicon. https://github.com/ml-explore/mlx (2023)
+\bibitem{r6} Ajayi, O. Benchmarking on-device machine learning on Apple Silicon with MLX. arXiv:2510.18921 (2025)
+\bibitem{r7} webAI. YOLO26-MLX. https://github.com/thewebAI/yolo-mlx (2026)
+\bibitem{r8} Ultralytics. YOLO26 documentation. https://docs.ultralytics.com/models/yolo26 (2026)
+\bibitem{r9} Chakrabarty et al.~YOLO26: an analysis of NMS-free end to end framework for real-time object detection. arXiv:2601.12882 (2026)
+\bibitem{r10} Nelson, C.R., Conwell, J., Lally, S., Cohn, M. et al.~Exploring augmented reality triage tools to support mass casualty incidents. Proc. Hum. Factors Ergon. Soc. Annu. Meet. 66(1):1664--1666 (2022). doi:10.1177/1071181322661337
+\bibitem{r11} Nelson, C., Gabbard, J., Moats, J., Mehta, R. et al.~User-centered design and evaluation of ARTTS: an augmented reality triage tool suite for mass casualty incidents. Proc. IEEE ISMAR, 336--345 (2022). doi:10.1109/ISMAR55827.2022.00049
+\bibitem{r12} Kim, D., You, S., So, S., Lee, J. et al.~A data-driven artificial intelligence model for remote triage in the prehospital environment. PLOS ONE 13(10):e0206006 (2018). doi:10.1371/journal.pone.0206006
+\bibitem{r13} Da'Costa, A., Teke, J., Origbo, J., Osonuga, A. et al.~AI-driven triage in emergency departments: a review of benefits, challenges, and future directions. Int. J. Med. Inform. 197:105838 (2025). doi:10.1016/j.ijmedinf.2025.105838
+\bibitem{r14} Chen, Y., Fennedy, K., Zhang, J., Sim, Y. et al.~Bridging simulation and reality: augmented virtuality for mass casualty triage training. Proc. CHI 2025, 1--28 (2025). doi:10.1145/3706598.3713794
+\bibitem{r15} Choudhury et al.~Drishti AI-Event Guardian: an intelligent real-time crowd monitoring and emergency response system for mass gathering events. arXiv:2606.05185 (2026)
+\bibitem{r16} Carenzo, L., Gamberini, L., Crimaldi, F., Colombo, D. et al.~Factors affecting the accuracy of prehospital triage application and prehospital scene time in simulated mass casualty incidents. Scand. J. Trauma Resusc. Emerg. Med. 32 (2024). doi:10.1186/s13049-024-01257-3
+\bibitem{r17} Sun, K., Xiao, B., Liu, D., Wang, J. Deep high-resolution representation learning for human pose estimation. Proc. IEEE CVPR (2019)
+\bibitem{r18} Xu, Y., Zhang, J., Zhang, Q., Tao, D. ViTPose: simple vision transformer baselines for human pose estimation. Proc. NeurIPS (2022)
+\bibitem{r19} Iazzi, A., Rziza, M., Oulad Haj Thami, R. Fall detection system-based posture-recognition for indoor environments. J. Imaging 7(3):42 (2021). doi:10.3390/jimaging7030042
+\bibitem{r20} Chen, W., Jiang, Z., Guo, H., Ni, X. Fall detection based on key points of human-skeleton using OpenPose. Symmetry 12(5):744 (2020). doi:10.3390/sym12050744
+\bibitem{r21} Hsu, F., Su, Z., Kao, Y., Tsai, S. et al.~Lightweight deep neural network embedded with stochastic variational inference loss function for fast detection of human postures. Entropy 25(2):336 (2023). doi:10.3390/e25020336
+\bibitem{r22} Verkruysse, W., Svaasand, L.O., Nelson, J.S. Remote plethysmographic imaging using ambient light. Opt. Express 16(26):21434--21445 (2008)
+\bibitem{r23} Pheasant, S., Haslegrave, C.M. Bodyspace: anthropometry, ergonomics and the design of work, 3rd ed.~CRC Press. doi:10.1201/9781315375212
+\bibitem{r24} Lu, J., Wang, X., Chen, L., Sun, X. et al.~Unmanned aerial vehicle based intelligent triage system in mass-casualty incidents using 5G and artificial intelligence. World J. Emerg. Med. 14(4):273 (2023). doi:10.5847/wjem.j.1920-8642.2023.066
+\bibitem{r25} Mösch, L., Pokee, D., Barz, I., Müller, A. et al.~Automated unmanned aerial system for camera-based semi-automatic triage categorization in mass casualty incidents. Drones 8(10):589 (2024). doi:10.3390/drones8100589
+\bibitem{r26} Ahmad et al.~ATRACT: a trustworthy robotic autonomous system to support casualty triage. arXiv:2605.17123 (2026)
+\bibitem{r27} Senthilkumaran et al.~ARTEMIS: AI-driven robotic triage labeling and emergency medical information system. arXiv:2309.08865 (2023)
+\bibitem{r28} Ma, W., Liang, S. POLAR: Posture-level Action Recognition Dataset. Mendeley Data V1 (2021). doi:10.17632/hvnsh7rwz7.1
+\bibitem{r29} Jocher, G. et al.~Ultralytics YOLO (yolo26n, yolo26n-pose), v8.4.178. https://github.com/ultralytics/ultralytics (software)
+\bibitem{r30} Pedregosa, F., Varoquaux, G., Gramfort, A. et al.~Scikit-learn: machine learning in Python. J. Mach. Learn. Res. 12:2825--2830 (2011)
+\bibitem{r31} Maldonado-Bascón, S., Iglesias-Iglesias, C., Martín-Martín, P., Lafuente-Arroyo, S. Fallen people detection capabilities using assistive robot. Electronics 8(9):915 (2019). doi:10.3390/electronics8090915
+\bibitem{r32} Lafuente-Arroyo, S., Martín-Martín, P., Iglesias-Iglesias, C., Maldonado-Bascón, S. et al.~RGB camera-based fallen person detection system embedded on a mobile platform. Expert Syst. Appl. 197:116715 (2022). doi:10.1016/j.eswa.2022.116715
+\bibitem{r33} Kyrkou, C., Theocharides, T. EmergencyNet: efficient aerial image classification for drone-based emergency monitoring using atrous convolutional feature fusion. IEEE J. Sel. Top. Appl. Earth Obs. Remote Sens. 13:1687--1699 (2020). doi:10.1109/JSTARS.2020.2969809
+\bibitem{r34} Nihal, R.A., Yen, B., Itoyama, K., Nakadai, K. UAV-enhanced combination to application: comprehensive analysis and benchmarking of a human detection dataset for disaster scenarios. Proc. ICPR (2024). arXiv:2408.04922
+\end{thebibliography}
+\end{document}
