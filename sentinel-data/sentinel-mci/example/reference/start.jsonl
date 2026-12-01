@@ -1,0 +1,2 @@
+{"session_id": "S001", "participant_id": "P001", "card_id": "K07", "scripted_ambulatory": false, "start_category": "immediate", "assessor": "R01", "assessor_certification": "PHTLS"}
+{"session_id": "S001", "participant_id": "P002", "card_id": "K12", "scripted_ambulatory": true, "start_category": "delayed", "assessor": "R01", "assessor_certification": "PHTLS"}

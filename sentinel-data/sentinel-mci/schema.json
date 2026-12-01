@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sentinel-mci/schema.json",
+  "title": "SENTINEL-MCI annotation schema",
+  "version": "0.1.0",
+  "description": "Records of a SENTINEL-MCI collection. sentinel_mci.py reads the enumerations and required fields from this file.",
+  "$defs": {
+    "posture": {
+      "description": "Seven posture classes. A person whose posture cannot be judged keeps their best guess with posture_uncertain true.",
+      "enum": ["standing", "sitting", "slumped", "kneeling_crouching", "lying_supine", "lying_prone", "lying_side"]
+    },
+    "posture_to_polar": {
+      "description": "Coarse mapping to the four POLAR classes used by the existing models.",
+      "const": {"standing": "standing", "sitting": "sitting", "slumped": "sitting", "kneeling_crouching": "other",
+                "lying_supine": "lying", "lying_prone": "lying", "lying_side": "lying"}
+    },
+    "down": {
+      "description": "Postures counted as 'on the floor' for detection measures.",
+      "const": ["lying_supine", "lying_prone", "lying_side"]
+    },
+    "start_category": {
+      "description": "START category assigned by a certified professional, per person per scenario, never derived from posture.",
+      "enum": ["minor", "delayed", "immediate", "expectant"]
+    },
+    "consent_scope": {
+      "description": "What each participant agreed to, one flag each. A missing flag means no.",
+      "enum": ["research", "controlled_release", "unblurred_release", "publication_figures", "commercial_license"]
+    },
+    "session": {
+      "type": "object",
+      "required": ["session_id", "location_id", "date", "scenario_id", "environment", "lighting", "obscurant", "debris_props", "cameras"],
+      "properties": {
+        "session_id": {"type": "string", "pattern": "^S[0-9]{3}$"},
+        "location_id": {"type": "string", "pattern": "^L[0-9]{2}$"},
+        "date": {"type": "string", "format": "date"},
+        "scenario_id": {"type": "string"},
+        "environment": {"enum": ["indoor", "outdoor", "mixed"]},
+        "lighting": {"enum": ["daylight", "dusk", "night_artificial", "low_light"]},
+        "obscurant": {"enum": ["none", "theatrical_haze"]},
+        "debris_props": {"type": "boolean"},
+        "cameras": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["camera_id", "device", "mount", "height_m", "width", "height", "fps"],
+            "properties": {
+              "camera_id": {"type": "string", "pattern": "^C[0-9]{2}$"},
+              "device": {"type": "string"},
+              "mount": {"enum": ["handheld", "chest", "helmet", "tripod", "drone"]},
+              "height_m": {"type": "number", "minimum": 0, "maximum": 60},
+              "width": {"type": "integer"}, "height": {"type": "integer"}, "fps": {"type": "number"}
+            }
+          }
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "required": ["participant_id", "consent_version", "signed", "adult", "scopes"],
+      "properties": {
+        "participant_id": {"type": "string", "pattern": "^P[0-9]{3}$"},
+        "consent_version": {"type": "string"},
+        "signed": {"type": "string", "format": "date"},
+        "adult": {"const": true},
+        "scopes": {"type": "array", "items": {"$ref": "#/$defs/consent_scope"}},
+        "withdrawn": {"type": ["string", "null"], "format": "date"}
+      }
+    },
+    "frame": {
+      "type": "object",
+      "required": ["frame", "sha256", "session_id", "camera_id", "time_s", "width", "height", "annotator", "faces_blurred", "persons"],
+      "properties": {
+        "frame": {"type": "string", "description": "S001/C01/000123.jpg, relative to frames/"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "session_id": {"type": "string"}, "camera_id": {"type": "string"},
+        "time_s": {"type": "number", "minimum": 0},
+        "width": {"type": "integer"}, "height": {"type": "integer"},
+        "annotator": {"type": "string", "pattern": "^A[0-9]{2}$"},
+        "faces_blurred": {"type": "boolean"},
+        "persons": {"type": "array", "items": {"$ref": "#/$defs/person"}}
+      }
+    },
+    "person": {
+      "type": "object",
+      "required": ["track_id", "participant_id", "role", "box_xyxy", "posture", "posture_uncertain", "occlusion", "truncated"],
+      "properties": {
+        "track_id": {"type": "integer", "minimum": 0},
+        "participant_id": {"type": "string", "description": "P000 to P999, or 'unknown' for a passer-by, whose frame is never released"},
+        "role": {"enum": ["casualty", "responder", "bystander"]},
+        "box_xyxy": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+        "posture": {"$ref": "#/$defs/posture"},
+        "posture_uncertain": {"type": "boolean"},
+        "occlusion": {"enum": ["none", "partial", "heavy"]},
+        "truncated": {"type": "boolean"}
+      }
+    },
+    "reference": {
+      "type": "object",
+      "description": "One line per casualty per session: the scripted card and the independent START call.",
+      "required": ["session_id", "participant_id", "card_id", "scripted_ambulatory", "start_category", "assessor", "assessor_certification"],
+      "properties": {
+        "session_id": {"type": "string"},
+        "participant_id": {"type": "string"},
+        "card_id": {"type": "string"},
+        "scripted_ambulatory": {"type": "boolean"},
+        "start_category": {"$ref": "#/$defs/start_category"},
+        "assessor": {"type": "string", "pattern": "^R[0-9]{2}$"},
+        "assessor_certification": {"type": "string", "minLength": 2}
+      }
+    }
+  }
+}

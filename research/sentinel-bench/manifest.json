@@ -1,0 +1,123 @@
+{
+  "name": "SENTINEL-Bench",
+  "version": "0.1.0",
+  "built": "2026-12-01",
+  "tracks": {
+    "efpds_test": {
+      "images": 973,
+      "baselines": [
+        "FT10_seed42",
+        "FT10_seed43",
+        "FT10_seed44",
+        "R25",
+        "R30",
+        "U15",
+        "U40"
+      ]
+    },
+    "polar_test": {
+      "images": 7049,
+      "baselines": [
+        "FT10_seed42",
+        "FT10_seed43",
+        "FT10_seed44",
+        "R25",
+        "R30",
+        "U15",
+        "U40"
+      ]
+    },
+    "aider": {
+      "images": 6433,
+      "baselines": [
+        "FT10_seed42",
+        "FT10_seed43",
+        "FT10_seed44",
+        "R25",
+        "R30",
+        "U15",
+        "U40"
+      ]
+    }
+  },
+  "truth_sha256": {
+    "efpds_test": "c84964d60a0c02a9189c8593e1f9008b70ad0ec8774bf68f2158e6cc287d492c",
+    "polar_test": "564dc29a645806b51ba338f42c1486c194b4af04d3170976c505df75f682ceaf"
+  },
+  "baselines": {
+    "U40": {
+      "detector": "YOLO26n, COCO weights",
+      "threshold": 0.4,
+      "views": [
+        0
+      ],
+      "merge": null
+    },
+    "U15": {
+      "detector": "YOLO26n, COCO weights",
+      "threshold": 0.15,
+      "views": [
+        0
+      ],
+      "merge": null
+    },
+    "R30": {
+      "detector": "YOLO26n, COCO weights",
+      "threshold": 0.3,
+      "views": [
+        0,
+        90,
+        270
+      ],
+      "merge": "NMS at IoU 0.5"
+    },
+    "R25": {
+      "detector": "YOLO26n, COCO weights",
+      "threshold": 0.25,
+      "views": [
+        0,
+        90,
+        270
+      ],
+      "merge": "NMS at IoU 0.5"
+    },
+    "FT10_seed42": {
+      "detector": "YOLO26n with the Detect module fine-tuned on POLAR and E-FPDS train",
+      "seed": 42,
+      "threshold": 0.1,
+      "views": [
+        0
+      ],
+      "merge": null
+    },
+    "FT10_seed43": {
+      "detector": "YOLO26n with the Detect module fine-tuned on POLAR and E-FPDS train",
+      "seed": 43,
+      "threshold": 0.1,
+      "views": [
+        0
+      ],
+      "merge": null
+    },
+    "FT10_seed44": {
+      "detector": "YOLO26n with the Detect module fine-tuned on POLAR and E-FPDS train",
+      "seed": 44,
+      "threshold": 0.1,
+      "views": [
+        0
+      ],
+      "merge": null
+    }
+  },
+  "software": {
+    "yolo-mlx": "0.3.1",
+    "mlx": "0.30.6",
+    "numpy": "2.3.5"
+  },
+  "paper": "Eduardo, I. Real-time on-device posture attention mapping for triage assistance under zero network egress (manuscript, 2026)",
+  "sources": {
+    "efpds_test": "E-FPDS test split, https://gram.web.uah.es/data/datasets/fpds/index.html (no license stated; not redistributed)",
+    "polar_test": "POLAR test annotations, doi:10.17632/hvnsh7rwz7.1 (CC BY 4.0; not redistributed)",
+    "aider": "AIDER, doi:10.5281/zenodo.3888300 (CC BY 4.0; not redistributed)"
+  }
+}

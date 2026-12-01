@@ -1,0 +1,3 @@
+{"participant_id": "P001", "consent_version": "TCLE-v1", "signed": "2027-03-14", "adult": true, "scopes": ["research", "controlled_release", "publication_figures"], "withdrawn": null}
+{"participant_id": "P002", "consent_version": "TCLE-v1", "signed": "2027-03-14", "adult": true, "scopes": ["research", "controlled_release", "commercial_license"], "withdrawn": null}
+{"participant_id": "P003", "consent_version": "TCLE-v1", "signed": "2027-03-14", "adult": true, "scopes": ["research"], "withdrawn": null}

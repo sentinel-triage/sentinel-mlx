@@ -35,7 +35,7 @@ models/
 
 # Research datasets, local environments and model packages
 *.mlpackage/
-datasets/
+/datasets/
 public-data/
 runs/
 evaluations/
