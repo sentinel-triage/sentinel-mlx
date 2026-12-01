@@ -102,6 +102,36 @@ rationale, tradeoff.
 
 ---
 
+## ADR-007 · Datasets under controlled access and a research license (2026-12-01)
+
+**Context.** The project will release two datasets: SENTINEL-Bench, built from the study's own
+outputs on public data, and SENTINEL-MCI, footage of consenting volunteers to be collected. The
+owner wants use restricted to licensees for now, and evidence of who uses the data.
+
+**Options considered.** Private repository; public under CC BY 4.0; public page with access requests
+reviewed by the author, under a custom research license.
+
+**Decision.** Public page on Hugging Face with manually reviewed access requests, under the SENTINEL
+Research Data License 1.0 (`sentinel-data/LICENSE-DATA.md`): non-commercial research and education,
+no redistribution, attribution, no re-identification, no clinical use, no surveillance or targeting.
+Commercial use needs a separate written license. The code repository stays private under
+AGPL-3.0-only (ADR-006b).
+
+**Rationale.** A private repository leaves no trace of use by others. CC BY would give up control of
+commercial use and of footage of people. Reviewed requests keep control and record each user.
+
+**Scope of the license.** It covers only the owner's own work: identifiers, baseline boxes, scores,
+annotations, the evaluators and, later, the footage. E-FPDS, POLAR and AIDER images and labels are
+never distributed; users score against their own copies. The evaluators (`sentinel_bench.py`,
+`sentinel_mci.py`) are original code by the owner that imports neither `yolo-mlx` nor Ultralytics,
+so they can be licensed with the data. This reading has not been reviewed by a lawyer.
+
+**Tradeoff.** A custom license is less familiar than CC BY, and some institutions take longer to
+approve it. Commercial licensing of SENTINEL-MCI is possible only for frames whose participants all
+consented to it (consent item E).
+
+---
+
 ## What is NOT an ADR
 
 Decisions not material enough to warrant their own ADR, documented here for completeness:

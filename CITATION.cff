@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or its datasets, please cite it as below."
+title: "SENTINEL: on-device posture attention mapping for triage assistance under zero network egress"
+type: software
+authors:
+  - family-names: Eduardo
+    given-names: Igor
+license: AGPL-3.0-only
+repository-code: "https://github.com/nomad-link-id/sentinel-mlx"
+date-released: "2026-12-01"
+keywords:
+  - real-time detection
+  - on-device inference
+  - fallen person detection
+  - posture classification
+  - mass casualty triage
+  - YOLO26
+  - MLX

@@ -154,6 +154,9 @@ as a whole follows that license. The repository is private and the code is share
 request (i@cortexa.social). Datasets and third-party weights keep their own terms. Copies obtained
 under earlier commits keep the Apache 2.0 license they came with.
 
+Datasets are released separately under controlled access and the SENTINEL Research Data License;
+see [`sentinel-data/`](sentinel-data/README.md) and ADR-007.
+
 ---
 
 ## Acknowledgments
@@ -199,3 +202,17 @@ separate AGPL-3.0 licensing terms; see their documentation before redistribution
 [A keypoint teacher for the head](docs/PRIVILEGED_HEAD_RESULT_EN.md): training the head with soft targets from the keypoint MLP, the blueprint's privileged learning, did not improve it. On POLAR test macro F1 moved from 82.67% to 82.92% (+0.25, interval −0.66 to 1.15), and fallen F1 on E-FPDS did not change. The teacher reached 79.5% on validation against the head's 85.5%. The demo keeps the existing head.
 
 [Keypoint classifiers on E-FPDS](docs/KEYPOINT_FPDS_RESULT_EN.md): the keypoint MLP from the first study, refitted on POLAR because the original was not saved, reproduced its POLAR score (macro F1 0.851 against 0.853). On E-FPDS it did not beat the aspect-ratio rule on the same boxes: fallen F1 74.9% against 79.5% at threshold 0.40. The pose model found 72.9% of fallen people against 55.0% for the default detector, and 60.0% of others against 89.0%, mostly losing distant people. Both stayed behind the rotated views and the fine-tuned detector.
+
+## Datasets (December 2026)
+
+[SENTINEL-Bench](sentinel-data/sentinel-bench/README.md) measures how many people on the floor a
+person detector finds on E-FPDS, POLAR and AIDER, and how many false boxes it adds, without
+redistributing their images or labels. It ships eight baselines (U40, U15, R30, R25, FT10 with three
+seeds) and an evaluator that needs only numpy. All 72 of the study's reported values for these
+baselines were recomputed from the shipped boxes and matched exactly
+(`research/sentinel-bench/reproduction.json`).
+[SENTINEL-MCI](sentinel-data/sentinel-mci/README.md) is the planned dataset of simulated
+mass-casualty exercises: protocol, consent template, schema and tools are ready, and nothing has
+been collected. Both are to be published on Hugging Face with reviewed access requests; neither has
+been uploaded.
+

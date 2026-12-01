@@ -1,5 +1,7 @@
 # Deferred field validation — draft collection protocol
 
+> Superseded on 2026-12-01 by [`sentinel-data/sentinel-mci/PROTOCOL_PT.md`](../../sentinel-data/sentinel-mci/PROTOCOL_PT.md), which keeps these rules and adds the schema, consent template and tools.
+
 Status: preparatory protocol, 2026-09-29. The user explicitly deferred real tests.
 No exercise, clinical review, ethics approval or participant study has occurred.
 

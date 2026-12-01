@@ -1,6 +1,6 @@
 # Execução por etapas — SENTINEL
 
-Atualizado em 30/09/2026. Documento de referência: roadmap fornecido pela Lexi.
+Atualizado em 01/12/2026. Documento de referência: roadmap fornecido pela Lexi.
 Prioridade de hardware confirmada: iPhone 16 Pro e 17 Pro.
 
 ## Entregas e próximos passos
@@ -18,7 +18,8 @@ Prioridade de hardware confirmada: iPhone 16 Pro e 17 Pro.
 | Fase 0: professor de keypoints para o head | O MLP de keypoints como professor (o "privileged learning" do blueprint) não melhorou o head: no teste do POLAR o macro F1 foi de 82,67% para 82,92% (+0,25, intervalo −0,66 a 1,15), e o F1 de caídos no E-FPDS não mudou. O professor acerta menos que o head (79,5% contra 85,5% na validação). A demo mantém o head atual | [Resultados](PRIVILEGED_HEAD_RESULT_EN.md), `training/privileged_head/`, `research/privileged-head/` |
 | Fase 0: HRNet/ViTPose e baselines de postura | Pendente | Não há métricas produzidas ainda; o professor HRNet do blueprint não foi testado |
 | Preprint | Pendente de revisão dos autores | Corrigir discrepâncias entre texto, código e medições antes de submissão |
-| Fase 1: dataset de simulação | Pendente | Coleta, permissões e revisão institucional aplicável |
+| Fase 1: benchmark de pessoas no chão (SENTINEL-Bench) | Montado e verificado localmente: identificadores de E-FPDS, POLAR e AIDER, oito baselines e avaliador só com numpy; os 72 valores do estudo foram reproduzidos exatamente. Não enviado ao Hugging Face | [Cartão](../sentinel-data/sentinel-bench/README.md), `training/datasets/`, `research/sentinel-bench/`; precisa da conta do autor no Hugging Face |
+| Fase 1: dataset de simulação (SENTINEL-MCI) | Protocolo, termo de consentimento, esquema de anotação e ferramentas prontos; nada coletado | [Protocolo](../sentinel-data/sentinel-mci/PROTOCOL_PT.md); depende de CEP, parceiros, locais e avaliador START certificado |
 | Fase 2: SENTINEL-Net e ablações | Pendente | Dados de postura e hipóteses testáveis |
 | Fase 3: iPhone | Fonte do app SwiftUI implementada; compilação para simulador verificada no CI; teste físico adiado | Sangue W8 + postura FP32; núcleo Swift testado no Mac; não há FPS de iPhone medido |
 | Fases 4–5: estudo e manuscrito | Pendentes | Participantes, protocolo, resultados reais |
