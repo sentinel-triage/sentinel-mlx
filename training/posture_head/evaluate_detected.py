@@ -37,6 +37,7 @@ def main():
     p.add_argument('--heads', type=Path, nargs='+', required=True); p.add_argument('--crops', type=Path, nargs='+', required=True)
     p.add_argument('--conf', type=float, default=.40); p.add_argument('--iou', type=float, default=.5)
     p.add_argument('--rotated', action='store_true', help='Add detection passes on 90 and 270 degree views')
+    p.add_argument('--dump', type=Path, help='save per-person head predictions, -1 for a missed person')
     a = p.parse_args()
     rows = [r for r in json.loads((a.data/'manifest.json').read_text())['samples'] if r['split'] == a.split]
     target = np.array([r['class_id'] for r in rows])
@@ -72,10 +73,16 @@ def main():
                  'recall_per_class': {name: float(found[target == c].mean()) for c, name in enumerate(CLASSES)}}
     report = {'split': a.split, 'detection': detection, 'heads': {}, 'crops': {}, 'aspect_rule': summarize(target, aspect),
               'note': 'Boxes from YOLO26n at the demo threshold, matched to the annotated person by IoU. Same images and labels as the annotated-box evaluation; not disaster validation.'}
+    head_rows = []
     for folder in a.heads:
         predicted = np.full(len(rows), -1)
         predicted[found] = probabilities(load_head(folder/'best.safetensors'), rois[found], geometry[found]).argmax(1)
         report['heads'][folder.name] = summarize(target, predicted)
+        head_rows.append(predicted)
+    if a.dump:
+        a.dump.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(a.dump, names=np.array([r['source_image'] for r in rows]), target=target, found=found,
+                            heads=np.stack(head_rows), head_names=np.array([f.name for f in a.heads]))
     torch.set_num_threads(4)
     found_crops = crops[found]
     for folder in a.crops:

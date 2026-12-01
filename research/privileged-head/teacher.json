@@ -1,0 +1,112 @@
+{
+  "threshold": 0.25,
+  "folds": 5,
+  "fold_seed": 20261016,
+  "mlp_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "train": {
+    "people": 4800,
+    "with_target": 4603,
+    "with_target_per_class": {
+      "lying": 1089,
+      "sitting": 1162,
+      "standing": 1180,
+      "other": 1172
+    },
+    "out_of_fold_found_only": {
+      "macro_f1": 0.8006498184787023,
+      "accuracy": 0.8018683467303932,
+      "per_class": {
+        "lying": {
+          "precision": 0.8622641509433963,
+          "recall": 0.8393021120293848,
+          "f1": 0.8506281991624011
+        },
+        "sitting": {
+          "precision": 0.834061135371179,
+          "recall": 0.8218588640275387,
+          "f1": 0.8279150411790204
+        },
+        "standing": {
+          "precision": 0.7778592375366569,
+          "recall": 0.8991525423728813,
+          "f1": 0.8341194968553459
+        },
+        "other": {
+          "precision": 0.7359767891682786,
+          "recall": 0.6493174061433447,
+          "f1": 0.6899365367180417
+        }
+      }
+    },
+    "mean_probability_of_true_class": 0.7153125405311584
+  },
+  "val_reference_only": {
+    "people": 1000,
+    "found": 958,
+    "misses_as_errors": {
+      "macro_f1": 0.795228674946467,
+      "accuracy": 0.78,
+      "per_class": {
+        "lying": {
+          "precision": 0.8860103626943006,
+          "recall": 0.684,
+          "f1": 0.7720090293453724
+        },
+        "sitting": {
+          "precision": 0.8127490039840638,
+          "recall": 0.816,
+          "f1": 0.8143712574850299
+        },
+        "standing": {
+          "precision": 0.825925925925926,
+          "recall": 0.892,
+          "f1": 0.8576923076923079
+        },
+        "other": {
+          "precision": 0.7459016393442623,
+          "recall": 0.728,
+          "f1": 0.736842105263158
+        }
+      }
+    },
+    "found_only": {
+      "macro_f1": 0.8141718920360685,
+      "accuracy": 0.81419624217119,
+      "per_class": {
+        "lying": {
+          "precision": 0.8860103626943006,
+          "recall": 0.7808219178082192,
+          "f1": 0.8300970873786407
+        },
+        "sitting": {
+          "precision": 0.8127490039840638,
+          "recall": 0.8360655737704918,
+          "f1": 0.8242424242424243
+        },
+        "standing": {
+          "precision": 0.825925925925926,
+          "recall": 0.8991935483870968,
+          "f1": 0.8610038610038611
+        },
+        "other": {
+          "precision": 0.7459016393442623,
+          "recall": 0.7368421052631579,
+          "f1": 0.7413441955193482
+        }
+      }
+    }
+  },
+  "classes": [
+    "lying",
+    "sitting",
+    "standing",
+    "other"
+  ],
+  "note": "Out-of-fold soft targets for training people the pose model found. Nothing is chosen from the validation score."
+}

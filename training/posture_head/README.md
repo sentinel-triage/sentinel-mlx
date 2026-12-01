@@ -7,7 +7,8 @@ POLAR action annotations (`lying`, `sitting`, `standing`, `other`), and `other` 
 not an unknown-state detector.
 
 Not implemented here: the seven-class taxonomy (POLAR has no such labels), backbone
-fine-tuning, HRNet privileged learning, temporal smoothing, Core ML export.
+fine-tuning, HRNet privileged learning, temporal smoothing, Core ML export. A keypoint
+teacher was tested later in [`training/privileged_head/`](../privileged_head/README.md).
 
 ## Protocol, fixed before any head result was seen
 

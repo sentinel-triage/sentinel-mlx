@@ -192,7 +192,7 @@ def main():
     if a.dump_posture:
         a.dump_posture.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(a.dump_posture, names=np.array([str(labels[i].relative_to(a.data)) for i in images]), images=images, fallen=fallen,
-                            **{f'found_{o}': found[o] for o in options},
+                            **{f'found_{o}': found[o] for o in options}, head_annotated=head_row, crop_annotated=crop_row, aspect_annotated=aspect_row,
                             **{f'{m}_{o}': np.concatenate(detected[o][m], axis=-1) for o in options for m in ('head', 'crop', 'aspect')})
     report['note'] = ('Real people, mostly indoors, camera at about 76 cm. Frames come from short sequences with few actors, so the image bootstrap understates uncertainty. '
                       'Not fallen includes people lying on a sofa or bed. Not a disaster setting and not clinical validation.')
