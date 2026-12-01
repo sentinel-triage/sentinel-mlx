@@ -1,0 +1,79 @@
+# Checklist de lançamento: GitHub, datasets e paper
+
+Estado em 1º de dezembro de 2026. **Nada foi publicado.**
+- **Repositório:** continua privado.
+- **Hugging Face:** nenhum dataset foi enviado.
+- **Paper:** não foi submetido.
+
+Este documento deixa tudo pronto e diz o que depende de você.
+
+## 1. Auditoria do histórico (feita em 1º/12/2026)
+
+Quando o repositório abrir, todo o histórico de commits e as pré-releases também abrem. Resultado da varredura em todas as branches:
+
+| Verificação | Resultado |
+|---|---|
+| E-mail dos commits | Só `…@users.noreply.github.com` e `codex@openai.com`. O e-mail pessoal não aparece. |
+| E-mails no conteúdo | Só o contato público `i@cortexa.social` |
+| Chaves e tokens (OpenAI, GitHub, Hugging Face, AWS, Slack, Google, chaves privadas) | Nenhum |
+| Caminhos locais (`/Users/…`) | Nenhum nos arquivos versionados |
+| Arquivos grandes, imagens, vídeos, pesos | Nenhum no histórico; o maior arquivo tem menos de 2 MB |
+| Dados de terceiros | Rótulos e caixas do POLAR em `research/posture-pilot/data-manifest.json.gz` (CC BY 4.0, permitido com atribuição, agora registrada em `THIRD_PARTY_NOTICES.md`). Os demais arquivos de evidência só têm números agregados ou identificadores. |
+
+## 2. Decisões suas antes de abrir
+
+- [ ] **Licença do código.** O código continua AGPL-3.0, porque depende do yolo-mlx e do Ultralytics. Para licenciar o código só sob contrato, há dois caminhos: trocar o detector por um Apache-2.0 (RF-DETR de Nano a Large, ou D-FINE) e refazer as medições, ou comprar a licença comercial do Ultralytics.
+- [ ] **Release do piloto de feridas** (`wound-pilot-2026-09-30`). Os termos de redistribuição dos dados FUSeg nunca foram confirmados. Confirme com os autores, ou apague a release antes de abrir (`gh release delete wound-pilot-2026-09-30`).
+- [ ] **Nomes da equipe do hackathon no README.** Confirme com as pessoas citadas antes de tornar público.
+- [ ] **Revisão jurídica** da licença de dados (`sentinel-data/LICENSE-DATA.md`), inclusive a cláusula de foro, e do termo de consentimento (`sentinel-data/sentinel-mci/CONSENT_PT.md`).
+- [ ] **ORCID.** Crie o seu e acrescente ao `CITATION.cff` (`orcid: "https://orcid.org/…"`).
+
+## 3. Abrir o GitHub
+
+1. **Mesclar a pilha de PRs na `main`, nesta ordem:** #1 → #2 → #4 → #5 → #6 → #7 → #8 → #9. Cada um tem como base o anterior.
+2. **Trocar o parágrafo da licença no README.** Onde hoje diz *"The repository is private and the code is shared on reasonable request (i@cortexa.social)."*, escreva: *"The source code is public under this license."*
+3. **Atualizar o manuscrito**, se o repositório abrir antes da submissão: na seção *Code availability*, trocar "held in a private repository and available on request" pelo link público.
+4. **Tornar público:** `gh repo edit nomad-link-id/sentinel-mlx --visibility public --accept-visibility-change-consequences`.
+5. **Zenodo:** ligue a conta do GitHub ao Zenodo, ative o repositório e publique uma release (`v1.0.0`). O Zenodo lê o `CITATION.cff` e gera um DOI com o seu nome.
+
+## 4. Publicar o SENTINEL-Bench no Hugging Face
+
+O pacote pronto está em `runs/datasets/sentinel-bench`: 31 arquivos, 13,2 MB, com checksums.
+1. **Reconstruir, se mudou alguma coisa:** apague a pasta e rode `python training/datasets/build_bench.py --out runs/datasets/sentinel-bench --report research/sentinel-bench/reproduction.json`. O build precisa terminar com `72 checks, 0 failed`.
+2. **Entrar na sua conta:** `hf auth login`, com o seu token, digitado por você.
+3. **Enviar para um repositório privado:** `python training/datasets/push_to_hub.py upload --folder runs/datasets/sentinel-bench --repo USUARIO/sentinel-bench --confirm`.
+4. **Conferir a página:** o cartão, o formulário de pedido de acesso e os arquivos.
+5. **Abrir com acesso aprovado por você:** `python training/datasets/push_to_hub.py publish --repo USUARIO/sentinel-bench --confirm`.
+6. **Depois que o paper tiver DOI**, acrescente-o à seção *Citation* do cartão.
+
+O SENTINEL-MCI só sobe depois da coleta. O script recusa um cartão marcado como planejado.
+
+## 5. Paper (JRTIP)
+
+- [ ] **Depósito no Dataverse:** o pacote está em `runs/deposit/sentinel-polar-rerun.zip`. Depois de depositar, troque `[DOI to be added at deposit]` no manuscrito e recompile.
+- [ ] **Seção 5.4:** versões e datas das ferramentas.
+- [ ] **Sua revisão final** e a compilação no Overleaf.
+- [ ] **Campo de uso de IA** no sistema da revista.
+- [ ] **Suplemento:** enviar `sentinel_jrtip_v6_supplementary.pdf`.
+- [ ] **Preprint no arXiv:** confira antes a política de preprint da revista.
+
+## 6. SENTINEL-MCI
+
+Siga `sentinel-data/sentinel-mci/PROTOCOL_PT.md`, Seção 14:
+- [ ] aprovação do CEP;
+- [ ] parceiros e três locais;
+- [ ] avaliador START certificado;
+- [ ] termos de consentimento assinados.
+
+## 7. Registrar evidências de impacto
+
+Guarde desde o primeiro dia:
+- os pedidos de acesso aprovados (quem, instituição, finalidade);
+- os downloads;
+- as citações (perfil no Google Scholar);
+- as licenças assinadas;
+- os convites para revisar artigos;
+- a cobertura na mídia;
+- as cartas de especialistas que usaram o trabalho.
+
+É isso que mostra o uso por terceiros. O formulário de acesso do Hugging Face já registra quem pediu e para quê.

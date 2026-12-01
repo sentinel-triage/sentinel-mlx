@@ -156,6 +156,8 @@ under earlier commits keep the Apache 2.0 license they came with.
 
 Datasets are released separately under controlled access and the SENTINEL Research Data License;
 see [`sentinel-data/`](sentinel-data/README.md) and ADR-007.
+Third-party material is listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), and the steps
+to open the repository and publish the datasets are in [`docs/RELEASE_CHECKLIST_PT.md`](docs/RELEASE_CHECKLIST_PT.md).
 
 ---
 

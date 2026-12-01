@@ -165,6 +165,20 @@ class BenchBuild(unittest.TestCase):
             self.assertEqual(push_to_hub.check_folder(folder)[0], 3)
 
 
+class DatasetCards(unittest.TestCase):
+    def test_cards_ask_for_access_and_point_at_real_files(self):
+        from huggingface_hub import DatasetCard
+        for name in ('sentinel-bench', 'sentinel-mci'):
+            data = DatasetCard.load(ROOT/'sentinel-data'/name/'README.md').data.to_dict()
+            self.assertEqual((data['license'], data['license_name']), ('other', 'sentinel-research-data-license-1.0'))
+            self.assertEqual(data['license_link'], 'LICENSE.md')
+            self.assertTrue(any('non-commercial' in k for k in data['extra_gated_fields']))
+        bench_card = DatasetCard.load(ROOT/'sentinel-data'/'sentinel-bench'/'README.md').data.to_dict()
+        paths = {f['path'] for c in bench_card['configs'] for f in c['data_files']}
+        self.assertEqual(paths, {f'splits/{t}.jsonl' for t in bench.TRACKS})
+        self.assertIn('Status: planned', (ROOT/'sentinel-data'/'sentinel-mci'/'README.md').read_text())
+
+
 class MciExample(unittest.TestCase):
     def test_shipped_example_follows_the_schema(self):
         errors, warnings = mci.validate(ROOT/'sentinel-data'/'sentinel-mci'/'example')
