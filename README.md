@@ -78,7 +78,7 @@ model.
 Requires Python 3.10+, Apple Silicon Mac (M1 or newer), macOS 14+.
 
 ```bash
-git clone https://github.com/nomad-link-id/sentinel-mlx.git
+git clone https://github.com/sentinel-triage/sentinel-mlx.git
 cd sentinel-mlx
 python3 -m venv .venv
 source .venv/bin/activate

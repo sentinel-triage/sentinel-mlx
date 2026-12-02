@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use SENTINEL or its benchmark, please cite it as below."
+title: "SENTINEL: On-Device Posture-Aware Attention Mapping for Triage Assistance in Denied-Communications Environments"
+authors:
+  - family-names: Armstrong
+    given-names: Alexis
+  - family-names: Eduardo
+    given-names: Igor
+    orcid: "https://orcid.org/0009-0005-6288-1135"
+type: software
+repository-code: "https://github.com/sentinel-triage/sentinel-mlx"
+url: "https://github.com/sentinel-triage/sentinel-mlx"
+license: AGPL-3.0-only
+keywords: [triage, disaster medicine, on-device AI, MLX, computer vision, humanitarian]
+# doi and date-released are intentionally omitted until a DOI exists.
