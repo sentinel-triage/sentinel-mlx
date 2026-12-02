@@ -26,6 +26,12 @@ Quando o repositório abrir, todo o histórico de commits e as pré-releases tam
 - [ ] **Bloqueia a publicação: release do piloto de feridas** (`wound-pilot-2026-09-30`). Os pesos foram treinados com fotos de pacientes do desafio FUSeg (UWM BigData Lab), e nenhuma licença de redistribuição nem base de consentimento foi documentada (`docs/WOUND_PILOT_EN.md`). Isso cai na regra de não publicar dados sem base de consentimento documentada. A release é a **única cópia** desses pesos: no disco e no SSD só existem o código, o relatório e os hashes. Opções:
   1. Guardar uma cópia privada do anexo (256 KB) e apagar a release antes de abrir. O código e o relatório podem continuar, porque não contêm imagens.
   2. Pedir aos organizadores do FUSeg os termos e a base de consentimento, e manter a release só se a resposta permitir.
+- [ ] **Bloqueia a publicação: dados de terceiros com pessoas (gate 5).** Não há imagens no repositório, no histórico, nos anexos das releases, no pacote do SENTINEL-Bench nem no depósito do Dataverse. O risco está em três lugares (conferido em 2/12/2026):
+  - **Nomes da Getty:** os 7.000 nomes originais em `research/posture-pilot/data-manifest.json.gz` contêm "getty". São fotos da Getty, com direitos não verificados. O arquivo está no histórico, então apagá-lo agora não basta.
+  - **Pesos treinados com fotos de pessoas:** `posture-pilot-2026-09-18` (POLAR), `blood-pilot-2026-09-16` (BloodshotNet) e `wound-pilot-2026-09-30` (FUSeg, item acima).
+  - **Dados derivados:** o SENTINEL-Bench e o depósito do Dataverse têm só os identificadores renomeados das fontes (por exemplo `images/test/p1_00004.jpg`), mais caixas e previsões nossas. Não têm nenhum nome da Getty. Dependem da sua decisão. A Seção 4 e o depósito da Seção 5 ficam parados até lá.
+
+  O C2A só foi usado para avaliar modelos congelados; nenhum peso foi treinado com ele.
 - [ ] **Nomes da equipe do hackathon no README.** Confirme com as pessoas citadas antes de tornar público.
 - [ ] **Revisão jurídica** da licença de dados (`sentinel-data/LICENSE-DATA.md`), inclusive a cláusula de foro, e do termo de consentimento (`sentinel-data/sentinel-mci/CONSENT_PT.md`).
 - [x] **ORCID.** `0009-0005-6288-1135`, já no `CITATION.cff`. Use o mesmo na submissão ao JRTIP e no Zenodo.
@@ -40,6 +46,8 @@ Quando o repositório abrir, todo o histórico de commits e as pré-releases tam
 
 ## 4. Publicar o SENTINEL-Bench no Hugging Face
 
+**Parado até a decisão do gate 5 sobre dados derivados (Seção 2).**
+
 O pacote pronto está em `runs/datasets/sentinel-bench`: 31 arquivos, 13,2 MB, com checksums.
 1. **Reconstruir, se mudou alguma coisa:** apague a pasta e rode `python training/datasets/build_bench.py --out runs/datasets/sentinel-bench --report research/sentinel-bench/reproduction.json`. O build precisa terminar com `72 checks, 0 failed`.
 2. **Entrar na sua conta:** `hf auth login`, com o seu token, digitado por você.
@@ -52,7 +60,7 @@ O SENTINEL-MCI só sobe depois da coleta. O script recusa um cartão marcado com
 
 ## 5. Paper (JRTIP)
 
-- [ ] **Depósito no Dataverse:** o pacote está em `runs/deposit/sentinel-polar-rerun.zip`. Depois de depositar, troque `[DOI to be added at deposit]` no manuscrito e recompile.
+- [ ] **Depósito no Dataverse:** o pacote está em `runs/deposit/sentinel-polar-rerun.zip`. Depende da decisão do gate 5 sobre dados derivados (Seção 2). Depois de depositar, troque `[DOI to be added at deposit]` no manuscrito e recompile.
 - [ ] **Seção 5.4:** versões e datas das ferramentas.
 - [ ] **Sua revisão final** e a compilação no Overleaf.
 - [ ] **Campo de uso de IA** no sistema da revista.
