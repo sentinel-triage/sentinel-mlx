@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Eduardo
     given-names: Igor
+    orcid: "https://orcid.org/0009-0005-6288-1135"
 license: AGPL-3.0-only
 repository-code: "https://github.com/nomad-link-id/sentinel-mlx"
 date-released: "2026-12-01"
