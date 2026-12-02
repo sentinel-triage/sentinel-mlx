@@ -84,7 +84,7 @@ rationale, tradeoff.
 
 **Decision.** Apache 2.0.
 
-**Rationale.** Apache 2.0 provides explicit patent grant in addition to MIT's permissive terms, which matters for any downstream commercial or defense deployment. GPL-3.0 ruled out as too restrictive for the intended use case.
+**Rationale.** Apache 2.0 provides explicit patent grant in addition to MIT's permissive terms, which matters for any downstream commercial use. GPL-3.0 ruled out as too restrictive for the intended use case.
 
 **Tradeoff.** Slightly longer license header than MIT. Negligible.
 
