@@ -151,14 +151,22 @@ veteran. Domain framing and use-case validation.
 
 ## License
 
-[Apache 2.0](LICENSE).
+[GNU AGPL-3.0-only](LICENSE). Copyright (C) 2026 Igor Eduardo.
+
+The demo depends on [`yolo-mlx`](https://github.com/thewebAI/yolo-mlx) (AGPL-3.0-only)
+and uses YOLO26 MLX weights from
+[`webAI-Official/yolo26n-mlx`](https://huggingface.co/webAI-Official/yolo26n-mlx)
+(AGPL-3.0), which derive from [Ultralytics YOLO](https://github.com/ultralytics/ultralytics)
+(AGPL-3.0). The work as a whole is therefore licensed under AGPL-3.0-only.
+Third-party weights and datasets keep their own terms. Copies obtained under
+earlier commits keep the Apache 2.0 license they came with.
 
 ---
 
 ## Acknowledgments
 
-- [**webAI**](https://webai.com) — for YOLO26-MLX, the MLX-format weights, and the build challenge.
-- [**Ultralytics**](https://github.com/ultralytics/ultralytics) — for the YOLO architecture lineage.
+- [**webAI**](https://webai.com) and [`yolo-mlx`](https://github.com/thewebAI/yolo-mlx) — for YOLO26-MLX, the AGPL-3.0 MLX-format weights (`webAI-Official/yolo26n-mlx`), the `yolo-mlx` runtime, and the build challenge.
+- [**Ultralytics**](https://github.com/ultralytics/ultralytics) — for the YOLO architecture lineage and the AGPL-3.0 YOLO26 weights this project builds on.
 - [**Apple MLX team**](https://github.com/ml-explore/mlx) — for making on-device inference this performant on consumer hardware.
 
 ---

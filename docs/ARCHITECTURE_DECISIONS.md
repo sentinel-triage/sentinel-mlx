@@ -76,7 +76,7 @@ rationale, tradeoff.
 
 ---
 
-## ADR-006 · Apache 2.0 license
+## ADR-006 · Apache 2.0 license (superseded by ADR-006b, 2026-12-02)
 
 **Context.** Code licensing for public release.
 
@@ -87,6 +87,21 @@ rationale, tradeoff.
 **Rationale.** Apache 2.0 provides explicit patent grant in addition to MIT's permissive terms, which matters for any downstream commercial or defense deployment. GPL-3.0 ruled out as too restrictive for the intended use case.
 
 **Tradeoff.** Slightly longer license header than MIT. Negligible.
+
+
+---
+
+## ADR-006b · AGPL-3.0 (2026-12-02)
+
+**Context.** The demo depends on `yolo-mlx` (AGPL-3.0-only) and uses YOLO26 MLX weights from `webAI-Official/yolo26n-mlx` (AGPL-3.0), which derive from Ultralytics YOLO (AGPL-3.0). AGPL section 5(c) requires the whole work to be licensed under the AGPL to anyone who comes into possession of a copy, and section 10 forbids further restrictions. The original Apache 2.0 choice (ADR-006) is inconsistent with those dependencies.
+
+**Options considered.** AGPL-3.0, a restricted license backed by commercial terms from webAI and Ultralytics, Apache 2.0.
+
+**Decision.** AGPL-3.0-only.
+
+**Rationale.** It is the only option consistent with the dependencies that needs no agreement with third parties.
+
+**Tradeoff.** Downstream closed-source reuse of the whole work is not permitted. Datasets and third-party weights keep their own terms. Copies obtained under earlier commits keep the Apache 2.0 license they came with.
 
 ---
 
