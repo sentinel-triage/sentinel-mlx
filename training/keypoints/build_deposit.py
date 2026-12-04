@@ -41,6 +41,7 @@ These files are shared for non-commercial research and for peer review of the as
 3. Cite the associated article and POLAR: Ma, W., Liang, S. POLAR: Posture-level Action Recognition Dataset. Mendeley Data V1 (2021). doi:10.17632/hvnsh7rwz7.1. POLAR is licensed under CC BY 4.0. These files contain no POLAR images or annotations and refer to POLAR images by file name.
 4. The outputs were produced with YOLO26 models from Ultralytics, whose code and weights are under AGPL-3.0. These terms cover only the files in this package and do not change the license of that software.
 5. The files are provided as is, without warranty. They describe research models on everyday photographs and are not suitable for clinical or emergency decisions.
+6. The images are not included and belong to their rights holders. POLAR states CC BY 4.0, but the original file names of all its images refer to Getty Images photographs, and the author has not verified the rights to them or the consent of the people shown. Obtain the images from POLAR and check that your use is allowed by their owners and by the law that applies to you.
 """
 
 

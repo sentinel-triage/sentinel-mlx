@@ -1,6 +1,6 @@
 # Checklist de lançamento: GitHub, datasets e paper
 
-Estado em 1º de dezembro de 2026. **Nada foi publicado.**
+Estado em 4 de dezembro de 2026. **Nada foi publicado.**
 - **Repositório:** continua privado.
 - **Hugging Face:** nenhum dataset foi enviado.
 - **Paper:** não foi submetido.
@@ -29,7 +29,7 @@ Quando o repositório abrir, todo o histórico de commits e as pré-releases tam
 - [ ] **Bloqueia a publicação: dados de terceiros com pessoas (gate 5).** Não há imagens no repositório, no histórico, nos anexos das releases, no pacote do SENTINEL-Bench nem no depósito do Dataverse. O risco está em três lugares (conferido em 2/12/2026):
   - **Nomes da Getty:** os 7.000 nomes originais em `research/posture-pilot/data-manifest.json.gz` contêm "getty". São fotos da Getty, com direitos não verificados. O arquivo está no histórico, então apagá-lo agora não basta.
   - **Pesos treinados com fotos de pessoas:** `posture-pilot-2026-09-18` (POLAR), `blood-pilot-2026-09-16` (BloodshotNet) e `wound-pilot-2026-09-30` (FUSeg, item acima).
-  - **Dados derivados:** o SENTINEL-Bench e o depósito do Dataverse têm só os identificadores renomeados das fontes (por exemplo `images/test/p1_00004.jpg`), mais caixas e previsões nossas. Não têm nenhum nome da Getty. Dependem da sua decisão. A Seção 4 e o depósito da Seção 5 ficam parados até lá.
+  - **Dados derivados:** o SENTINEL-Bench e o depósito do Dataverse têm só os identificadores renomeados das fontes (por exemplo `images/test/p1_00004.jpg`), mais caixas e previsões nossas. Não têm nenhum nome da Getty. **Decidido em 4/12/2026: saem com aviso de direitos.** O aviso está no cartão do Bench (seção *Rights in the source images* e uma confirmação a mais no formulário de acesso) e no item 6 dos termos do depósito.
 
   O C2A só foi usado para avaliar modelos congelados; nenhum peso foi treinado com ele.
 - [ ] **Nomes da equipe do hackathon no README.** Confirme com as pessoas citadas antes de tornar público.
@@ -46,7 +46,7 @@ Quando o repositório abrir, todo o histórico de commits e as pré-releases tam
 
 ## 4. Publicar o SENTINEL-Bench no Hugging Face
 
-**Parado até a decisão do gate 5 sobre dados derivados (Seção 2).**
+**Liberado com aviso de direitos (decisão de 4/12/2026).** Ainda espera o aceite da Lexi e o seu "publica".
 
 O pacote pronto está em `runs/datasets/sentinel-bench`: 31 arquivos, 13,2 MB, com checksums.
 1. **Reconstruir, se mudou alguma coisa:** apague a pasta e rode `python training/datasets/build_bench.py --out runs/datasets/sentinel-bench --report research/sentinel-bench/reproduction.json`. O build precisa terminar com `72 checks, 0 failed`.
@@ -60,7 +60,7 @@ O SENTINEL-MCI só sobe depois da coleta. O script recusa um cartão marcado com
 
 ## 5. Paper (JRTIP)
 
-- [ ] **Depósito no Dataverse:** o pacote está em `runs/deposit/sentinel-polar-rerun.zip`. Depende da decisão do gate 5 sobre dados derivados (Seção 2). Depois de depositar, troque `[DOI to be added at deposit]` no manuscrito e recompile.
+- [ ] **Depósito no Dataverse:** o pacote está em `runs/deposit/sentinel-polar-rerun.zip`. Liberado com aviso de direitos no item 6 dos termos (decisão de 4/12/2026). Depois de depositar, troque `[DOI to be added at deposit]` no manuscrito e recompile.
 - [ ] **Seção 5.4:** versões e datas das ferramentas.
 - [ ] **Sua revisão final** e a compilação no Overleaf.
 - [ ] **Campo de uso de IA** no sistema da revista.

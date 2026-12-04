@@ -32,7 +32,8 @@ extra_gated_heading: Request access to SENTINEL-Bench
 extra_gated_prompt: >-
   Access is granted for non-commercial research and education under the SENTINEL Research Data
   License 1.0: no redistribution, cite the dataset, no clinical use, no surveillance or targeting.
-  Requests are reviewed by the author.
+  The source images are not included and belong to their rights holders. Requests are reviewed by
+  the author.
 extra_gated_fields:
   Full name: text
   Affiliation: text
@@ -48,6 +49,7 @@ extra_gated_fields:
   Intended use: text
   I will use this dataset only for non-commercial research and education: checkbox
   I will not redistribute it and will cite it in any publication: checkbox
+  I will obtain the source images from their owners and check that my use is allowed: checkbox
 extra_gated_button_content: Request access
 ---
 
@@ -88,6 +90,19 @@ no person labels at all. Both false-box measures are upper bounds.
 
 The evaluator reads the E-FPDS test folder (`split4/` to `split8/`, label `.txt` and `.png` per
 frame) and `POLAR.zip` as distributed. AIDER is not needed to score, only to produce your boxes.
+
+### Rights in the source images
+
+The images belong to their rights holders, not to this project. The terms in the table are the
+ones each dataset's owners state; this project has not verified that the owners hold the rights to
+every image or the consent of every person shown.
+- **POLAR:** the original file names of all its images refer to Getty Images photographs.
+- **E-FPDS:** it shows actors and its page states no license.
+- **AIDER:** it is a collection of aerial photographs.
+
+Before you use the images, check that your use is allowed by their owners and by the law that
+applies to you. SENTINEL-Bench itself contains only image identifiers, boxes produced by this
+project, scores and code, and its license covers only those.
 
 ## Submitting
 
