@@ -1,0 +1,218 @@
+{
+  "images": 2043,
+  "people": 72523,
+  "people_per_pose": {
+    "bent": 13707,
+    "kneeling": 13882,
+    "lying": 13871,
+    "sitting": 13755,
+    "upright": 17308
+  },
+  "box_longest_side_in_input_pixels_percentiles_10_50_90": [
+    6.350713729858398,
+    20.81296730041504,
+    52.342034912109376
+  ],
+  "detection": {
+    "U40": {
+      "recall_overall": 0.05365194490023854,
+      "recall_per_pose": {
+        "bent": 0.05369519223754286,
+        "kneeling": 0.05265811842673966,
+        "lying": 0.0542138274097037,
+        "sitting": 0.05256270447110142,
+        "upright": 0.0548301363531315
+      },
+      "unmatched_boxes_per_image": 1.483602545276554,
+      "recall_lying_and_upright_by_size": {
+        "0-16": {
+          "people_lying": 5511,
+          "lying": 0.001633097441480675,
+          "upright": 0.0019524894240156199
+        },
+        "16-32": {
+          "people_lying": 4216,
+          "lying": 0.0472011385199241,
+          "upright": 0.03478721525693095
+        },
+        "32-64": {
+          "people_lying": 3457,
+          "lying": 0.11715360138848713,
+          "upright": 0.12174465382172348
+        },
+        "64-inf": {
+          "people_lying": 687,
+          "lying": 0.20232896652110627,
+          "upright": 0.21262886597938144
+        }
+      }
+    },
+    "R30": {
+      "recall_overall": 0.07878879803648497,
+      "recall_per_pose": {
+        "bent": 0.07930254614430583,
+        "kneeling": 0.07700619507275609,
+        "lying": 0.07987888400259534,
+        "sitting": 0.07786259541984733,
+        "upright": 0.07967413912641554
+      },
+      "unmatched_boxes_per_image": 2.508565834557024,
+      "recall_lying_and_upright_by_size": {
+        "0-16": {
+          "people_lying": 5511,
+          "lying": 0.0036291054255126113,
+          "upright": 0.005043931012040351
+        },
+        "16-32": {
+          "people_lying": 4216,
+          "lying": 0.08206831119544591,
+          "upright": 0.06339396079816352
+        },
+        "32-64": {
+          "people_lying": 3457,
+          "lying": 0.16806479606595315,
+          "upright": 0.16790175735761168
+        },
+        "64-inf": {
+          "people_lying": 687,
+          "lying": 0.23435225618631733,
+          "upright": 0.25257731958762886
+        }
+      }
+    },
+    "r30_minus_u40_lying_recall": {
+      "gain": 0.025665056592891637,
+      "interval_95": [
+        0.02293534110440791,
+        0.028529951854645234
+      ]
+    }
+  },
+  "posture": {
+    "annotated_boxes": {
+      "head": {
+        "macro_f1_mean": 0.2302211144987317,
+        "macro_f1_sd": 0.007623199870674143,
+        "per_class_f1_mean": {
+          "lying": 0.17127259907752945,
+          "sitting": 0.029055136120340476,
+          "standing": 0.30366798667218614,
+          "other": 0.4168887361248707
+        },
+        "per_class_recall_mean": {
+          "lying": 0.1676158892653738,
+          "sitting": 0.016299527444565615,
+          "standing": 0.3840651721747169,
+          "other": 0.4691434992207039
+        }
+      },
+      "crop": {
+        "macro_f1_mean": 0.20280426058357967,
+        "macro_f1_sd": 0.006334561757905877,
+        "per_class_f1_mean": {
+          "lying": 0.19925630248333032,
+          "sitting": 0.006685756891478928,
+          "standing": 0.10341629899672469,
+          "other": 0.5018586839627849
+        },
+        "per_class_recall_mean": {
+          "lying": 0.20644510129046215,
+          "sitting": 0.0034023991275899668,
+          "standing": 0.06269932978969263,
+          "other": 0.7465874080249375
+        }
+      },
+      "aspect_rule": 0.21199160535184933,
+      "head_minus_crop": {
+        "difference": 0.02741685391515203,
+        "interval_95": [
+          0.02349851467530281,
+          0.031564779061437696
+        ]
+      }
+    },
+    "detector_boxes_U40": {
+      "head": {
+        "macro_f1_mean": 0.025677934261811846,
+        "macro_f1_sd": 0.0011121731372205452,
+        "per_class_f1_mean": {
+          "lying": 0.0033364252197110823,
+          "sitting": 0.0007249624977617922,
+          "standing": 0.0641005829271697,
+          "other": 0.03454976640260483
+        },
+        "per_class_recall_mean": {
+          "lying": 0.0016869728209934396,
+          "sitting": 0.0003635041802980734,
+          "standing": 0.03683845620522302,
+          "other": 0.018268150349777086
+        }
+      },
+      "crop": {
+        "macro_f1_mean": 0.025403563486592777,
+        "macro_f1_sd": 0.0003320666475897036,
+        "per_class_f1_mean": {
+          "lying": 0.004554048689287166,
+          "sitting": 0.0014770063244101195,
+          "standing": 0.017865779135569686,
+          "other": 0.07771741979710416
+        },
+        "per_class_recall_mean": {
+          "lying": 0.002306971379136328,
+          "sitting": 0.0007415485278080699,
+          "standing": 0.009232724751559973,
+          "other": 0.04329261662256696
+        }
+      },
+      "head_minus_crop": {
+        "difference": 0.00027437077521906897,
+        "interval_95": [
+          -0.0011970656577596,
+          0.0017243864696976667
+        ]
+      }
+    },
+    "detector_boxes_R30": {
+      "head": {
+        "macro_f1_mean": 0.03626149963996124,
+        "macro_f1_sd": 0.0016145305923422233,
+        "per_class_f1_mean": {
+          "lying": 0.006713965180575111,
+          "sitting": 0.0010711589071496143,
+          "standing": 0.0840227866474573,
+          "other": 0.05323808782466292
+        },
+        "per_class_recall_mean": {
+          "lying": 0.0034316199264652876,
+          "sitting": 0.0005379861868411486,
+          "standing": 0.05075109775826207,
+          "other": 0.02898256551524158
+        }
+      },
+      "crop": {
+        "macro_f1_mean": 0.03521398974341934,
+        "macro_f1_sd": 0.0004948899087792486,
+        "per_class_f1_mean": {
+          "lying": 0.008372524023809478,
+          "sitting": 0.0019092336009038217,
+          "standing": 0.022372751452503226,
+          "other": 0.10820144989646083
+        },
+        "per_class_recall_mean": {
+          "lying": 0.00429673419364141,
+          "sitting": 0.0009596510359869137,
+          "standing": 0.011670903628379938,
+          "other": 0.06317735329297909
+        }
+      },
+      "head_minus_crop": {
+        "difference": 0.0010475098965418983,
+        "interval_95": [
+          -0.0005289798386003342,
+          0.002752239219643744
+        ]
+      }
+    }
+  },
+  "note": "Synthetic: people from LSP and MPII pasted on UAV disaster scenes. Frozen models, no tuning. Bootstrap unit is the image. Aerial views with very small people; not a handheld camera."
+}

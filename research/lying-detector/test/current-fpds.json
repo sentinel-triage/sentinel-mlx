@@ -1,0 +1,79 @@
+{
+  "images": 973,
+  "images_without_people": 14,
+  "fallen": 391,
+  "not_fallen": 830,
+  "detection": {
+    "U40": {
+      "fallen_recall": 0.5498721227621484,
+      "not_fallen_recall": 0.8903614457831325,
+      "unmatched_boxes_per_image": 0.050359712230215826,
+      "boxes_on_images_without_people": 0,
+      "fallen_recall_by_split": {
+        "split4": 0.5288461538461539,
+        "split5": 0.4489795918367347,
+        "split6": 0.6904761904761905,
+        "split7": 0.6,
+        "split8": 0.5524861878453039
+      },
+      "not_fallen_recall_by_split": {
+        "split4": 1.0,
+        "split5": 0.9275568181818182,
+        "split7": 0.8461538461538461,
+        "split8": 0.5952380952380952
+      },
+      "unmatched_boxes_per_image_by_split": {
+        "split4": 0.07692307692307693,
+        "split5": 0.034358047016274866,
+        "split6": 0.0,
+        "split7": 0.09803921568627451,
+        "split8": 0.0761904761904762
+      }
+    },
+    "R30": {
+      "fallen_recall": 0.9156010230179028,
+      "not_fallen_recall": 0.9518072289156626,
+      "unmatched_boxes_per_image": 0.08016443987667009,
+      "boxes_on_images_without_people": 1,
+      "fallen_recall_by_split": {
+        "split4": 1.0,
+        "split5": 0.8571428571428571,
+        "split6": 1.0,
+        "split7": 0.8666666666666667,
+        "split8": 0.8674033149171271
+      },
+      "not_fallen_recall_by_split": {
+        "split4": 1.0,
+        "split5": 0.953125,
+        "split7": 1.0,
+        "split8": 0.9166666666666666
+      },
+      "unmatched_boxes_per_image_by_split": {
+        "split4": 0.1282051282051282,
+        "split5": 0.0379746835443038,
+        "split6": 0.023809523809523808,
+        "split7": 0.11764705882352941,
+        "split8": 0.16666666666666666
+      }
+    },
+    "recall_differences": {
+      "R30 - U40": {
+        "fallen": {
+          "gain": 0.36572890025575444,
+          "interval_95": [
+            0.32054458249265516,
+            0.41505207693253043
+          ]
+        },
+        "not_fallen": {
+          "gain": 0.06144578313253013,
+          "interval_95": [
+            0.045677387914229955,
+            0.07850241545893721
+          ]
+        }
+      }
+    }
+  },
+  "note": "Detection only. Frames come from short sequences with few actors, so the image bootstrap understates uncertainty."
+}

@@ -1,0 +1,16 @@
+{
+  "variant": "multiscale_geometry",
+  "seed": 42,
+  "epochs": 30,
+  "trainable_parameters": 215972,
+  "best_val_macro_f1": 0.8497818253729772,
+  "seconds": 4.591205625096336,
+  "features_meta": {
+    "manifest_sha256": "308a2fba2cb81b91881e7dfa76cebf39d1d5ca5a7bc8b0c8dbdd41458b833a51",
+    "weights_sha256": "c0f7bc79f820d8ce01e0b9761e49b3eea9f55142e98a7cb95233cf3aaf6737bf",
+    "roi_size": 7,
+    "roi_channels": 448,
+    "seconds": 135.38291054195724
+  },
+  "selection": "maximum validation macro F1 across epochs; test unopened"
+}

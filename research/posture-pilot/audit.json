@@ -1,0 +1,51 @@
+{
+  "source": "POLAR, Ma & Liang (2021), doi:10.17632/hvnsh7rwz7.1",
+  "mirror_revision": "19442e2dc5771c362f97074002bc3b7d4a694b55",
+  "archive_sha256": "62daf3a8c6adc2959deddba077500221e1a8607d5328862950dd8ea7737c03ab",
+  "license_declared_by_original_repository": "CC BY 4.0",
+  "rights_limit": "Original filenames include Getty assets; repository declaration is not an independent rights audit. No images redistributed.",
+  "images_in_archive": 35324,
+  "invalid_images": {},
+  "duplicates_removed": 304,
+  "duplicate_link_counts": {
+    "phash_distance_le_4": 311,
+    "original": 68
+  },
+  "invalid_or_ambiguous_or_small_people": 5,
+  "yolo_json_class_mismatches": 0,
+  "selected_counts": {
+    "train/lying": 1200,
+    "train/sitting": 1200,
+    "train/standing": 1200,
+    "train/other": 1200,
+    "val/lying": 250,
+    "val/sitting": 250,
+    "val/standing": 250,
+    "val/other": 250,
+    "test/lying": 300,
+    "test/sitting": 300,
+    "test/standing": 300,
+    "test/other": 300
+  },
+  "seed": 42,
+  "classes": [
+    "lying",
+    "sitting",
+    "standing",
+    "other"
+  ],
+  "mapping": {
+    "lying": 0,
+    "sit": 1,
+    "stand": 2,
+    "squat": 3,
+    "run": 3,
+    "stretch": 3,
+    "walk": 3,
+    "jump": 3,
+    "bendover": 3
+  },
+  "deduplication": "source asset ID, raw/pixel SHA256, transitive pHash Hamming<=4; keep test then val then train",
+  "split_limit": "Original split preserved. No subject/session IDs; near-duplicate audit cannot establish scene or subject independence.",
+  "label_limit": "Original action annotations. Other groups six remaining actions; walking is not evidence of minor injury."
+}

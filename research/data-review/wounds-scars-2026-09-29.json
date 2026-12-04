@@ -1,0 +1,50 @@
+{
+  "reviewed_at": "2026-09-29",
+  "target": "RGB visible wound localization and healed cutaneous scars; no diagnosis or clinical severity",
+  "sources": [
+    {
+      "name": "PI-Net MIPI",
+      "url": "https://github.com/clare304/PI-Net",
+      "record": "https://zenodo.org/api/records/22032032",
+      "declared_license": "CC BY-NC-SA 4.0",
+      "images_reported": 406,
+      "access": "restricted; API returned files=[]",
+      "domain": "pressure injury",
+      "decision": "cannot download without access grant; not trauma or healed-scar labels"
+    },
+    {
+      "name": "Redscar",
+      "url": "https://redscar.uib.es/dataset.html",
+      "images_reported": 394,
+      "access": "application required",
+      "domain": "post-surgical abdominal wounds with staples",
+      "decision": "do not label as healed scars; access and permitted use unresolved"
+    },
+    {
+      "name": "AZH wound segmentation",
+      "url": "https://github.com/uwm-bigdata/wound-segmentation",
+      "access": "public repository",
+      "domain": "clinical wound segmentation",
+      "decision": "README permits public sharing but no explicit dataset reuse license verified; needs review before training/release"
+    },
+    {
+      "name": "PIID",
+      "url": "https://github.com/FU-MedicalAI/PIID",
+      "images_reported": 1091,
+      "domain": "four pressure-injury stages",
+      "decision": "public Drive link; explicit reuse license not established from README; staging is outside current target"
+    },
+    {
+      "name": "Scar_Annotate",
+      "url": "https://universe.roboflow.com/kaans-workspace-s3dho/scar_annotate",
+      "decision": "candidate only; source provenance, image rights, independent split and download availability need verification"
+    },
+    {
+      "name": "FUSeg challenge",
+      "url": "https://github.com/uwm-bigdata/wound-segmentation/tree/42a272dfe0679f20675e826385925cb7562934b6/data/Foot%20Ulcer%20Segmentation%20Challenge",
+      "decision": "Public research challenge explicitly invites training; local research pilot performed. Commercial redistribution terms unresolved. Original splits preserved; not acute-trauma/scar labels."
+    }
+  ],
+  "trained": true,
+  "limitation": "A chronic-foot-ulcer localization research pilot was trained on FUSeg. No verified acute-trauma or healed-scar benchmark has been obtained. No source images redistributed."
+}

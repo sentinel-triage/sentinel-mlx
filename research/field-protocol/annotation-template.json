@@ -1,0 +1,12 @@
+{
+  "status": "template_only_no_collected_samples",
+  "schema_version": 1,
+  "required_sample_fields": ["image", "image_sha256", "scene_id", "session_id", "subject_ids", "rights_reference", "simulation", "device", "conditions", "reviewers", "annotations", "adjudication"],
+  "conditions": {"lighting": ["day", "low_light", "unknown"], "occlusion": ["none", "partial", "severe", "unknown"], "motion": ["static", "moving", "unknown"]},
+  "annotation_fields": {
+    "person": ["box_xyxy_normalized", "posture", "posture_uncertain"],
+    "surface_finding": ["box_or_mask", "label", "certainty", "simulated"],
+    "allowed_surface_labels": ["visible_blood", "visible_wound", "healed_cutaneous_scar", "uncertain"]
+  },
+  "samples": []
+}

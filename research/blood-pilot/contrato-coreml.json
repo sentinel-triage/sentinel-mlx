@@ -1,0 +1,44 @@
+{
+  "specificationVersion": 7,
+  "input": [
+    {
+      "name": "image",
+      "type": "imageType {\n  width: 640\n  height: 640\n  colorSpace: RGB\n}\n"
+    }
+  ],
+  "output": [
+    {
+      "name": "var_1400",
+      "type": "multiArrayType {\n  shape: 1\n  shape: 5\n  shape: 8400\n  dataType: FLOAT32\n}\n"
+    }
+  ],
+  "metadata": {
+    "task": "detect",
+    "channels": "3",
+    "args": "{'batch': 1, 'quantize': 8, 'nms': None, 'dynamic': False}",
+    "date": "2026-09-15T18:41:01.988776-05:00",
+    "docs": "https://docs.ultralytics.com",
+    "com.github.apple.coremltools.conversion_date": "2026-09-15",
+    "com.github.apple.coremltools.version": "9.0",
+    "end2end": "False",
+    "imgsz": "[640, 640]",
+    "head": "Detect",
+    "stride": "32",
+    "batch": "1",
+    "com.github.apple.coremltools.source": "torch==2.14.0",
+    "names": "{0: 'blood'}",
+    "com.github.apple.coremltools.source_dialect": "TorchScript"
+  },
+  "runtime_postprocess": {
+    "confidence": 0.25,
+    "nms_iou": 0.7,
+    "max_detections": 300,
+    "class_0": "blood_apparent",
+    "letterbox_size": [
+      640,
+      640
+    ],
+    "padding_value": 114,
+    "rect": false
+  }
+}

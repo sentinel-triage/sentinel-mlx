@@ -1,0 +1,71 @@
+{
+  "images": 6433,
+  "all_scenes": {
+    "U40": {
+      "boxes_per_image": 0.10212964402300638,
+      "images_with_a_box": 0.054873309497901444
+    },
+    "R30": {
+      "boxes_per_image": 0.19804134929270947,
+      "images_with_a_box": 0.10928027358930514
+    }
+  },
+  "by_scene": {
+    "collapsed_building": {
+      "images": 511,
+      "U40": {
+        "boxes_per_image": 0.11741682974559686,
+        "images_with_a_box": 0.050880626223091974
+      },
+      "R30": {
+        "boxes_per_image": 0.2328767123287671,
+        "images_with_a_box": 0.11154598825831702
+      }
+    },
+    "fire": {
+      "images": 521,
+      "U40": {
+        "boxes_per_image": 0.015355086372360844,
+        "images_with_a_box": 0.009596928982725527
+      },
+      "R30": {
+        "boxes_per_image": 0.09404990403071017,
+        "images_with_a_box": 0.07869481765834933
+      }
+    },
+    "flooded_areas": {
+      "images": 526,
+      "U40": {
+        "boxes_per_image": 0.019011406844106463,
+        "images_with_a_box": 0.009505703422053232
+      },
+      "R30": {
+        "boxes_per_image": 0.08555133079847908,
+        "images_with_a_box": 0.058935361216730035
+      }
+    },
+    "normal": {
+      "images": 4390,
+      "U40": {
+        "boxes_per_image": 0.06947608200455581,
+        "images_with_a_box": 0.04646924829157175
+      },
+      "R30": {
+        "boxes_per_image": 0.1387243735763098,
+        "images_with_a_box": 0.0888382687927107
+      }
+    },
+    "traffic_incident": {
+      "images": 485,
+      "U40": {
+        "boxes_per_image": 0.5649484536082474,
+        "images_with_a_box": 0.2329896907216495
+      },
+      "R30": {
+        "boxes_per_image": 0.931958762886598,
+        "images_with_a_box": 0.37938144329896906
+      }
+    }
+  },
+  "note": "AIDER has no person annotations and scenes can contain real people, so these are upper bounds on false positives. Aerial views; not a handheld camera."
+}

@@ -1,0 +1,17 @@
+{
+  "elapsed_seconds": 1269.8655531406403,
+  "training_arguments": {
+    "epochs": 5,
+    "imgsz": 480,
+    "name": "blood-transfer480",
+    "model": "work/public-data/bloodshotnet-nano.pt",
+    "lr": 0.0001,
+    "freeze": 10,
+    "warmup": 0.0,
+    "data": "${SENTINEL_WORK_DIR}/public-data/blood-pilot-v2/data.yaml"
+  },
+  "torch": "2.14.0",
+  "checkpoint_sha256": "51c3e4e0f5c4896763478f279ed1a8445f8cb592f6caaf70fc2d7ff22a112ffa",
+  "source_checkpoint_sha256": "3df975d43dcf8ad2cc271bab561cbbd72dc7440ea94be0d96b9e2871f58e89a8",
+  "scope": "visible blood research pilot; not wound-type or severity classification"
+}

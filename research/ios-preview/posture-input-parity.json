@@ -1,0 +1,128 @@
+{
+  "images": 20,
+  "posture_argmax_agreement": 1.0,
+  "max_probability_delta": 0.027196943759918213,
+  "scope": "20 deterministic blood-validation images used as image-conversion smoke checks, not posture classification accuracy. Core Graphics vs Pillow resampling differ. Blood model executed but Python box parity not assessed by this script.",
+  "rows": [
+    {
+      "image": "018809.jpg",
+      "max_probability_delta": 0.027196943759918213,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018811.jpg",
+      "max_probability_delta": 0.0009113550186157227,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018821.jpg",
+      "max_probability_delta": 0.015090763568878174,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018822.jpg",
+      "max_probability_delta": 0.0030971765518188477,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018834.jpg",
+      "max_probability_delta": 0.020556330680847168,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018838.jpg",
+      "max_probability_delta": 0.010209381580352783,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018840.jpg",
+      "max_probability_delta": 0.0024332404136657715,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018845.jpg",
+      "max_probability_delta": 0.0016011595726013184,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018853.jpg",
+      "max_probability_delta": 0.018195301294326782,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018864.jpg",
+      "max_probability_delta": 0.005900263786315918,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018876.jpg",
+      "max_probability_delta": 0.006898835301399231,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018881.jpg",
+      "max_probability_delta": 0.019669711589813232,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018910.jpg",
+      "max_probability_delta": 0.009674906730651855,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018936.jpg",
+      "max_probability_delta": 0.010728716850280762,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018954.jpg",
+      "max_probability_delta": 0.0023828744888305664,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018957.jpg",
+      "max_probability_delta": 0.01701045036315918,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018959.jpg",
+      "max_probability_delta": 0.0002881288528442383,
+      "argmax_matches": true,
+      "native_blood_boxes": 1
+    },
+    {
+      "image": "018963.jpg",
+      "max_probability_delta": 0.007497966289520264,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018968.jpg",
+      "max_probability_delta": 8.64863395690918e-05,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    },
+    {
+      "image": "018974.jpg",
+      "max_probability_delta": 0.005185961723327637,
+      "argmax_matches": true,
+      "native_blood_boxes": 0
+    }
+  ]
+}

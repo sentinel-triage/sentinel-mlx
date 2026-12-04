@@ -1,0 +1,46 @@
+{
+  "source": "https://huggingface.co/datasets/petre-bit/BloodshotNet-Dataset",
+  "revision": "509fc2c32e3d36dd4c2d66c0719dfc28a1b9b819",
+  "declared_license": "CC BY 4.0",
+  "archive_sha256": "ca31b4c9eba745d6b319326a822a6e3ef876e12ca443351ce2d1a7a46987f279",
+  "source_counts": {
+    "test": 1176,
+    "val": 3527,
+    "train": 18808
+  },
+  "conversions": {
+    "polygon_to_box": 24574
+  },
+  "excluded": {
+    "duplicate_exact_or_average_hash": 2471,
+    "invalid_image_or_label:out of bounds": 7,
+    "invalid_image_or_label:invalid polygon": 8,
+    "invalid_image_or_label:invalid box": 1
+  },
+  "subset": {
+    "test": {
+      "images": 400,
+      "positive": 240,
+      "negative": 160,
+      "boxes": 751
+    },
+    "val": {
+      "images": 400,
+      "positive": 230,
+      "negative": 170,
+      "boxes": 733
+    },
+    "train": {
+      "images": 2048,
+      "positive": 1130,
+      "negative": 918,
+      "boxes": 2905
+    }
+  },
+  "seed": 42,
+  "limitations": [
+    "Source scene/patient IDs unavailable; scene independence NOT established.",
+    "Average-hash equality does not detect all near duplicates.",
+    "Research subset; not a military/clinical validation set."
+  ]
+}

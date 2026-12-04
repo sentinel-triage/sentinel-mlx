@@ -1,0 +1,158 @@
+[
+  {
+    "epoch": 1,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6032006740570068,
+      "mean_iou": 0.4737001061439514,
+      "pixel_precision": 0.700759768486023,
+      "pixel_recall": 0.6118066906929016,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.46500349833461774
+  },
+  {
+    "epoch": 2,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6181290149688721,
+      "mean_iou": 0.48905351758003235,
+      "pixel_precision": 0.715263843536377,
+      "pixel_recall": 0.6189225316047668,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.4470870405359729
+  },
+  {
+    "epoch": 3,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6221327185630798,
+      "mean_iou": 0.49381935596466064,
+      "pixel_precision": 0.7319482564926147,
+      "pixel_recall": 0.6113740801811218,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.43751704495675087
+  },
+  {
+    "epoch": 4,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6275503039360046,
+      "mean_iou": 0.4981835186481476,
+      "pixel_precision": 0.7157847285270691,
+      "pixel_recall": 0.6385083794593811,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.43226349027708894
+  },
+  {
+    "epoch": 5,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.625277042388916,
+      "mean_iou": 0.4980217516422272,
+      "pixel_precision": 0.7706172466278076,
+      "pixel_recall": 0.5827351212501526,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.42669711624089696
+  },
+  {
+    "epoch": 6,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6336805820465088,
+      "mean_iou": 0.5050528645515442,
+      "pixel_precision": 0.736686110496521,
+      "pixel_recall": 0.6343140602111816,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.42010037468286565
+  },
+  {
+    "epoch": 7,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6344658732414246,
+      "mean_iou": 0.506217360496521,
+      "pixel_precision": 0.7402679920196533,
+      "pixel_recall": 0.6300884485244751,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.4149746221440439
+  },
+  {
+    "epoch": 8,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6372067332267761,
+      "mean_iou": 0.509005069732666,
+      "pixel_precision": 0.7527284026145935,
+      "pixel_recall": 0.6170604825019836,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.4103234662051116
+  },
+  {
+    "epoch": 9,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6349762678146362,
+      "mean_iou": 0.5078765749931335,
+      "pixel_precision": 0.7707272171974182,
+      "pixel_recall": 0.6043209433555603,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.4079428397062171
+  },
+  {
+    "epoch": 10,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6385639309883118,
+      "mean_iou": 0.5116687417030334,
+      "pixel_precision": 0.7725687026977539,
+      "pixel_recall": 0.6066657304763794,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.404272127697486
+  },
+  {
+    "epoch": 11,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6441769003868103,
+      "mean_iou": 0.5154497027397156,
+      "pixel_precision": 0.7310928702354431,
+      "pixel_recall": 0.6607900857925415,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.40304861208258086
+  },
+  {
+    "epoch": 12,
+    "validation": {
+      "images": 199,
+      "mean_dice": 0.6469736695289612,
+      "mean_iou": 0.5183137059211731,
+      "pixel_precision": 0.7445737719535828,
+      "pixel_recall": 0.6482197642326355,
+      "threshold": 0.5,
+      "empty_mask_convention": "Both empty => Dice/IoU=1"
+    },
+    "loss": 0.39925985940691777
+  }
+]

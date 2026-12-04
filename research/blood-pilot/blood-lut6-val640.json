@@ -1,0 +1,23 @@
+{
+  "model": "work/coreml-blood640/lut6/sentinel-blood.mlpackage",
+  "size": 640,
+  "split": "val",
+  "rect": false,
+  "mAP50": 0.5200778766453681,
+  "mAP50_95": 0.34606494068006255,
+  "fixed_threshold": {
+    "images": 400,
+    "TP": 405,
+    "FP": 298,
+    "FN": 326,
+    "precision": 0.5761024182076814,
+    "recall": 0.5540355677154583,
+    "negative_images": 170,
+    "false_alarm_images": 13,
+    "negative_image_false_alarm_rate": 0.07647058823529412,
+    "confidence_threshold": 0.25,
+    "match_iou": 0.5,
+    "elapsed_seconds": 9.732309103012085,
+    "note": "Mac evaluation; not iPhone latency or clinical validation"
+  }
+}

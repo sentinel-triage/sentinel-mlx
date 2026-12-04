@@ -56,7 +56,7 @@ rationale, tradeoff.
 
 **Decision.** `yolo26n` pretrained.
 
-**Rationale.** Person detection is COCO class 0 — pretrained YOLO26 handles it well without domain-specific fine-tuning. The nano variant sustains the demo's primary UX constraint (real-time framerate) at 16 FPS on 720p input.
+**Rationale.** Person detection is COCO class 0 — pretrained YOLO26 handles it well without domain-specific fine-tuning. The nano variant sustains the demo's primary UX constraint (real-time framerate) at about 16 FPS on 720p input on an Apple M4 (single session).
 
 **Tradeoff.** Lower recall on partially-occluded or distant subjects vs `yolo26s/m`. Acceptable for the demo scenario.
 
@@ -64,7 +64,7 @@ rationale, tradeoff.
 
 ## ADR-005 · OpenCV overlay rendering for the dashboard UI
 
-**Context.** Tactical-dashboard look-and-feel within a single-file deliverable.
+**Context.** A dark dashboard look within a single-file deliverable.
 
 **Options considered.** PySide6 / Tkinter native window with proper layout; HTML+JS browser UI driven via WebSocket; OpenCV `imshow` with overlay-rendered UI.
 
@@ -76,7 +76,7 @@ rationale, tradeoff.
 
 ---
 
-## ADR-006 · Apache 2.0 license (superseded by ADR-006b, 2026-12-02)
+## ADR-006 · Apache 2.0 license (superseded by ADR-006b, 2026-11-09)
 
 **Context.** Code licensing for public release.
 
@@ -88,20 +88,47 @@ rationale, tradeoff.
 
 **Tradeoff.** Slightly longer license header than MIT. Negligible.
 
+## ADR-006b · AGPL-3.0, shared on request (2026-11-09)
 
----
-
-## ADR-006b · AGPL-3.0 (2026-12-02)
-
-**Context.** The demo depends on `yolo-mlx` (AGPL-3.0-only) and uses YOLO26 MLX weights from `webAI-Official/yolo26n-mlx` (AGPL-3.0), which derive from Ultralytics YOLO (AGPL-3.0). AGPL section 5(c) requires the whole work to be licensed under the AGPL to anyone who comes into possession of a copy, and section 10 forbids further restrictions. The original Apache 2.0 choice (ADR-006) is inconsistent with those dependencies.
+**Context.** The restricted license proposed on 2026-10-18 and described in the manuscript conflicts with the project's dependencies. The demo and evaluation code import `yolo-mlx` (AGPL-3.0-only) and Ultralytics (AGPL-3.0). AGPL section 5(c) requires the whole work to be licensed under the AGPL to anyone who comes into possession of a copy, and section 10 forbids further restrictions.
 
 **Options considered.** AGPL-3.0, a restricted license backed by commercial terms from webAI and Ultralytics, Apache 2.0.
 
-**Decision.** AGPL-3.0-only.
+**Decision.** AGPL-3.0-only. The repository stays private and the code is shared on reasonable request, including for peer review.
 
-**Rationale.** It is the only option consistent with the dependencies that needs no agreement with third parties.
+**Rationale.** Owner decision. It is the only option consistent with the dependencies that needs no agreement with third parties, and it still rules out closed-source reuse of the whole work.
 
-**Tradeoff.** Downstream closed-source reuse of the whole work is not permitted. Datasets and third-party weights keep their own terms. Copies obtained under earlier commits keep the Apache 2.0 license they came with.
+**Tradeoff.** Anyone who receives a copy may redistribute it under the AGPL, so access is no longer controlled once the code is shared. Copies obtained under earlier commits keep Apache 2.0. Datasets and third-party weights keep their own terms. This decision has not been reviewed by a lawyer.
+
+---
+
+## ADR-007 · Datasets under controlled access and a research license (2026-12-01)
+
+**Context.** The project will release two datasets: SENTINEL-Bench, built from the study's own
+outputs on public data, and SENTINEL-MCI, footage of consenting volunteers to be collected. The
+owner wants use restricted to licensees for now, and evidence of who uses the data.
+
+**Options considered.** Private repository; public under CC BY 4.0; public page with access requests
+reviewed by the author, under a custom research license.
+
+**Decision.** Public page on Hugging Face with manually reviewed access requests, under the SENTINEL
+Research Data License 1.0 (`sentinel-data/LICENSE-DATA.md`): non-commercial research and education,
+no redistribution, attribution, no re-identification, no clinical use, no surveillance or targeting.
+Commercial use needs a separate written license. The code repository stays private under
+AGPL-3.0-only (ADR-006b).
+
+**Rationale.** A private repository leaves no trace of use by others. CC BY would give up control of
+commercial use and of footage of people. Reviewed requests keep control and record each user.
+
+**Scope of the license.** It covers only the owner's own work: identifiers, baseline boxes, scores,
+annotations, the evaluators and, later, the footage. E-FPDS, POLAR and AIDER images and labels are
+never distributed; users score against their own copies. The evaluators (`sentinel_bench.py`,
+`sentinel_mci.py`) are original code by the owner that imports neither `yolo-mlx` nor Ultralytics,
+so they can be licensed with the data. This reading has not been reviewed by a lawyer.
+
+**Tradeoff.** A custom license is less familiar than CC BY, and some institutions take longer to
+approve it. Commercial licensing of SENTINEL-MCI is possible only for frames whose participants all
+consented to it (consent item E).
 
 ---
 

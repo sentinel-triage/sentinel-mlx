@@ -1,0 +1,7 @@
+{
+  "split": "test",
+  "count": 1200,
+  "argmax_agreement": 1.0,
+  "max_probability_difference": 3.775954246520996e-05,
+  "mean_absolute_probability_difference": 1.4151946743368171e-06
+}
