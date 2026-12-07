@@ -127,8 +127,8 @@ The complete rationale for these choices is in
 **[@nomad-link-id](https://github.com/nomad-link-id)** — Engineering and
 implementation. Background in healthtech and AI infrastructure.
 
-**[Alexis Armstrong](https://github.com/domainhaus)** — Co-author. Product Security Officer:
-concept and structure of the project, product and demo.
+**[Alexis Armstrong](https://github.com/domainhaus)** — Co-author and Chief Security Officer:
+concept and structure of the project, product and demo, and the push to release it as open source.
 
 ---
 
