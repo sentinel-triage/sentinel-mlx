@@ -2,11 +2,11 @@ cff-version: 1.2.0
 message: "If you use SENTINEL or its benchmark, please cite it as below."
 title: "SENTINEL: on-device posture attention mapping for triage assistance under zero network egress"
 authors:
-  - family-names: Armstrong
-    given-names: Alexis
   - family-names: Eduardo
     given-names: Igor
     orcid: "https://orcid.org/0009-0005-6288-1135"
+  - family-names: Armstrong
+    given-names: Alexis
 type: software
 repository-code: "https://github.com/sentinel-triage/sentinel-mlx"
 url: "https://github.com/sentinel-triage/sentinel-mlx"
