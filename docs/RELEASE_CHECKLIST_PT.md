@@ -32,11 +32,11 @@ Quando o repositório abrir, todo o histórico de commits e as pré-releases tam
   - **Dados derivados:** o SENTINEL-Bench e o depósito do Dataverse têm só os identificadores renomeados das fontes (por exemplo `images/test/p1_00004.jpg`), mais caixas e previsões nossas. Não têm nenhum nome da Getty. **Decidido em 4/12/2026: saem com aviso de direitos.** O aviso está no cartão do Bench (seção *Rights in the source images* e uma confirmação a mais no formulário de acesso) e no item 6 dos termos do depósito.
 
   O C2A só foi usado para avaliar modelos congelados; nenhum peso foi treinado com ele.
-- [ ] **Lexi como coautora (decidido em 7/12/2026).** Ela assina o software e o paper junto com você, como gerente de produto de segurança: concepção e estrutura do projeto, produto e demo. Falta dela:
+- [ ] **Alexis Armstrong na coautoria (decidido em 7/12/2026).** Alexis assina o software e o paper junto com você, como *Product Security Officer*: concepção e estrutura do projeto, produto e demo. O nome civil é Alexis Armstrong (confirmado em 7/12/2026). Falta de Alexis:
   - o aceite escrito da versão final do paper, que é condição de autoria;
-  - o nome civil igual em todo lugar (o `CITATION.cff` diz Alexis Armstrong), a afiliação, o ORCID e a bio;
-  - o OK na narrativa *From_Award_to_Open_Project* e na linha dela no README.
-  A bio pública segue a regra de não citar defesa; se ela quiser mencionar o passado militar, isso é uma decisão de vocês dois.
+  - a afiliação, o ORCID e a bio;
+  - o OK na narrativa *From_Award_to_Open_Project* e na linha do README.
+  O título vai por extenso e sem a sigla, porque PSO e CSSO também são cargos formais de programas de defesa dos EUA (*Program Security Officer*, *Contractor Special Security Officer*). A bio pública segue a regra de não citar defesa; mencionar o passado militar é uma decisão de vocês dois.
 - [ ] **Pesos nas pré-releases.** As três pré-releases (`posture-pilot-2026-09-18`, `blood-pilot-2026-09-16`, `wound-pilot-2026-09-30`) ficam públicas junto com o repositório. Para mantê-las privadas sem apagar nada, converta cada uma em rascunho antes de abrir (`gh release edit TAG --draft`): rascunhos só aparecem para quem tem permissão de escrita. Depois, confira sem login que o link do anexo não abre. A CI do iOS baixa dois desses anexos e pode precisar de permissão de escrita no token.
 - [ ] **Commits com IA no histórico** (autor "Codex" e linhas `Co-Authored-By: Claude`). Recomendação: manter. Reescrever muda os hashes e as datas que servem de prova de autoria, exige force-push e esconderia um uso que o paper já declara na seção *Use of generative AI*, que a revista pede.
 - [ ] **Revisão jurídica** da licença de dados (`sentinel-data/LICENSE-DATA.md`), inclusive a cláusula de foro, e do termo de consentimento (`sentinel-data/sentinel-mci/CONSENT_PT.md`).
