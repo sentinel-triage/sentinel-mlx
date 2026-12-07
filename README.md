@@ -127,7 +127,8 @@ The complete rationale for these choices is in
 **[@nomad-link-id](https://github.com/nomad-link-id)** — Engineering and
 implementation. Background in healthtech and AI infrastructure.
 
-**[Lexi Armstrong](https://github.com/domainhaus)** — Co-author (product and demo).
+**[Lexi Armstrong](https://github.com/domainhaus)** — Co-author. Security product management:
+concept and structure of the project, product and demo.
 
 ---
 
