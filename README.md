@@ -131,7 +131,13 @@ The complete rationale for these choices is in
 **[@nomad-link-id](https://github.com/nomad-link-id)** — Engineering and
 implementation. Background in healthtech and AI infrastructure.
 
-**[Lexi Armstrong](https://github.com/domainhaus)** — Co-author (product and demo).
+**[Alexis (Lexi) Armstrong](https://github.com/domainhaus)** — Co-author and
+Chief Security Officer (SENTINEL project role): concept and structure, product
+and demo direction, security-policy coordination, and advocacy for the project's
+open-source release. Her post-hackathon contributions also include directing
+AI-assisted model-training, evaluation and mobile-prototype work.
+See the [contribution record](docs/LEXI_CONTRIBUTIONS.md) for linked evidence,
+research scope and implementation attribution.
 
 ---
 
