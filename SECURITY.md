@@ -34,7 +34,7 @@ When GitHub private vulnerability reporting is enabled, use the repository's
 The presence of this file does not enable that feature. GitHub currently offers
 it for public repositories, so it may be unavailable before the project launches.
 
-If the form is unavailable, email **i@cortexa.social** with the subject
+If the form is unavailable, email **studentcnnbd@gmail.com** with the subject
 `SENTINEL security report`. Send only a brief, non-sensitive summary initially;
 the maintainers will arrange an appropriate private channel for details.
 Do not attach credentials, patient images, personal data or confidential datasets.
