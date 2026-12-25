@@ -22,7 +22,7 @@ def main():
     p.add_argument('--out',type=Path,required=True);p.add_argument('--limit',type=int,default=100);a=p.parse_args()
     settings.update({'sync':False}); model=YOLO(a.model,task='detect')
     paths=sorted((a.data/'images/val').glob('*.jpg'))[:a.limit]
-    report={'scope':'Paired synthetic image-corruption stress test on validation subset. Not military, disaster, night-camera or clinical validation.',
+    report={'scope':'Paired synthetic image-corruption stress test on validation subset. Not field, disaster, night-camera or clinical validation.',
         'model':a.model,'images':len(paths),'selection':'First sorted validation filenames; fixed before transformation; no test tuning.',
         'confidence':.25,'nms_iou':.7,'match_iou':.5,'size':640,'variants':{},
         'manifest':[{'image':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths]}

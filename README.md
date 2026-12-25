@@ -124,7 +124,7 @@ The complete rationale for these choices is in
 
 ## Team
 
-**[@nomad-link-id](https://github.com/nomad-link-id)** — Engineering and
+**[@igoreduardoai](https://github.com/igoreduardoai)** — Engineering and
 implementation. Background in healthtech and AI infrastructure.
 
 **[Alexis (Lexi) Armstrong](https://github.com/domainhaus)** — Co-author and
@@ -158,9 +158,16 @@ and uses YOLO26 MLX weights from
 [`webAI-Official/yolo26n-mlx`](https://huggingface.co/webAI-Official/yolo26n-mlx)
 (AGPL-3.0), which derive from [Ultralytics YOLO](https://github.com/ultralytics/ultralytics)
 (AGPL-3.0). The evaluation code also uses Ultralytics. The work as a whole is therefore licensed
-under AGPL-3.0-only. The repository is private and the code is shared on reasonable
-request (i@cortexa.social). Datasets and third-party weights keep their own terms. Copies obtained
+under AGPL-3.0-only. Datasets and third-party weights keep their own terms. Copies obtained
 under earlier commits keep the Apache 2.0 license they came with.
+
+### License & Commercial Inquiries
+
+- The source code is released under **AGPL-3.0**. **Research software. NOT a medical device.**
+- The trained posture weights on Hugging Face require **gated access**: request access with your
+  name, organization, and intended use.
+- For **commercial licensing** outside AGPL-3.0, or for evaluation inquiries, email
+  **studentcnnbd@gmail.com** with your name, organization, and intended use.
 
 Datasets are released separately under controlled access and the SENTINEL Research Data License;
 see [`sentinel-data/`](sentinel-data/README.md) and ADR-007.

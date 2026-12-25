@@ -88,7 +88,7 @@ def readme(report, environment, rows):
     people, count = report['per_class_people'], report['people']
     return f"""# Sentinel: outputs of the POLAR re-run
 
-Data for the article "{TITLE}" (Igor Eduardo). Contact: i@cortexa.social.
+Data for the article "{TITLE}" (Igor Eduardo). Contact: studentcnnbd@gmail.com.
 
 ## What this is
 

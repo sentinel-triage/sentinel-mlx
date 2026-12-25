@@ -86,7 +86,7 @@ def main():
             'source_counts':dict(all_counts),'conversions':dict(conversions),'excluded':dict(removed),'subset':stats,'seed':42,
             'limitations':['Source scene/patient IDs unavailable; scene independence NOT established.',
                           'Average-hash equality does not detect all near duplicates.',
-                          'Research subset; not a military/clinical validation set.']}
+                          'Research subset; not a field/clinical validation set.']}
     (out/'audit.json').write_text(json.dumps(report,indent=2))
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
     print(json.dumps(report,indent=2),flush=True)

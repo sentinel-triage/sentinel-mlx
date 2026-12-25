@@ -41,6 +41,6 @@
   "limitations": [
     "Source scene/patient IDs unavailable; scene independence NOT established.",
     "Average-hash equality does not detect all near duplicates.",
-    "Research subset; not a military/clinical validation set."
+    "Research subset; not a field/clinical validation set."
   ]
 }

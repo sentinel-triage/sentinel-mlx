@@ -1,5 +1,5 @@
 {
-  "scope": "Paired synthetic image-corruption stress test on validation subset. Not military, disaster, night-camera or clinical validation.",
+  "scope": "Paired synthetic image-corruption stress test on validation subset. Not field, disaster, night-camera or clinical validation.",
   "model": "ios/Models/Blood.mlpackage",
   "images": 100,
   "selection": "First sorted validation filenames; fixed before transformation; no test tuning.",

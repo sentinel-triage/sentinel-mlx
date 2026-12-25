@@ -46,7 +46,7 @@ request. It does not extend to others in that institution unless they request ac
 
 Any use in connection with a product or service offered for a fee, or by or for a for-profit
 organization other than for its published non-commercial research, needs a separate written
-license from the Licensor. Contact: i@cortexa.social.
+license from the Licensor. Contact: studentcnnbd@gmail.com.
 
 ## 5. Requests to users
 

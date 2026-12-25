@@ -7,7 +7,7 @@
   "device_tests": "Deferred by user; none performed",
   "models": "Pinned archive SHA-256 verified; native Core ML predictions executed on Mac",
   "person_detector": "Apple Vision differs from web YOLO; end-to-end performance unmeasured",
-  "ci_run": "https://github.com/nomad-link-id/sentinel-mlx/actions/runs/36740101605",
+  "ci_run": "https://github.com/sentinel-triage/sentinel-mlx/actions/runs/36740101605",
   "source_parse": "swiftc -frontend -parse passed for all three SwiftUI/AVFoundation source files; not an iOS SDK typecheck",
   "crop_smoke_agreement": "20/20 balanced POLAR validation crops, max probability delta 0.02356; not full-set parity"
 }

@@ -179,7 +179,7 @@ have no study value to compare with.
 
 Access is reviewed by the author and granted under the [SENTINEL Research Data License 1.0](LICENSE.md):
 non-commercial research and education, no redistribution, attribution, no clinical use, no
-surveillance or targeting. Commercial licenses: i@cortexa.social. The source datasets keep their
+surveillance or targeting. Commercial licenses: studentcnnbd@gmail.com. The source datasets keep their
 own terms and are not distributed here.
 
 ## Citation

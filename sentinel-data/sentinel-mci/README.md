@@ -101,7 +101,7 @@ The data shows simulated injuries on volunteers, so it says nothing about real w
 ## License and access
 
 Controlled access under the [SENTINEL Research Data License 1.0](LICENSE.md). Commercial licenses
-are possible only for frames where everyone shown consented to it: i@cortexa.social.
+are possible only for frames where everyone shown consented to it: studentcnnbd@gmail.com.
 
 ## Citation
 
