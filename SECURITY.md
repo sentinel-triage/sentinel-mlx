@@ -9,7 +9,7 @@ own devices and may process sensitive camera images.
 
 **Alexis (Lexi) Armstrong ([@domainhaus](https://github.com/domainhaus))**
 coordinates the project's security policy and vulnerability-report handling.
-**Igor Eduardo ([@nomad-link-id](https://github.com/nomad-link-id))** coordinates
+**Igor Eduardo ([@igoreduardoai](https://github.com/igoreduardoai))** coordinates
 technical investigation and fixes with the maintainers. These are project
 responsibilities; this policy is not a security certification or a claim of
 clinical validation.
