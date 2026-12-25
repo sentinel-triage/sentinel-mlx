@@ -1,0 +1,50 @@
+{
+  "datasets": {
+    "blood-pilot": {
+      "samples": 2848,
+      "splits": {
+        "test": 400,
+        "val": 400,
+        "train": 2048
+      },
+      "image_hashes_verified": true,
+      "cross_split_exact_image_overlap": false,
+      "metadata": "blood-pilot.json.gz"
+    },
+    "blood-expanded": {
+      "samples": 4896,
+      "splits": {
+        "test": 400,
+        "val": 400,
+        "train": 4096
+      },
+      "image_hashes_verified": true,
+      "cross_split_exact_image_overlap": false,
+      "metadata": "blood-expanded.json.gz"
+    },
+    "posture-pilot": {
+      "samples": 7000,
+      "splits": {
+        "train": 4800,
+        "val": 1000,
+        "test": 1200
+      },
+      "image_hashes_verified": true,
+      "cross_split_exact_image_overlap": false,
+      "metadata": "posture-pilot.json.gz"
+    },
+    "wound-pilot": {
+      "samples": 985,
+      "splits": {
+        "validation": 199,
+        "train": 786
+      },
+      "image_hashes_verified": true,
+      "cross_split_exact_image_overlap": false,
+      "metadata": "wound-pilot.json.gz"
+    }
+  },
+  "blood_holdouts_identical": true,
+  "scope": "September 2026 research subsets, not the later SENTINEL-Bench dataset.",
+  "limitations": "No patient/scene independence claim. Exact-hash checks do not exclude all near duplicates. No original images or masks included."
+}
