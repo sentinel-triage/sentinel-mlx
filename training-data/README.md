@@ -76,4 +76,4 @@ Original source splits are retained and exact duplicate checks were applied;
 near-duplicate and participant independence are not established. The prior
 blood test has already been reported, so it cannot be treated as a fresh blind
 test for future tuning. FUSeg had no independently evaluated test. The data
-support research reproduction, not a claim of military or clinical validity.
+support research reproduction, not a claim of field or clinical validity.
