@@ -1,0 +1,67 @@
+{
+  "split": "val",
+  "model": "posture-linear8-fp32.mlpackage",
+  "metrics": {
+    "count": 1000,
+    "accuracy": 0.773,
+    "macro_f1": 0.7723419603964532,
+    "confusion_matrix": [
+      [
+        218,
+        16,
+        7,
+        9
+      ],
+      [
+        20,
+        176,
+        22,
+        32
+      ],
+      [
+        1,
+        22,
+        203,
+        24
+      ],
+      [
+        12,
+        27,
+        35,
+        176
+      ]
+    ],
+    "per_class": {
+      "lying": {
+        "precision": 0.8685258964143426,
+        "recall": 0.872,
+        "f1": 0.8702594810379242,
+        "support": 250
+      },
+      "sitting": {
+        "precision": 0.7302904564315352,
+        "recall": 0.704,
+        "f1": 0.7169042769857433,
+        "support": 250
+      },
+      "standing": {
+        "precision": 0.7602996254681648,
+        "recall": 0.812,
+        "f1": 0.7852998065764023,
+        "support": 250
+      },
+      "other": {
+        "precision": 0.7302904564315352,
+        "recall": 0.704,
+        "f1": 0.7169042769857433,
+        "support": 250
+      }
+    }
+  },
+  "bytes": 1186355,
+  "mac_cpu_predict_ms": {
+    "p50": 1.904916498460807,
+    "p95": 5.400918751547575
+  },
+  "latency_scope": "Mac CPU Core ML predict only; first 20 excluded, no capture/detection/crop/preprocess/UI. Not iPhone."
+}

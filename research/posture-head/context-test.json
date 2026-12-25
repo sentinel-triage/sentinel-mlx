@@ -1,0 +1,147 @@
+{
+  "split": "test",
+  "conditions": {
+    "unchanged": {
+      "multiscale_geometry-seed42": {
+        "macro_f1": 0.831680071828377,
+        "per_class_f1": {
+          "lying": 0.9020270270270271,
+          "sitting": 0.8169491525423729,
+          "standing": 0.8333333333333334,
+          "other": 0.7744107744107744
+        }
+      },
+      "multiscale_geometry-seed43": {
+        "macro_f1": 0.8335793139213237,
+        "per_class_f1": {
+          "lying": 0.9084745762711864,
+          "sitting": 0.8231292517006803,
+          "standing": 0.8344594594594594,
+          "other": 0.7682539682539682
+        }
+      },
+      "multiscale_geometry-seed44": {
+        "macro_f1": 0.8185202445191162,
+        "per_class_f1": {
+          "lying": 0.8948247078464107,
+          "sitting": 0.8013698630136986,
+          "standing": 0.8369028006589787,
+          "other": 0.7409836065573769
+        }
+      },
+      "multiscale_geometry-seed45": {
+        "macro_f1": 0.8267983470133603,
+        "per_class_f1": {
+          "lying": 0.9141914191419143,
+          "sitting": 0.8129496402877697,
+          "standing": 0.8231292517006803,
+          "other": 0.7569230769230769
+        }
+      },
+      "multiscale_geometry-seed46": {
+        "macro_f1": 0.8229929673314619,
+        "per_class_f1": {
+          "lying": 0.9016393442622951,
+          "sitting": 0.79734219269103,
+          "standing": 0.8358714043993232,
+          "other": 0.7571189279731992
+        }
+      }
+    },
+    "person_only": {
+      "multiscale_geometry-seed42": {
+        "macro_f1": 0.8109717332888631,
+        "per_class_f1": {
+          "lying": 0.9066666666666666,
+          "sitting": 0.8061749571183533,
+          "standing": 0.8069073783359497,
+          "other": 0.7241379310344827
+        }
+      },
+      "multiscale_geometry-seed43": {
+        "macro_f1": 0.810707283534459,
+        "per_class_f1": {
+          "lying": 0.8936877076411961,
+          "sitting": 0.8112874779541447,
+          "standing": 0.8111658456486044,
+          "other": 0.7266881028938906
+        }
+      },
+      "multiscale_geometry-seed44": {
+        "macro_f1": 0.8019011744016528,
+        "per_class_f1": {
+          "lying": 0.9018302828618968,
+          "sitting": 0.7789473684210526,
+          "standing": 0.8104575163398693,
+          "other": 0.7163695299837927
+        }
+      },
+      "multiscale_geometry-seed45": {
+        "macro_f1": 0.8034248917004974,
+        "per_class_f1": {
+          "lying": 0.8972267536704731,
+          "sitting": 0.7790262172284643,
+          "standing": 0.8104575163398693,
+          "other": 0.7269890795631825
+        }
+      },
+      "multiscale_geometry-seed46": {
+        "macro_f1": 0.8032814500935307,
+        "per_class_f1": {
+          "lying": 0.9058441558441559,
+          "sitting": 0.7937062937062938,
+          "standing": 0.7954545454545454,
+          "other": 0.7181208053691276
+        }
+      }
+    },
+    "scene_only": {
+      "multiscale_geometry-seed42": {
+        "macro_f1": 0.27864268981186024,
+        "per_class_f1": {
+          "lying": 0.2719546742209632,
+          "sitting": 0.012861736334405148,
+          "standing": 0.42117647058823526,
+          "other": 0.40857787810383744
+        }
+      },
+      "multiscale_geometry-seed43": {
+        "macro_f1": 0.26125412347289545,
+        "per_class_f1": {
+          "lying": 0.22994652406417113,
+          "sitting": 0.032051282051282055,
+          "standing": 0.3877995642701525,
+          "other": 0.3952191235059761
+        }
+      },
+      "multiscale_geometry-seed44": {
+        "macro_f1": 0.2697922869147735,
+        "per_class_f1": {
+          "lying": 0.3641025641025641,
+          "sitting": 0.03809523809523809,
+          "standing": 0.2671905697445972,
+          "other": 0.4097807757166948
+        }
+      },
+      "multiscale_geometry-seed45": {
+        "macro_f1": 0.3347331494366783,
+        "per_class_f1": {
+          "lying": 0.578512396694215,
+          "sitting": 0.0,
+          "standing": 0.3822525597269624,
+          "other": 0.378167641325536
+        }
+      },
+      "multiscale_geometry-seed46": {
+        "macro_f1": 0.3284360732713081,
+        "per_class_f1": {
+          "lying": 0.4829059829059829,
+          "sitting": 0.013029315960912053,
+          "standing": 0.5117591721542804,
+          "other": 0.30604982206405695
+        }
+      }
+    }
+  },
+  "note": "Annotated boxes. Heads trained on unchanged images. Chance macro F1 is about 25%."
+}

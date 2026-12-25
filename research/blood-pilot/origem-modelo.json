@@ -1,0 +1,21 @@
+{
+  "repo": "dennis-at-bit/BloodshotNet",
+  "revision": "dc8d0885daae3b64c5da7f691f7d9591ac49c43f",
+  "card": {
+    "language": "en",
+    "license": "agpl-3.0",
+    "tags": [
+      "object-detection",
+      "vision",
+      "yolo",
+      "yolo26",
+      "blood-detection",
+      "forensics",
+      "nsfw"
+    ],
+    "datasets": [
+      "petre-bit/BloodshotNet-Dataset"
+    ],
+    "pipeline_tag": "object-detection"
+  }
+}

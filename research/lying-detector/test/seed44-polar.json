@@ -1,0 +1,91 @@
+{
+  "split": "test",
+  "images": 7049,
+  "people": {
+    "lying": 674,
+    "sitting": 1037,
+    "standing": 932,
+    "other": 4406
+  },
+  "miss_reason_at_demo_threshold": {
+    "lying": {
+      "found": 561,
+      "poor_box": 33,
+      "low_confidence": 76,
+      "nothing": 4
+    },
+    "sitting": {
+      "found": 989,
+      "low_confidence": 34,
+      "poor_box": 14
+    },
+    "standing": {
+      "low_confidence": 10,
+      "found": 914,
+      "nothing": 1,
+      "poor_box": 7
+    },
+    "other": {
+      "found": 4249,
+      "poor_box": 42,
+      "low_confidence": 106,
+      "nothing": 9
+    }
+  },
+  "lying_other_class_coco_ids": [],
+  "options": {
+    "U40": {
+      "threshold": 0.4,
+      "passes": 1,
+      "recall_overall": 0.9523336643495531,
+      "recall": {
+        "lying": 0.8323442136498517,
+        "sitting": 0.9537126325940212,
+        "standing": 0.98068669527897,
+        "other": 0.9643667725828415
+      },
+      "unmatched_per_image": 0.03773584905660377,
+      "boxes_per_image": 0.9967371258334515,
+      "unmatched_elsewhere_per_image": 0.026528585614980848,
+      "annotated_person_with_second_box": 0.008511845651865513,
+      "annotated_person_with_second_box_by_class": {
+        "lying": 0.02967359050445104,
+        "sitting": 0.007714561234329798,
+        "standing": 0.006437768240343348,
+        "other": 0.005901044030866999
+      },
+      "lying_recall_gain": 0.0,
+      "lying_recall_gain_95_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "U10": {
+      "threshold": 0.1,
+      "passes": 1,
+      "recall_overall": 0.9799971627181161,
+      "recall": {
+        "lying": 0.9287833827893175,
+        "sitting": 0.9797492767598843,
+        "standing": 0.990343347639485,
+        "other": 0.9857013163867453
+      },
+      "unmatched_per_image": 0.11845651865512839,
+      "boxes_per_image": 1.1573272804653143,
+      "unmatched_elsewhere_per_image": 0.07887643637395375,
+      "annotated_person_with_second_box": 0.07419492126542772,
+      "annotated_person_with_second_box_by_class": {
+        "lying": 0.22403560830860533,
+        "sitting": 0.07618129218900675,
+        "standing": 0.04291845493562232,
+        "other": 0.057421697684975036
+      },
+      "lying_recall_gain": 0.09643916913946582,
+      "lying_recall_gain_95_interval": [
+        0.07566765578635015,
+        0.12017804154302669
+      ]
+    }
+  },
+  "note": "POLAR annotates one person per image, so unmatched boxes include real people: an upper bound on false positives. Stock photographs; no person-free scenes."
+}

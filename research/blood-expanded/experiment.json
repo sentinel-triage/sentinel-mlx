@@ -1,0 +1,10 @@
+{
+  "status": "prepared",
+  "train_images": 4096,
+  "validation_images": 400,
+  "test_images": 400,
+  "heldout_manifests_identical": true,
+  "hypothesis": "640px and twice the training data with lower learning rate improve validation recall without enlarging architecture",
+  "selection": "compare validation mAP50, recall and false alarms; do not select on test",
+  "test_policy": "previously reported test is a reused benchmark, not a fresh unbiased estimate; no test tuning"
+}

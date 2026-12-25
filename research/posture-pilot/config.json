@@ -1,0 +1,20 @@
+{
+  "data": "polar-v1",
+  "out": "run-v1",
+  "device": "mps",
+  "epochs": 8,
+  "head_epochs": 15,
+  "seed": 42,
+  "classes": [
+    "lying",
+    "sitting",
+    "standing",
+    "other"
+  ],
+  "image_size": 160,
+  "parameters": 1001380,
+  "manifest_sha256": "308a2fba2cb81b91881e7dfa76cebf39d1d5ca5a7bc8b0c8dbdd41458b833a51",
+  "seconds": 220.9388483340008,
+  "torch": "2.14.0",
+  "selection": "maximum validation macro F1 across head and fine-tune stages; test unopened"
+}

@@ -1,0 +1,143 @@
+{
+  "frames": [
+    "split4/split4_011.txt",
+    "split4/split4_043.txt",
+    "split4/split4_062.txt",
+    "split5/split5_056.txt",
+    "split6/split6_002.txt",
+    "split8/split8_013.txt",
+    "split8/split8_043.txt",
+    "split8/split8_103.txt",
+    "split8/split8_162.txt",
+    "split8/split8_210.txt"
+  ],
+  "selection": "evenly spaced among E-FPDS test frames with a fallen person the current detector misses at 0.40; chosen without looking at the fine-tuned detector",
+  "default_frames_with_lying": 0,
+  "default_frames_with_no_box": 10,
+  "fine_tuned_frames_with_lying": 6,
+  "fine_tuned_frames_with_no_box": 4,
+  "default": [
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    }
+  ],
+  "fine_tuned": [
+    {
+      "LYING": 1,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 2,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 0,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 1,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 1,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 1,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    },
+    {
+      "LYING": 4,
+      "SITTING": 0,
+      "STANDING": 0,
+      "OTHER": 0
+    }
+  ]
+}

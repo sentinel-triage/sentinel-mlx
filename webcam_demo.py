@@ -1,3 +1,4 @@
+import argparse
 import sys
 import time
 from collections import deque
@@ -5,9 +6,12 @@ from collections import deque
 import cv2
 import numpy as np
 from yolo26mlx import YOLO
+from temporal_tracking import Observation, TemporalTracker, estimate_posture
 
 MODEL_PATH = "models/yolo26n.npz"
 CONF_THRESHOLD = 0.40
+ROTATED_CONF_THRESHOLD = 0.30
+FINE_TUNED_CONF_THRESHOLD = 0.10
 PERSON_CLASS = 0
 
 # BGR colors
@@ -20,7 +24,7 @@ GREEN = (94, 197, 34)
 ORANGE = (11, 158, 245)
 RED = (68, 68, 239)
 
-TRIAGE_COLORS = {"T1": RED, "T2": ORANGE, "T3": GREEN}
+POSTURE_COLORS = {"LYING": (230, 190, 90), "SITTING": (220, 160, 200), "STANDING": (200, 200, 200), "OTHER": (140, 140, 140)}
 
 SIDEBAR_W = 380
 HEADER_H = 70
@@ -29,15 +33,7 @@ MONO = cv2.FONT_HERSHEY_DUPLEX
 
 
 def classify_posture(x1, y1, x2, y2):
-    w = max(x2 - x1, 1)
-    h = max(y2 - y1, 1)
-    ratio = h / w
-    if ratio > 1.6:
-        return "T3"
-    elif ratio >= 1.0:
-        return "T2"
-    else:
-        return "T1"
+    return estimate_posture((x1, y1, x2, y2))
 
 
 def draw_badge(img, text, x, y, color, font_scale=0.42):
@@ -48,7 +44,7 @@ def draw_badge(img, text, x, y, color, font_scale=0.42):
     return tw + pad * 2
 
 
-def draw_triage_box(img, label, full_name, count, color, x, y, w, h):
+def draw_posture_box(img, label, full_name, count, color, x, y, w, h):
     # Tinted background fill (9% alpha — subtle card fill)
     overlay = img.copy()
     cv2.rectangle(overlay, (x, y), (x + w, y + h), color, -1)
@@ -68,16 +64,16 @@ def draw_triage_box(img, label, full_name, count, color, x, y, w, h):
 
 def render_sidebar(width, height, fps, counts, total_dets, frame_count):
     sb = np.full((height, width, 3), SIDEBAR_BG, dtype=np.uint8)
-    cv2.putText(sb, "TRIAGE STATUS", (20, 32), MONO, 0.6, WHITE, 1, cv2.LINE_AA)
+    cv2.putText(sb, "ESTIMATED POSTURE", (20, 32), MONO, 0.6, WHITE, 1, cv2.LINE_AA)
     box_y = 50
     box_h = 80
     gap = 14
     for label, name, color in [
-        ("T1", "IMMEDIATE", RED),
-        ("T2", "DELAYED", ORANGE),
-        ("T3", "AMBULATORY", GREEN),
+        ("LYING", "NOT A CLINICAL ASSESSMENT", POSTURE_COLORS["LYING"]),
+        ("SITTING", "NOT A CLINICAL ASSESSMENT", POSTURE_COLORS["SITTING"]),
+        ("STANDING", "NOT A CLINICAL ASSESSMENT", POSTURE_COLORS["STANDING"]),
     ]:
-        draw_triage_box(sb, label, name, counts[label], color, 20, box_y, width - 40, box_h)
+        draw_posture_box(sb, label, name, counts[label], color, 20, box_y, width - 40, box_h)
         box_y += box_h + gap
 
     perf_y = box_y + 30
@@ -122,8 +118,26 @@ def render_header(width):
 
 
 def main():
-    print(f"Loading {MODEL_PATH}...", flush=True)
-    model = YOLO(MODEL_PATH)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--track', action='store_true', help='Enable ByteTrack IDs and observed posture duration')
+    parser.add_argument('--posture-head', help='Learned posture head checkpoint; default is the aspect-ratio rule')
+    parser.add_argument('--rotated-detection', action='store_true',
+                        help='Also detect on rotated views at 0.30; finds more lying people, costs two more passes')
+    parser.add_argument('--detector-weights',
+                        help='Fine-tuned weights, a file named yolo26n.npz, used at 0.10; default is the COCO detector at 0.40')
+    args = parser.parse_args()
+    if args.rotated_detection and (args.track or not args.posture_head):
+        parser.error('--rotated-detection needs --posture-head and is not evaluated with --track')
+    if args.detector_weights and (args.track or args.rotated_detection):
+        parser.error('--detector-weights is not evaluated with --track or --rotated-detection')
+    tracker = TemporalTracker() if args.track else None
+    weights = args.detector_weights or MODEL_PATH
+    print(f"Loading {weights}...", flush=True)
+    model = YOLO(weights)
+    single_pass = None
+    if args.posture_head:
+        from posture_head import LABELS, SinglePassPosture, load_head
+        single_pass = SinglePassPosture(model, load_head(args.posture_head))
     cap = cv2.VideoCapture(0)
     if not cap.isOpened():
         print("ERROR: cannot open camera 0", flush=True)
@@ -139,74 +153,86 @@ def main():
         while True:
             ret, frame = cap.read()
             if not ret:
-                continue
+                print("Camera capture stopped", flush=True)
+                break
             frame_count += 1
-            results = model.predict(frame, conf=CONF_THRESHOLD)
+            threshold = (0.1 if tracker else ROTATED_CONF_THRESHOLD if args.rotated_detection
+                         else FINE_TUNED_CONF_THRESHOLD if args.detector_weights else CONF_THRESHOLD)
 
-            counts = {"T1": 0, "T2": 0, "T3": 0}
+            counts = dict.fromkeys(POSTURE_COLORS, 0)
             total = 0
 
-            if results and results[0].boxes is not None:
-                boxes = results[0].boxes
-                for i in range(len(boxes)):
-                    cls_v = boxes.cls[i]
-                    cls = int(cls_v.item()) if hasattr(cls_v, "item") else int(cls_v)
-                    if cls != PERSON_CLASS:
-                        continue
-                    conf_v = boxes.conf[i]
-                    conf = float(conf_v.item()) if hasattr(conf_v, "item") else float(conf_v)
-                    if conf < CONF_THRESHOLD:
-                        continue
-                    xyxy_v = boxes.xyxy[i]
-                    xyxy = xyxy_v.tolist() if hasattr(xyxy_v, "tolist") else list(xyxy_v)
-                    x1, y1, x2, y2 = [int(v) for v in xyxy]
-                    triage = classify_posture(x1, y1, x2, y2)
-                    counts[triage] += 1
-                    total += 1
-                    color = TRIAGE_COLORS[triage]
+            detections = np.empty((0, 6), dtype=np.float32)
+            postures = None
+            if single_pass:
+                detections, probabilities = single_pass.predict(frame, conf=threshold, rotated=args.rotated_detection)
+                postures = [LABELS[i] for i in probabilities.argmax(1)]
+            else:
+                results = model.predict(frame, conf=threshold)
+                if results and results[0].boxes is not None:
+                    boxes = results[0].boxes
+                    # Materialize arrays once on the camera/main thread.
+                    xyxy = np.array(boxes.xyxy).reshape(-1, 4)
+                    confidence = np.array(boxes.conf).reshape(-1)
+                    classes = np.array(boxes.cls).reshape(-1)
+                    detections = np.column_stack((xyxy, confidence, classes)).astype(np.float32)
+                    detections = detections[detections[:, 5] == PERSON_CLASS]
+            if tracker:
+                observations = tracker.update(detections, time.monotonic(), postures)
+            else:
+                labels = postures or [classify_posture(*row[:4]) for row in detections]
+                observations = [Observation(-1, tuple(row[:4]), float(row[4]), label, 0)
+                                for row, label in zip(detections, labels) if row[4] >= threshold]
+            for obs in observations:
+                x1, y1, x2, y2 = map(int, obs.bbox)
+                conf, posture = obs.confidence, obs.posture
+                counts[posture] += 1
+                total += 1
+                color = POSTURE_COLORS[posture]
 
-                    # Body fill (28% alpha — visible but not overpowering)
-                    overlay = frame.copy()
-                    cv2.rectangle(overlay, (x1, y1), (x2, y2), color, -1)
-                    cv2.addWeighted(overlay, 0.38, frame, 0.62, 0, frame)
+                # Body fill (28% alpha — visible but not overpowering)
+                overlay = frame.copy()
+                cv2.rectangle(overlay, (x1, y1), (x2, y2), color, -1)
+                cv2.addWeighted(overlay, 0.38, frame, 0.62, 0, frame)
 
-                    # Thin full-rectangle border (1px) for box shape continuity
-                    cv2.rectangle(frame, (x1, y1), (x2, y2), color, 1)
+                # Thin full-rectangle border (1px) for box shape continuity
+                cv2.rectangle(frame, (x1, y1), (x2, y2), color, 1)
 
-                    # Radar-style corner brackets (thick, scale with box size)
-                    box_w = max(x2 - x1, 40)
-                    box_h = max(y2 - y1, 40)
-                    bracket_len = max(min(box_w, box_h) // 6, 16)
-                    bt = 4  # bracket thickness
-                    # top-left
-                    cv2.line(frame, (x1, y1), (x1 + bracket_len, y1), color, bt)
-                    cv2.line(frame, (x1, y1), (x1, y1 + bracket_len), color, bt)
-                    # top-right
-                    cv2.line(frame, (x2, y1), (x2 - bracket_len, y1), color, bt)
-                    cv2.line(frame, (x2, y1), (x2, y1 + bracket_len), color, bt)
-                    # bottom-left
-                    cv2.line(frame, (x1, y2), (x1 + bracket_len, y2), color, bt)
-                    cv2.line(frame, (x1, y2), (x1, y2 - bracket_len), color, bt)
-                    # bottom-right
-                    cv2.line(frame, (x2, y2), (x2 - bracket_len, y2), color, bt)
-                    cv2.line(frame, (x2, y2), (x2, y2 - bracket_len), color, bt)
+                # Radar-style corner brackets (thick, scale with box size)
+                box_w = max(x2 - x1, 40)
+                box_h = max(y2 - y1, 40)
+                bracket_len = max(min(box_w, box_h) // 6, 16)
+                bt = 4  # bracket thickness
+                # top-left
+                cv2.line(frame, (x1, y1), (x1 + bracket_len, y1), color, bt)
+                cv2.line(frame, (x1, y1), (x1, y1 + bracket_len), color, bt)
+                # top-right
+                cv2.line(frame, (x2, y1), (x2 - bracket_len, y1), color, bt)
+                cv2.line(frame, (x2, y1), (x2, y1 + bracket_len), color, bt)
+                # bottom-left
+                cv2.line(frame, (x1, y2), (x1 + bracket_len, y2), color, bt)
+                cv2.line(frame, (x1, y2), (x1, y2 - bracket_len), color, bt)
+                # bottom-right
+                cv2.line(frame, (x2, y2), (x2 - bracket_len, y2), color, bt)
+                cv2.line(frame, (x2, y2), (x2, y2 - bracket_len), color, bt)
 
-                    # Label pill — solid color background, white text (high contrast)
-                    label = f"{triage}  |  {conf:.2f}"
-                    (tw, th), _ = cv2.getTextSize(label, MONO, 0.85, 2)
-                    pad_x, pad_y = 16, 11
-                    pill_w = tw + pad_x * 2
-                    pill_h = th + pad_y * 2
-                    pill_x1 = x1
-                    pill_y1 = max(y1 - pill_h - 6, 0)
-                    pill_x2 = pill_x1 + pill_w
-                    pill_y2 = pill_y1 + pill_h
-                    # Solid color background
-                    cv2.rectangle(frame, (pill_x1, pill_y1), (pill_x2, pill_y2), color, -1)
-                    # White text on top
-                    cv2.putText(frame, label, (pill_x1 + pad_x, pill_y2 - pad_y),
-                                MONO, 0.85, (255, 255, 255), 2, cv2.LINE_AA)
-
+                # Label pill — solid color background, white text (high contrast)
+                label = f"{posture} ? | person {conf:.2f}"
+                if tracker:
+                    label = f"ID {obs.track_id} | {posture} ? | observed {obs.observed_seconds:.1f}s"
+                (tw, th), _ = cv2.getTextSize(label, MONO, 0.50, 2)
+                pad_x, pad_y = 16, 11
+                pill_w = tw + pad_x * 2
+                pill_h = th + pad_y * 2
+                pill_x1 = x1
+                pill_y1 = max(y1 - pill_h - 6, 0)
+                pill_x2 = pill_x1 + pill_w
+                pill_y2 = pill_y1 + pill_h
+                # Solid color background
+                cv2.rectangle(frame, (pill_x1, pill_y1), (pill_x2, pill_y2), color, -1)
+                # White text on top
+                cv2.putText(frame, label, (pill_x1 + pad_x, pill_y2 - pad_y),
+                            MONO, 0.50, (255, 255, 255), 2, cv2.LINE_AA)
             now = time.time()
             dt = max(now - last_t, 1e-6)
             fps_window.append(1.0 / dt)

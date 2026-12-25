@@ -1,0 +1,42 @@
+name: iPhone research preview
+on:
+  push:
+    paths: ['ios/**', '.github/workflows/ios-preview.yml']
+  pull_request:
+    paths: ['ios/**', '.github/workflows/ios-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Shared native tests
+        run: swift test --package-path ios/SentinelCore
+      - name: Verify and stage research models
+        # Release assets of a private repository need an authenticated download.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ios/.downloads
+          gh release download blood-pilot-2026-09-16 -R "$GITHUB_REPOSITORY" -p sentinel-blood-research-2026-09-16.zip -D ios/.downloads
+          gh release download posture-pilot-2026-09-18 -R "$GITHUB_REPOSITORY" -p sentinel-posture-research-2026-09-18.zip -D ios/.downloads
+          python ios/scripts/setup_models.py
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate --spec ios/project.yml --project ios
+      - name: Compile simulator app (no signing)
+        run: >-
+          xcodebuild -project ios/Sentinel.xcodeproj -scheme Sentinel
+          -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath /tmp/sentinel-build
+          CODE_SIGNING_ALLOWED=NO build

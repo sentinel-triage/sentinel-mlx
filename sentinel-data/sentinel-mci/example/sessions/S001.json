@@ -1,0 +1,14 @@
+{
+  "session_id": "S001",
+  "location_id": "L01",
+  "date": "2027-03-14",
+  "scenario_id": "building-collapse-day",
+  "environment": "outdoor",
+  "lighting": "daylight",
+  "obscurant": "none",
+  "debris_props": true,
+  "cameras": [
+    {"camera_id": "C01", "device": "iPhone 16 Pro", "mount": "handheld", "height_m": 1.45, "width": 1920, "height": 1080, "fps": 30},
+    {"camera_id": "C02", "device": "tripod camera", "mount": "tripod", "height_m": 0.8, "width": 1920, "height": 1080, "fps": 30}
+  ]
+}

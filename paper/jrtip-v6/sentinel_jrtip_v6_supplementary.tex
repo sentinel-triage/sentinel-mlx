@@ -1,0 +1,155 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{float}
+\title{Supplementary Tables S1 and S2}
+\author{Igor Eduardo}
+\date{}
+\begin{document}
+\maketitle
+\noindent Supplement to \emph{Real-Time On-Device Posture Attention Mapping for Triage Assistance under Zero Network Egress: Detection Limits for People on the Floor and Cross-Dataset Evaluation}.
+
+\section*{Provenance}
+Tables~S1 and S2 repeat the design of Section~5.1 of the main text: the POLAR test split, 2,655 people in as many images (936 standing, 1,043 sitting, 676 lying), person and pose boxes collected at confidence 0.25 and re-thresholded offline, matching at IoU 0.5 with unmatched people counted as errors, five-fold stratified cross-validation over matched people for the learned methods (seed 20261016), and 95\% percentile bootstrap intervals from 2,000 resamples of images.
+
+The per-class outputs of the original run were not available when these tables were prepared. Every value below comes from one new run, made on 9 November 2026. These are not the values behind Tables~2 to 4 of the main text and should not be combined with them cell by cell. The new run differs from the original in three ways:
+\begin{enumerate}
+\item Labels and boxes come from POLAR's official annotations, not the YOLO-format mirror. The number of people and the class counts are the same.
+\item Person and pose boxes come from YOLO26n and YOLO26n-pose (Ultralytics assets release v8.4.0) under Ultralytics 8.4.153 and PyTorch 2.14.0, not 8.4.178 and 2.14.1.
+\item In the keypoint rule, low-confidence knees are used as given, because the original treatment was not recorded.
+\end{enumerate}
+
+\section*{Agreement with the main text}
+Tables~A and B compare the new run with the point estimates the main text gives for the original run. The deployed heuristic, which is the baseline of the paired comparisons, agrees closely with the original. At $\tau$ = 0.40, YOLO26n left 176 people unmatched against 176, macro-F1 is 0.652 against 0.652, and lying recall is 0.607 against 0.607. Two differences matter when reading the tables:
+\begin{itemize}
+\item \textbf{Keypoint rule.} Its macro-F1 is above the original interval (0.707 against 0.683 at $\tau$ = 0.40), with higher sitting recall and lower standing recall. Its paired difference from the heuristic is therefore larger here than in Table~4 (+0.055 against +0.030).
+\item \textbf{Keypoint MLP.} Its macro-F1 is 0.848 here on 2,655 people, against 0.851 in Section~6.8 on the 2,643 people left after duplicates were removed. Both are inside the original interval.
+\end{itemize}
+
+\begin{table}[H]\centering\footnotesize
+\parbox{\linewidth}{\textbf{Table A.} Original run and new run at $\tau$ = 0.40, shown as original / new. The three class columns are recall. $\Delta$F1 is the macro-F1 difference against the deployed heuristic.}\\[6pt]
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+Method & Macro-F1 & Accuracy & Unmatched & Standing & Sitting & Lying & $\Delta$F1\\
+\midrule
+Heuristic, GT & 0.667 / 0.668 & 0.663 / 0.664 & 0 / 0 & 0.831 / 0.831 & 0.490 / 0.492 & 0.698 / 0.697 & 0.015 / 0.016\\
+Heuristic, YOLO & 0.652 / 0.652 & 0.637 / 0.637 & 176 / 176 & 0.841 / 0.841 & 0.475 / 0.473 & 0.607 / 0.607 & --\\
+Learned $\alpha$ & 0.703 / 0.702 & 0.687 / 0.686 & 133 / 134 & 0.739 / 0.737 & 0.702 / 0.702 & 0.590 / 0.590 & 0.050 / 0.050\\
+Keypoint rule & 0.683 / 0.707 & 0.676 / 0.699 & 133 / 134 & 0.926 / 0.905 & 0.550 / 0.616 & 0.522 / 0.540 & 0.030 / 0.055\\
+Keypoint LR & 0.847 / 0.848 & 0.835 / 0.835 & 133 / 134 & 0.917 / 0.918 & 0.849 / 0.848 & 0.700 / 0.703 & 0.195 / 0.197\\
+Keypoint MLP & 0.853 / 0.848 & 0.841 / 0.835 & 133 / 134 & 0.923 / 0.902 & 0.855 / 0.858 & 0.704 / 0.706 & 0.201 / 0.196\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\parbox{\linewidth}{\textbf{Table B.} Other values of the original run reported in the main text. The last column says whether the new value is inside the original 95\% interval.}\\[6pt]
+\begin{tabular}{@{}p{7.4cm}lll@{}}
+\toprule
+Value & Original & New & Original interval\\
+\midrule
+Lying precision, deployed heuristic & 0.696 & 0.696 & inside\\
+Lying precision, keypoint MLP & 0.893 & 0.887 & inside\\
+Macro-F1 at 0.25, deployed heuristic & 0.658 & 0.657 & inside\\
+Macro-F1 at 0.25, keypoint rule & 0.687 & 0.711 & outside\\
+Macro-F1 at 0.25, keypoint MLP & 0.863 & 0.855 & inside\\
+Lying recall at 0.25, deployed heuristic & 0.633 & 0.633 & none given\\
+Unmatched at 0.25, detector boxes & 137 & 137 & --\\
+Unmatched at 0.25, pose boxes & 103 & 104 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\parbox{\linewidth}{\textbf{Table S1.} Per-class precision, recall and F1 (95\% CI), $\tau$ = 0.40, n = 2,655. New run; see Provenance.}\\[6pt]
+\begin{tabular}{@{}p{5.1cm}lll@{}}
+\toprule
+Method & Standing & Sitting & Lying\\
+\midrule\multicolumn{4}{@{}l}{\textit{Precision}}\\
+Heuristic, GT boxes & 0.633 (0.605--0.660) & 0.629 (0.596--0.664) & 0.772 (0.738--0.804)\\
+Heuristic, YOLO26n boxes (deployed) & 0.674 (0.647--0.701) & 0.683 (0.649--0.718) & 0.696 (0.659--0.732)\\
+Learned $\alpha$ threshold (LR on log $\alpha$) & 0.776 (0.748--0.804) & 0.651 (0.624--0.680) & 0.785 (0.749--0.820)\\
+Keypoint rule (YOLO26n-pose) & 0.662 (0.634--0.687) & 0.782 (0.755--0.811) & 0.871 (0.839--0.901)\\
+Keypoint LR & 0.876 (0.855--0.896) & 0.875 (0.856--0.896) & 0.896 (0.870--0.921)\\
+Keypoint MLP & 0.885 (0.863--0.905) & 0.870 (0.851--0.890) & 0.887 (0.858--0.913)\\
+\midrule\multicolumn{4}{@{}l}{\textit{Recall}}\\
+Heuristic, GT boxes & 0.831 (0.807--0.854) & 0.492 (0.462--0.523) & 0.697 (0.663--0.733)\\
+Heuristic, YOLO26n boxes (deployed) & 0.841 (0.817--0.864) & 0.473 (0.442--0.502) & 0.607 (0.569--0.645)\\
+Learned $\alpha$ threshold (LR on log $\alpha$) & 0.737 (0.710--0.765) & 0.702 (0.674--0.730) & 0.590 (0.554--0.628)\\
+Keypoint rule (YOLO26n-pose) & 0.905 (0.886--0.923) & 0.616 (0.587--0.645) & 0.540 (0.503--0.578)\\
+Keypoint LR & 0.918 (0.899--0.936) & 0.848 (0.826--0.868) & 0.703 (0.669--0.736)\\
+Keypoint MLP & 0.902 (0.882--0.921) & 0.858 (0.836--0.879) & 0.706 (0.671--0.740)\\
+\midrule\multicolumn{4}{@{}l}{\textit{F1}}\\
+Heuristic, GT boxes & 0.718 (0.698--0.740) & 0.552 (0.525--0.580) & 0.733 (0.705--0.759)\\
+Heuristic, YOLO26n boxes (deployed) & 0.748 (0.726--0.768) & 0.559 (0.531--0.587) & 0.648 (0.617--0.678)\\
+Learned $\alpha$ threshold (LR on log $\alpha$) & 0.756 (0.734--0.779) & 0.676 (0.653--0.698) & 0.674 (0.643--0.705)\\
+Keypoint rule (YOLO26n-pose) & 0.764 (0.744--0.784) & 0.690 (0.665--0.714) & 0.667 (0.632--0.698)\\
+Keypoint LR & 0.896 (0.882--0.910) & 0.861 (0.846--0.877) & 0.788 (0.761--0.811)\\
+Keypoint MLP & 0.893 (0.877--0.908) & 0.864 (0.848--0.879) & 0.786 (0.759--0.811)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\parbox{\linewidth}{\textbf{Table S2a.} Accuracy and macro-F1 (95\% CI), $\tau$ = 0.25, n = 2,655. New run; see Provenance.}\\[6pt]
+\begin{tabular}{@{}p{5.6cm}lll@{}}
+\toprule
+Method & Accuracy & Macro-F1 & Unmatched\\
+\midrule
+Heuristic, GT boxes & 0.664 (0.646--0.681) & 0.668 (0.651--0.685) & 0\\
+Heuristic, YOLO26n boxes (deployed) & 0.644 (0.626--0.663) & 0.657 (0.639--0.676) & 137\\
+Learned $\alpha$ threshold (LR on log $\alpha$) & 0.692 (0.675--0.710) & 0.705 (0.688--0.723) & 104\\
+Keypoint rule (YOLO26n-pose) & 0.704 (0.687--0.723) & 0.711 (0.693--0.729) & 104\\
+Keypoint LR & 0.848 (0.835--0.862) & 0.857 (0.844--0.871) & 104\\
+Keypoint MLP & 0.846 (0.831--0.860) & 0.855 (0.841--0.868) & 104\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\parbox{\linewidth}{\textbf{Table S2b.} Per-class precision, recall and F1 (95\% CI), $\tau$ = 0.25, n = 2,655. New run; see Provenance.}\\[6pt]
+\begin{tabular}{@{}p{5.1cm}lll@{}}
+\toprule
+Method & Standing & Sitting & Lying\\
+\midrule\multicolumn{4}{@{}l}{\textit{Precision}}\\
+Heuristic, GT boxes & 0.633 (0.605--0.660) & 0.629 (0.596--0.664) & 0.772 (0.738--0.804)\\
+Heuristic, YOLO26n boxes (deployed) & 0.667 (0.640--0.695) & 0.679 (0.646--0.714) & 0.704 (0.667--0.739)\\
+Learned $\alpha$ threshold (LR on log $\alpha$) & 0.779 (0.751--0.807) & 0.647 (0.620--0.675) & 0.777 (0.741--0.812)\\
+Keypoint rule (YOLO26n-pose) & 0.656 (0.629--0.682) & 0.778 (0.751--0.807) & 0.876 (0.845--0.906)\\
+Keypoint LR & 0.882 (0.861--0.902) & 0.876 (0.857--0.896) & 0.897 (0.871--0.921)\\
+Keypoint MLP & 0.885 (0.865--0.904) & 0.874 (0.854--0.894) & 0.883 (0.855--0.909)\\
+\midrule\multicolumn{4}{@{}l}{\textit{Recall}}\\
+Heuristic, GT boxes & 0.831 (0.807--0.854) & 0.492 (0.462--0.523) & 0.697 (0.663--0.733)\\
+Heuristic, YOLO26n boxes (deployed) & 0.840 (0.816--0.863) & 0.477 (0.445--0.506) & 0.633 (0.596--0.671)\\
+Learned $\alpha$ threshold (LR on log $\alpha$) & 0.736 (0.708--0.764) & 0.705 (0.676--0.732) & 0.609 (0.574--0.646)\\
+Keypoint rule (YOLO26n-pose) & 0.906 (0.887--0.925) & 0.619 (0.591--0.649) & 0.556 (0.518--0.594)\\
+Keypoint LR & 0.918 (0.900--0.936) & 0.866 (0.845--0.886) & 0.725 (0.693--0.758)\\
+Keypoint MLP & 0.908 (0.889--0.927) & 0.861 (0.839--0.881) & 0.735 (0.702--0.769)\\
+\midrule\multicolumn{4}{@{}l}{\textit{F1}}\\
+Heuristic, GT boxes & 0.718 (0.698--0.740) & 0.552 (0.525--0.580) & 0.733 (0.705--0.759)\\
+Heuristic, YOLO26n boxes (deployed) & 0.744 (0.722--0.764) & 0.560 (0.532--0.588) & 0.667 (0.636--0.697)\\
+Learned $\alpha$ threshold (LR on log $\alpha$) & 0.757 (0.734--0.779) & 0.675 (0.652--0.697) & 0.683 (0.654--0.714)\\
+Keypoint rule (YOLO26n-pose) & 0.761 (0.741--0.781) & 0.690 (0.666--0.714) & 0.681 (0.649--0.712)\\
+Keypoint LR & 0.899 (0.885--0.914) & 0.871 (0.855--0.886) & 0.802 (0.778--0.825)\\
+Keypoint MLP & 0.897 (0.882--0.910) & 0.867 (0.851--0.882) & 0.802 (0.776--0.826)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\parbox{\linewidth}{\textbf{Table S2c.} Paired comparison with the deployed heuristic, $\tau$ = 0.25. New run; see Provenance.}\\[6pt]
+\begin{tabular}{@{}p{4.9cm}lll@{}}
+\toprule
+Method & $\Delta$Macro-F1 (95\% CI) & Only method / only heuristic correct & McNemar exact p\\
+\midrule
+Heuristic, GT boxes & +0.011 (--0.005 to 0.027) & 262 / 211 & 0.021\\
+Learned $\alpha$ threshold (LR on log $\alpha$) & +0.048 (0.033--0.064) & 299 / 174 & 9.8 $\times$ 10$^{-9}$\\
+Keypoint rule (YOLO26n-pose) & +0.054 (0.035--0.073) & 392 / 233 & 2.1 $\times$ 10$^{-10}$\\
+Keypoint LR & +0.201 (0.182--0.219) & 645 / 104 & 3.8 $\times$ 10$^{-96}$\\
+Keypoint MLP & +0.199 (0.180--0.217) & 634 / 100 & 8.9 $\times$ 10$^{-96}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

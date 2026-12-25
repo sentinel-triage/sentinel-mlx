@@ -1,0 +1,200 @@
+{
+  "images": 1175,
+  "images_without_people": 0,
+  "fallen": 765,
+  "not_fallen": 414,
+  "detection": {
+    "U40": {
+      "fallen_recall": 0.6758169934640523,
+      "not_fallen_recall": 0.45169082125603865,
+      "unmatched_boxes_per_image": 0.04425531914893617,
+      "boxes_on_images_without_people": 0,
+      "fallen_recall_by_split": {
+        "split12": 0.739413680781759,
+        "split13": 0.41721854304635764
+      },
+      "not_fallen_recall_by_split": {
+        "split12": 0.75,
+        "split13": 0.44878048780487806
+      },
+      "unmatched_boxes_per_image_by_split": {
+        "split12": 0.026058631921824105,
+        "split13": 0.06417112299465241
+      }
+    },
+    "U30": {
+      "fallen_recall": 0.7450980392156863,
+      "not_fallen_recall": 0.5048309178743962,
+      "unmatched_boxes_per_image": 0.05787234042553192,
+      "boxes_on_images_without_people": 0,
+      "fallen_recall_by_split": {
+        "split12": 0.7947882736156352,
+        "split13": 0.543046357615894
+      },
+      "not_fallen_recall_by_split": {
+        "split12": 1.0,
+        "split13": 0.5
+      },
+      "unmatched_boxes_per_image_by_split": {
+        "split12": 0.03257328990228013,
+        "split13": 0.0855614973262032
+      }
+    },
+    "U25": {
+      "fallen_recall": 0.7751633986928105,
+      "not_fallen_recall": 0.538647342995169,
+      "unmatched_boxes_per_image": 0.07659574468085106,
+      "boxes_on_images_without_people": 0,
+      "fallen_recall_by_split": {
+        "split12": 0.8208469055374593,
+        "split13": 0.5894039735099338
+      },
+      "not_fallen_recall_by_split": {
+        "split12": 1.0,
+        "split13": 0.5341463414634147
+      },
+      "unmatched_boxes_per_image_by_split": {
+        "split12": 0.043973941368078175,
+        "split13": 0.11229946524064172
+      }
+    },
+    "U20": {
+      "fallen_recall": 0.8065359477124183,
+      "not_fallen_recall": 0.5676328502415459,
+      "unmatched_boxes_per_image": 0.09787234042553192,
+      "boxes_on_images_without_people": 0,
+      "fallen_recall_by_split": {
+        "split12": 0.8469055374592834,
+        "split13": 0.6423841059602649
+      },
+      "not_fallen_recall_by_split": {
+        "split12": 1.0,
+        "split13": 0.5634146341463414
+      },
+      "unmatched_boxes_per_image_by_split": {
+        "split12": 0.05863192182410423,
+        "split13": 0.1408199643493761
+      }
+    },
+    "U15": {
+      "fallen_recall": 0.8496732026143791,
+      "not_fallen_recall": 0.5893719806763285,
+      "unmatched_boxes_per_image": 0.12170212765957447,
+      "boxes_on_images_without_people": 0,
+      "fallen_recall_by_split": {
+        "split12": 0.8827361563517915,
+        "split13": 0.7152317880794702
+      },
+      "not_fallen_recall_by_split": {
+        "split12": 1.0,
+        "split13": 0.5853658536585366
+      },
+      "unmatched_boxes_per_image_by_split": {
+        "split12": 0.07654723127035831,
+        "split13": 0.1711229946524064
+      }
+    },
+    "U10": {
+      "fallen_recall": 0.8901960784313725,
+      "not_fallen_recall": 0.6594202898550725,
+      "unmatched_boxes_per_image": 0.1804255319148936,
+      "boxes_on_images_without_people": 0,
+      "fallen_recall_by_split": {
+        "split12": 0.9201954397394136,
+        "split13": 0.7682119205298014
+      },
+      "not_fallen_recall_by_split": {
+        "split12": 1.0,
+        "split13": 0.6560975609756098
+      },
+      "unmatched_boxes_per_image_by_split": {
+        "split12": 0.11400651465798045,
+        "split13": 0.2531194295900178
+      }
+    },
+    "recall_differences": {
+      "U30 - U40": {
+        "fallen": {
+          "gain": 0.06928104575163396,
+          "interval_95": [
+            0.052151238591916615,
+            0.08784189189189186
+          ]
+        },
+        "not_fallen": {
+          "gain": 0.0531400966183575,
+          "interval_95": [
+            0.03270502336448598,
+            0.07638927902621723
+          ]
+        }
+      },
+      "U25 - U40": {
+        "fallen": {
+          "gain": 0.09934640522875815,
+          "interval_95": [
+            0.07874015748031493,
+            0.12071903978209735
+          ]
+        },
+        "not_fallen": {
+          "gain": 0.08695652173913038,
+          "interval_95": [
+            0.05999880095923256,
+            0.11611522849215686
+          ]
+        }
+      },
+      "U20 - U40": {
+        "fallen": {
+          "gain": 0.130718954248366,
+          "interval_95": [
+            0.1078295933847924,
+            0.15546991655687303
+          ]
+        },
+        "not_fallen": {
+          "gain": 0.1159420289855072,
+          "interval_95": [
+            0.08515815085158152,
+            0.14908411094412422
+          ]
+        }
+      },
+      "U15 - U40": {
+        "fallen": {
+          "gain": 0.17385620915032673,
+          "interval_95": [
+            0.148040051372725,
+            0.19946808510638292
+          ]
+        },
+        "not_fallen": {
+          "gain": 0.1376811594202898,
+          "interval_95": [
+            0.10485342343855979,
+            0.17266233405028547
+          ]
+        }
+      },
+      "U10 - U40": {
+        "fallen": {
+          "gain": 0.21437908496732017,
+          "interval_95": [
+            0.1858055590972842,
+            0.24242932000974896
+          ]
+        },
+        "not_fallen": {
+          "gain": 0.20772946859903385,
+          "interval_95": [
+            0.16588757363688708,
+            0.24944221967963376
+          ]
+        }
+      }
+    }
+  },
+  "labels_without_image": 26,
+  "note": "Detection only. Frames come from short sequences with few actors, so the image bootstrap understates uncertainty."
+}

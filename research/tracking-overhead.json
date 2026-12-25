@@ -1,0 +1,27 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.14",
+  "scope": "Synthetic ByteTrack + observed-duration update; excludes detection, camera, render, startup. Not field accuracy.",
+  "frames_per_case": 500,
+  "warmup_frames": 30,
+  "cases": [
+    {
+      "people": 1,
+      "p50_ms": 0.13837500227964483,
+      "p99_ms": 0.22022907949576614,
+      "max_ms": 0.2770409992081113
+    },
+    {
+      "people": 10,
+      "p50_ms": 0.4321670003264444,
+      "p99_ms": 0.5712388419124181,
+      "max_ms": 0.6244169999263249
+    },
+    {
+      "people": 50,
+      "p50_ms": 1.6443124986835755,
+      "p99_ms": 1.9718934194679603,
+      "max_ms": 2.107291998981964
+    }
+  ]
+}

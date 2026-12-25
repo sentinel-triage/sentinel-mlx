@@ -1,0 +1,334 @@
+{
+  "status": "frozen before test was opened for any variant of this work",
+  "criterion": "highest mean validation macro F1 over seeds 42-46",
+  "protocol_sha256": "94270cb6f0262ca88db11121facd8ee0c0c1df6ed16388e828d0039be6044a8f",
+  "existing_head": {
+    "macro_f1_mean": 0.8544838992825143,
+    "macro_f1_sd": 0.003205311656247458,
+    "runs": [
+      {
+        "seed": 42,
+        "macro_f1": 0.8497818253729772,
+        "best_epoch": 11,
+        "teacher": null
+      },
+      {
+        "seed": 43,
+        "macro_f1": 0.854494676905873,
+        "best_epoch": 23,
+        "teacher": null
+      },
+      {
+        "seed": 44,
+        "macro_f1": 0.8533162437024884,
+        "best_epoch": 21,
+        "teacher": null
+      },
+      {
+        "seed": 45,
+        "macro_f1": 0.8578926444551747,
+        "best_epoch": 15,
+        "teacher": null
+      },
+      {
+        "seed": 46,
+        "macro_f1": 0.8569341059760582,
+        "best_epoch": 22,
+        "teacher": null
+      }
+    ]
+  },
+  "alpha_0_reproduction": [
+    {
+      "seed": 42,
+      "existing": 0.8497818253729772,
+      "retrained": 0.8497818253729772,
+      "same_best_epoch": true,
+      "same_weights": true
+    },
+    {
+      "seed": 43,
+      "existing": 0.854494676905873,
+      "retrained": 0.854494676905873,
+      "same_best_epoch": true,
+      "same_weights": true
+    },
+    {
+      "seed": 44,
+      "existing": 0.8533162437024884,
+      "retrained": 0.8533162437024884,
+      "same_best_epoch": true,
+      "same_weights": true
+    },
+    {
+      "seed": 45,
+      "existing": 0.8578926444551747,
+      "retrained": 0.8578926444551747,
+      "same_best_epoch": true,
+      "same_weights": true
+    },
+    {
+      "seed": 46,
+      "existing": 0.8569341059760582,
+      "retrained": 0.8569341059760582,
+      "same_best_epoch": true,
+      "same_weights": true
+    }
+  ],
+  "candidates": {
+    "a0.5-t1": {
+      "alpha": 0.5,
+      "temperature": 1.0,
+      "macro_f1_mean": 0.8523867352344482,
+      "macro_f1_sd": 0.005478729630108511,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.8575377633055932,
+          "best_epoch": 21,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 0.5,
+            "temperature": 1.0
+          }
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.8503104198668715,
+          "best_epoch": 23,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 0.5,
+            "temperature": 1.0
+          }
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.8532241232155191,
+          "best_epoch": 27,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 0.5,
+            "temperature": 1.0
+          }
+        },
+        {
+          "seed": 45,
+          "macro_f1": 0.8440719014695809,
+          "best_epoch": 30,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 0.5,
+            "temperature": 1.0
+          }
+        },
+        {
+          "seed": 46,
+          "macro_f1": 0.8567894683146766,
+          "best_epoch": 12,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 0.5,
+            "temperature": 1.0
+          }
+        }
+      ]
+    },
+    "a0.5-t3": {
+      "alpha": 0.5,
+      "temperature": 3.0,
+      "macro_f1_mean": 0.847590020631816,
+      "macro_f1_sd": 0.003505264361112867,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.8486552599070766,
+          "best_epoch": 23,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 0.5,
+            "temperature": 3.0
+          }
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.8472490374331906,
+          "best_epoch": 23,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 0.5,
+            "temperature": 3.0
+          }
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.8475490771320595,
+          "best_epoch": 24,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 0.5,
+            "temperature": 3.0
+          }
+        },
+        {
+          "seed": 45,
+          "macro_f1": 0.8423666958631941,
+          "best_epoch": 17,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 0.5,
+            "temperature": 3.0
+          }
+        },
+        {
+          "seed": 46,
+          "macro_f1": 0.8521300328235594,
+          "best_epoch": 8,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 0.5,
+            "temperature": 3.0
+          }
+        }
+      ]
+    },
+    "a1-t1": {
+      "alpha": 1.0,
+      "temperature": 1.0,
+      "macro_f1_mean": 0.849553000082496,
+      "macro_f1_sd": 0.0063410295689025325,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.8472064839822016,
+          "best_epoch": 29,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 1.0,
+            "temperature": 1.0
+          }
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.8481949966425931,
+          "best_epoch": 23,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 1.0,
+            "temperature": 1.0
+          }
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.8603489264823895,
+          "best_epoch": 22,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 1.0,
+            "temperature": 1.0
+          }
+        },
+        {
+          "seed": 45,
+          "macro_f1": 0.8484350796295901,
+          "best_epoch": 15,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 1.0,
+            "temperature": 1.0
+          }
+        },
+        {
+          "seed": 46,
+          "macro_f1": 0.8435795136757053,
+          "best_epoch": 30,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 1.0,
+            "temperature": 1.0
+          }
+        }
+      ]
+    },
+    "a1-t3": {
+      "alpha": 1.0,
+      "temperature": 3.0,
+      "macro_f1_mean": 0.8389538277820734,
+      "macro_f1_sd": 0.006401717558004983,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.8335682686556734,
+          "best_epoch": 11,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 1.0,
+            "temperature": 3.0
+          }
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.8430654495674754,
+          "best_epoch": 28,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 1.0,
+            "temperature": 3.0
+          }
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.8366592952088908,
+          "best_epoch": 23,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 1.0,
+            "temperature": 3.0
+          }
+        },
+        {
+          "seed": 45,
+          "macro_f1": 0.8334446958395029,
+          "best_epoch": 28,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 1.0,
+            "temperature": 3.0
+          }
+        },
+        {
+          "seed": 46,
+          "macro_f1": 0.8480314296388243,
+          "best_epoch": 25,
+          "teacher": {
+            "file": "teacher-targets.npz",
+            "sha256": "050b778b5f0be014af638d2228a2b31dec5f8c4f01908186e082ebbab37ac486",
+            "alpha": 1.0,
+            "temperature": 3.0
+          }
+        }
+      ]
+    }
+  },
+  "selected": "a0.5-t1",
+  "selected_minus_existing_validation": -0.002097164048066147
+}

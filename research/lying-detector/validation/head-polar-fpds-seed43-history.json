@@ -1,0 +1,67 @@
+{
+  "sources": [
+    "polar",
+    "fpds"
+  ],
+  "scope": "head",
+  "seed": 43,
+  "epochs": 8,
+  "batch": 16,
+  "learning_rate": 0.000119,
+  "weight_decay": 0.000125,
+  "records": 25104,
+  "steps": 5424,
+  "minutes": 71.61782510833194,
+  "features_unchanged": true,
+  "batch_norm_statistics_unchanged": true,
+  "history": [
+    {
+      "epoch": 1,
+      "images": 10852,
+      "loss": 32.363850466972956,
+      "seconds": 596.2096168331336
+    },
+    {
+      "epoch": 2,
+      "images": 10852,
+      "loss": 30.823415739346395,
+      "seconds": 530.3815958751366
+    },
+    {
+      "epoch": 3,
+      "images": 10852,
+      "loss": 30.209909517856474,
+      "seconds": 543.107217916986
+    },
+    {
+      "epoch": 4,
+      "images": 10852,
+      "loss": 30.194770056237864,
+      "seconds": 524.435882957885
+    },
+    {
+      "epoch": 5,
+      "images": 10852,
+      "loss": 29.6807117827874,
+      "seconds": 524.3025345420465
+    },
+    {
+      "epoch": 6,
+      "images": 10852,
+      "loss": 29.480814297993977,
+      "seconds": 526.0985520838294
+    },
+    {
+      "epoch": 7,
+      "images": 10852,
+      "loss": 29.266282368550257,
+      "seconds": 528.4605800418649
+    },
+    {
+      "epoch": 8,
+      "images": 10852,
+      "loss": 29.309909575808366,
+      "seconds": 524.0092820839491
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "sources": [
+    "polar"
+  ],
+  "scope": "head",
+  "seed": 42,
+  "epochs": 8,
+  "batch": 16,
+  "learning_rate": 0.000119,
+  "weight_decay": 0.000125,
+  "records": 20942,
+  "steps": 3344,
+  "minutes": 48.23075163888667,
+  "features_unchanged": true,
+  "batch_norm_statistics_unchanged": true,
+  "history": [
+    {
+      "epoch": 1,
+      "images": 6690,
+      "loss": 35.311385597338514,
+      "seconds": 359.2576415420044
+    },
+    {
+      "epoch": 2,
+      "images": 6690,
+      "loss": 33.76681142560603,
+      "seconds": 338.81974625005387
+    },
+    {
+      "epoch": 3,
+      "images": 6690,
+      "loss": 33.349646782760985,
+      "seconds": 377.9135495419614
+    },
+    {
+      "epoch": 4,
+      "images": 6690,
+      "loss": 32.99986632588948,
+      "seconds": 352.7744679581374
+    },
+    {
+      "epoch": 5,
+      "images": 6690,
+      "loss": 32.75008716765773,
+      "seconds": 348.6044159999583
+    },
+    {
+      "epoch": 6,
+      "images": 6690,
+      "loss": 32.6431332090825,
+      "seconds": 335.33908454189077
+    },
+    {
+      "epoch": 7,
+      "images": 6690,
+      "loss": 32.436562309995224,
+      "seconds": 379.1691652080044
+    },
+    {
+      "epoch": 8,
+      "images": 6690,
+      "loss": 32.58939995377828,
+      "seconds": 401.89853766700253
+    }
+  ]
+}

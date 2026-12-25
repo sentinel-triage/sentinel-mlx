@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-09",
+  "method": "The author checked nine split-5 test frames, chosen earlier from not fallen people the pose model missed at 0.40, against the AI assistant's description. The check was not blind: one of the options offered was that description. Options were: upright at the far end of a corridor, something else, unclear.",
+  "frames": [
+    "split5/split5_002",
+    "split5/split5_150",
+    "split5/split5_216",
+    "split5/split5_285",
+    "split5/split5_310",
+    "split5/split5_328",
+    "split5/split5_442",
+    "split5/split5_487",
+    "split5/split5_518"
+  ],
+  "upright_at_far_end_of_corridor": 9,
+  "something_else": 0,
+  "unclear": 0
+}

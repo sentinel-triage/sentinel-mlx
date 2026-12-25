@@ -1,0 +1,31 @@
+{
+  "option": "U40",
+  "annotated_boxes": 72523,
+  "recall_iou_0_5": 0.05365194490023854,
+  "annotated_box_holding_a_detection": 0.08499372612826275,
+  "detections": 6922,
+  "detections_mostly_inside_an_annotated_box": 0.9900317827217567,
+  "by_box_size_in_input_pixels": {
+    "0-16": {
+      "boxes": 28198,
+      "recall_iou_0_5": 0.0016313213703099511,
+      "holding_a_detection": 0.0016667848783601673
+    },
+    "16-32": {
+      "boxes": 22293,
+      "recall_iou_0_5": 0.04351141613959539,
+      "holding_a_detection": 0.05494998430000449
+    },
+    "32-64": {
+      "boxes": 18415,
+      "recall_iou_0_5": 0.11778441487917458,
+      "holding_a_detection": 0.19761064349714907
+    },
+    "64-inf": {
+      "boxes": 3617,
+      "recall_iou_0_5": 0.19518938346696157,
+      "holding_a_detection": 0.3464196848216754
+    }
+  },
+  "note": "Holding a detection means at least half of some detection lies inside the annotated box: a lenient upper bound, not a recall."
+}

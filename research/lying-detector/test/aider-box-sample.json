@@ -1,0 +1,39 @@
+{
+  "method": "48 boxes drawn at random (numpy seed 2026) from the 2,239 boxes of the fine-tuned detector, seed 42, threshold 0.10, on AIDER. Inspected by the AI assistant; a rough count, not an annotation. See author_recount for the author's count of the same boxes.",
+  "people": [5, 7, 9, 11, 12, 15, 16, 19, 25, 28, 29, 31, 33, 36, 39, 42, 44],
+  "not_people": [0, 1, 2, 3, 4, 6, 8, 10, 13, 20, 21, 26, 27, 30, 32, 35, 37, 41, 43, 46, 47],
+  "unclear": [14, 17, 18, 22, 23, 24, 34, 38, 40, 45],
+  "counts": {"people": 17, "not_people": 21, "unclear": 10},
+  "fire_scenes": {"sampled": 7, "flames_or_fire": 5, "people": 2},
+  "not_people_examples": "flames, cars, rubble, map-like aerial views, buildings, a shadow, a lion, a floating boom",
+  "author_recount": {
+    "date": "2026-11-09",
+    "method": "The author labeled the same 48 boxes, in the same order, on a page that hid the scene, the score and the assistant's labels.",
+    "legend": {
+      "P": "person",
+      "F": "flames",
+      "O": "something else",
+      "U": "unclear"
+    },
+    "labels": "FOFOOPPPOPOPPFFPPFOPOFFFPPOOPPOPFPOOPOOPOFPOPFPO",
+    "counts": {
+      "people": 20,
+      "flames": 11,
+      "something_else": 17,
+      "unclear": 0
+    },
+    "fire_scenes": {
+      "sampled": 7,
+      "flames": 5,
+      "people": 2
+    },
+    "agreement_with_assistant": {
+      "classified_by_assistant": 38,
+      "agree": 36,
+      "assistant_said_not_person_author_said_person": 2,
+      "assistant_unclear": 10,
+      "assistant_unclear_author_not_person": 9,
+      "assistant_unclear_author_person": 1
+    }
+  }
+}

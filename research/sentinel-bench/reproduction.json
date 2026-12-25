@@ -1,0 +1,808 @@
+{
+  "benchmark_version": "0.1.0",
+  "checks": 72,
+  "failed": 0,
+  "note": "Each baseline score recomputed by the shipped evaluator, against the value the study reported.",
+  "details": [
+    {
+      "check": "efpds_test U40 fallen_recall",
+      "study": 0.5498721227621484,
+      "benchmark": 0.5498721227621484,
+      "equal": true
+    },
+    {
+      "check": "efpds_test U40 not_fallen_recall",
+      "study": 0.8903614457831325,
+      "benchmark": 0.8903614457831325,
+      "equal": true
+    },
+    {
+      "check": "efpds_test U40 unmatched_boxes_per_image",
+      "study": 0.050359712230215826,
+      "benchmark": 0.050359712230215826,
+      "equal": true
+    },
+    {
+      "check": "efpds_test U40 boxes_on_images_without_people",
+      "study": 0,
+      "benchmark": 0,
+      "equal": true
+    },
+    {
+      "check": "efpds_test U40 fallen_recall_by_split",
+      "study": {
+        "split4": 0.5288461538461539,
+        "split5": 0.4489795918367347,
+        "split6": 0.6904761904761905,
+        "split7": 0.6,
+        "split8": 0.5524861878453039
+      },
+      "benchmark": {
+        "split4": 0.5288461538461539,
+        "split5": 0.4489795918367347,
+        "split6": 0.6904761904761905,
+        "split7": 0.6,
+        "split8": 0.5524861878453039
+      },
+      "equal": true
+    },
+    {
+      "check": "efpds_test U15 fallen_recall",
+      "study": 0.6624040920716112,
+      "benchmark": 0.6624040920716112,
+      "equal": true
+    },
+    {
+      "check": "efpds_test U15 not_fallen_recall",
+      "study": 0.9409638554216867,
+      "benchmark": 0.9409638554216867,
+      "equal": true
+    },
+    {
+      "check": "efpds_test U15 unmatched_boxes_per_image",
+      "study": 0.17985611510791366,
+      "benchmark": 0.17985611510791366,
+      "equal": true
+    },
+    {
+      "check": "efpds_test U15 boxes_on_images_without_people",
+      "study": 1,
+      "benchmark": 1,
+      "equal": true
+    },
+    {
+      "check": "efpds_test U15 fallen_recall_by_split",
+      "study": {
+        "split4": 0.5961538461538461,
+        "split5": 0.4897959183673469,
+        "split6": 0.7142857142857143,
+        "split7": 0.7333333333333333,
+        "split8": 0.7292817679558011
+      },
+      "benchmark": {
+        "split4": 0.5961538461538461,
+        "split5": 0.4897959183673469,
+        "split6": 0.7142857142857143,
+        "split7": 0.7333333333333333,
+        "split8": 0.7292817679558011
+      },
+      "equal": true
+    },
+    {
+      "check": "efpds_test R30 fallen_recall",
+      "study": 0.9156010230179028,
+      "benchmark": 0.9156010230179028,
+      "equal": true
+    },
+    {
+      "check": "efpds_test R30 not_fallen_recall",
+      "study": 0.9518072289156626,
+      "benchmark": 0.9518072289156626,
+      "equal": true
+    },
+    {
+      "check": "efpds_test R30 unmatched_boxes_per_image",
+      "study": 0.08016443987667009,
+      "benchmark": 0.08016443987667009,
+      "equal": true
+    },
+    {
+      "check": "efpds_test R30 boxes_on_images_without_people",
+      "study": 1,
+      "benchmark": 1,
+      "equal": true
+    },
+    {
+      "check": "efpds_test R30 fallen_recall_by_split",
+      "study": {
+        "split4": 1.0,
+        "split5": 0.8571428571428571,
+        "split6": 1.0,
+        "split7": 0.8666666666666667,
+        "split8": 0.8674033149171271
+      },
+      "benchmark": {
+        "split4": 1.0,
+        "split5": 0.8571428571428571,
+        "split6": 1.0,
+        "split7": 0.8666666666666667,
+        "split8": 0.8674033149171271
+      },
+      "equal": true
+    },
+    {
+      "check": "efpds_test R25 fallen_recall",
+      "study": 0.9309462915601023,
+      "benchmark": 0.9309462915601023,
+      "equal": true
+    },
+    {
+      "check": "efpds_test R25 not_fallen_recall",
+      "study": 0.9590361445783132,
+      "benchmark": 0.9590361445783132,
+      "equal": true
+    },
+    {
+      "check": "efpds_test R25 unmatched_boxes_per_image",
+      "study": 0.09455292908530319,
+      "benchmark": 0.09455292908530319,
+      "equal": true
+    },
+    {
+      "check": "efpds_test R25 boxes_on_images_without_people",
+      "study": 2,
+      "benchmark": 2,
+      "equal": true
+    },
+    {
+      "check": "efpds_test R25 fallen_recall_by_split",
+      "study": {
+        "split4": 1.0,
+        "split5": 0.8571428571428571,
+        "split6": 1.0,
+        "split7": 0.8666666666666667,
+        "split8": 0.9005524861878453
+      },
+      "benchmark": {
+        "split4": 1.0,
+        "split5": 0.8571428571428571,
+        "split6": 1.0,
+        "split7": 0.8666666666666667,
+        "split8": 0.9005524861878453
+      },
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed42 fallen_recall",
+      "study": 0.8491048593350383,
+      "benchmark": 0.8491048593350383,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed42 not_fallen_recall",
+      "study": 0.9144578313253012,
+      "benchmark": 0.9144578313253012,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed42 unmatched_boxes_per_image",
+      "study": 0.1366906474820144,
+      "benchmark": 0.1366906474820144,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed42 boxes_on_images_without_people",
+      "study": 1,
+      "benchmark": 1,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed42 fallen_recall_by_split",
+      "study": {
+        "split4": 0.6634615384615384,
+        "split5": 0.8367346938775511,
+        "split6": 1.0,
+        "split7": 0.9333333333333333,
+        "split8": 0.9171270718232044
+      },
+      "benchmark": {
+        "split4": 0.6634615384615384,
+        "split5": 0.8367346938775511,
+        "split6": 1.0,
+        "split7": 0.9333333333333333,
+        "split8": 0.9171270718232044
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10_seed42 recall",
+      "study": {
+        "lying": 0.9258160237388724,
+        "sitting": 0.9816779170684667,
+        "standing": 0.9914163090128756,
+        "other": 0.9854743531547889
+      },
+      "benchmark": {
+        "lying": 0.9258160237388724,
+        "sitting": 0.9816779170684667,
+        "standing": 0.9914163090128756,
+        "other": 0.9854743531547889
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10_seed42 unmatched",
+      "study": 0.11178890622783373,
+      "benchmark": 0.11178890622783373,
+      "equal": true
+    },
+    {
+      "check": "aider FT10_seed42 all_scenes",
+      "study": {
+        "boxes_per_image": 0.3480491217161511,
+        "images_with_a_box": 0.19835224623037462
+      },
+      "benchmark": {
+        "boxes_per_image": 0.3480491217161511,
+        "images_with_a_box": 0.19835224623037462
+      },
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed43 fallen_recall",
+      "study": 0.8465473145780051,
+      "benchmark": 0.8465473145780051,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed43 not_fallen_recall",
+      "study": 0.8951807228915662,
+      "benchmark": 0.8951807228915662,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed43 unmatched_boxes_per_image",
+      "study": 0.144912641315519,
+      "benchmark": 0.144912641315519,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed43 boxes_on_images_without_people",
+      "study": 2,
+      "benchmark": 2,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed43 fallen_recall_by_split",
+      "study": {
+        "split4": 0.6538461538461539,
+        "split5": 0.8367346938775511,
+        "split6": 1.0,
+        "split7": 0.9333333333333333,
+        "split8": 0.9171270718232044
+      },
+      "benchmark": {
+        "split4": 0.6538461538461539,
+        "split5": 0.8367346938775511,
+        "split6": 1.0,
+        "split7": 0.9333333333333333,
+        "split8": 0.9171270718232044
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10_seed43 recall",
+      "study": {
+        "lying": 0.9213649851632048,
+        "sitting": 0.9807135969141755,
+        "standing": 0.990343347639485,
+        "other": 0.9859282796187018
+      },
+      "benchmark": {
+        "lying": 0.9213649851632048,
+        "sitting": 0.9807135969141755,
+        "standing": 0.990343347639485,
+        "other": 0.9859282796187018
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10_seed43 unmatched",
+      "study": 0.11150517803943821,
+      "benchmark": 0.11150517803943821,
+      "equal": true
+    },
+    {
+      "check": "aider FT10_seed43 all_scenes",
+      "study": {
+        "boxes_per_image": 0.3144722524483134,
+        "images_with_a_box": 0.19726410694854657
+      },
+      "benchmark": {
+        "boxes_per_image": 0.3144722524483134,
+        "images_with_a_box": 0.19726410694854657
+      },
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed44 fallen_recall",
+      "study": 0.8491048593350383,
+      "benchmark": 0.8491048593350383,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed44 not_fallen_recall",
+      "study": 0.927710843373494,
+      "benchmark": 0.927710843373494,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed44 unmatched_boxes_per_image",
+      "study": 0.19938335046248715,
+      "benchmark": 0.19938335046248715,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed44 boxes_on_images_without_people",
+      "study": 3,
+      "benchmark": 3,
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10_seed44 fallen_recall_by_split",
+      "study": {
+        "split4": 0.6538461538461539,
+        "split5": 0.7959183673469388,
+        "split6": 1.0,
+        "split7": 1.0,
+        "split8": 0.9281767955801105
+      },
+      "benchmark": {
+        "split4": 0.6538461538461539,
+        "split5": 0.7959183673469388,
+        "split6": 1.0,
+        "split7": 1.0,
+        "split8": 0.9281767955801105
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10_seed44 recall",
+      "study": {
+        "lying": 0.9287833827893175,
+        "sitting": 0.9797492767598843,
+        "standing": 0.990343347639485,
+        "other": 0.9857013163867453
+      },
+      "benchmark": {
+        "lying": 0.9287833827893175,
+        "sitting": 0.9797492767598843,
+        "standing": 0.990343347639485,
+        "other": 0.9857013163867453
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10_seed44 unmatched",
+      "study": 0.11845651865512839,
+      "benchmark": 0.11845651865512839,
+      "equal": true
+    },
+    {
+      "check": "aider FT10_seed44 all_scenes",
+      "study": {
+        "boxes_per_image": 0.37463080988652264,
+        "images_with_a_box": 0.2030157002953521
+      },
+      "benchmark": {
+        "boxes_per_image": 0.37463080988652264,
+        "images_with_a_box": 0.2030157002953521
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test U40 recall",
+      "study": {
+        "lying": 0.8011869436201781,
+        "sitting": 0.9585342333654774,
+        "standing": 0.9774678111587983,
+        "other": 0.9636858828869723
+      },
+      "benchmark": {
+        "lying": 0.8011869436201781,
+        "sitting": 0.9585342333654774,
+        "standing": 0.9774678111587983,
+        "other": 0.9636858828869723
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test U40 unmatched",
+      "study": 0.061852745070222724,
+      "benchmark": 0.061852745070222724,
+      "equal": true
+    },
+    {
+      "check": "aider U40 all_scenes",
+      "study": {
+        "boxes_per_image": 0.10212964402300638,
+        "images_with_a_box": 0.054873309497901444
+      },
+      "benchmark": {
+        "boxes_per_image": 0.10212964402300638,
+        "images_with_a_box": 0.054873309497901444
+      },
+      "equal": true
+    },
+    {
+      "check": "aider U40 collapsed_building",
+      "study": {
+        "boxes_per_image": 0.11741682974559686,
+        "images_with_a_box": 0.050880626223091974
+      },
+      "benchmark": {
+        "boxes_per_image": 0.11741682974559686,
+        "images_with_a_box": 0.050880626223091974
+      },
+      "equal": true
+    },
+    {
+      "check": "aider U40 fire",
+      "study": {
+        "boxes_per_image": 0.015355086372360844,
+        "images_with_a_box": 0.009596928982725527
+      },
+      "benchmark": {
+        "boxes_per_image": 0.015355086372360844,
+        "images_with_a_box": 0.009596928982725527
+      },
+      "equal": true
+    },
+    {
+      "check": "aider U40 flooded_areas",
+      "study": {
+        "boxes_per_image": 0.019011406844106463,
+        "images_with_a_box": 0.009505703422053232
+      },
+      "benchmark": {
+        "boxes_per_image": 0.019011406844106463,
+        "images_with_a_box": 0.009505703422053232
+      },
+      "equal": true
+    },
+    {
+      "check": "aider U40 normal",
+      "study": {
+        "boxes_per_image": 0.06947608200455581,
+        "images_with_a_box": 0.04646924829157175
+      },
+      "benchmark": {
+        "boxes_per_image": 0.06947608200455581,
+        "images_with_a_box": 0.04646924829157175
+      },
+      "equal": true
+    },
+    {
+      "check": "aider U40 traffic_incident",
+      "study": {
+        "boxes_per_image": 0.5649484536082474,
+        "images_with_a_box": 0.2329896907216495
+      },
+      "benchmark": {
+        "boxes_per_image": 0.5649484536082474,
+        "images_with_a_box": 0.2329896907216495
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test R30 recall",
+      "study": {
+        "lying": 0.8946587537091988,
+        "sitting": 0.9652844744455159,
+        "standing": 0.9796137339055794,
+        "other": 0.9757149341806627
+      },
+      "benchmark": {
+        "lying": 0.8946587537091988,
+        "sitting": 0.9652844744455159,
+        "standing": 0.9796137339055794,
+        "other": 0.9757149341806627
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test R30 unmatched",
+      "study": 0.1529294935451837,
+      "benchmark": 0.1529294935451837,
+      "equal": true
+    },
+    {
+      "check": "aider R30 all_scenes",
+      "study": {
+        "boxes_per_image": 0.19804134929270947,
+        "images_with_a_box": 0.10928027358930514
+      },
+      "benchmark": {
+        "boxes_per_image": 0.19804134929270947,
+        "images_with_a_box": 0.10928027358930514
+      },
+      "equal": true
+    },
+    {
+      "check": "aider R30 collapsed_building",
+      "study": {
+        "boxes_per_image": 0.2328767123287671,
+        "images_with_a_box": 0.11154598825831702
+      },
+      "benchmark": {
+        "boxes_per_image": 0.2328767123287671,
+        "images_with_a_box": 0.11154598825831702
+      },
+      "equal": true
+    },
+    {
+      "check": "aider R30 fire",
+      "study": {
+        "boxes_per_image": 0.09404990403071017,
+        "images_with_a_box": 0.07869481765834933
+      },
+      "benchmark": {
+        "boxes_per_image": 0.09404990403071017,
+        "images_with_a_box": 0.07869481765834933
+      },
+      "equal": true
+    },
+    {
+      "check": "aider R30 flooded_areas",
+      "study": {
+        "boxes_per_image": 0.08555133079847908,
+        "images_with_a_box": 0.058935361216730035
+      },
+      "benchmark": {
+        "boxes_per_image": 0.08555133079847908,
+        "images_with_a_box": 0.058935361216730035
+      },
+      "equal": true
+    },
+    {
+      "check": "aider R30 normal",
+      "study": {
+        "boxes_per_image": 0.1387243735763098,
+        "images_with_a_box": 0.0888382687927107
+      },
+      "benchmark": {
+        "boxes_per_image": 0.1387243735763098,
+        "images_with_a_box": 0.0888382687927107
+      },
+      "equal": true
+    },
+    {
+      "check": "aider R30 traffic_incident",
+      "study": {
+        "boxes_per_image": 0.931958762886598,
+        "images_with_a_box": 0.37938144329896906
+      },
+      "benchmark": {
+        "boxes_per_image": 0.931958762886598,
+        "images_with_a_box": 0.37938144329896906
+      },
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10 - U40 fallen",
+      "study": {
+        "gain": 0.298380221653879,
+        "interval_95": [
+          0.2527810851035042,
+          0.34403068259893993
+        ]
+      },
+      "benchmark": {
+        "gain": 0.298380221653879,
+        "interval_95": [
+          0.2527810851035042,
+          0.34403068259893993
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10 - U40 not_fallen",
+      "study": {
+        "gain": 0.02208835341365456,
+        "interval_95": [
+          0.009030115866534929,
+          0.03562393292728516
+        ]
+      },
+      "benchmark": {
+        "gain": 0.02208835341365456,
+        "interval_95": [
+          0.009030115866534929,
+          0.03562393292728516
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10 - R30 fallen",
+      "study": {
+        "gain": -0.06734867860187543,
+        "interval_95": [
+          -0.10518378312370259,
+          -0.030224801589813114
+        ]
+      },
+      "benchmark": {
+        "gain": -0.06734867860187543,
+        "interval_95": [
+          -0.10518378312370259,
+          -0.030224801589813114
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "efpds_test FT10 - R30 not_fallen",
+      "study": {
+        "gain": -0.03935742971887557,
+        "interval_95": [
+          -0.05548808796255503,
+          -0.024099736048265492
+        ]
+      },
+      "benchmark": {
+        "gain": -0.03935742971887557,
+        "interval_95": [
+          -0.05548808796255503,
+          -0.024099736048265492
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10 - U40 lying",
+      "study": {
+        "gain": 0.12413452027695349,
+        "interval_95": [
+          0.09994948405141978,
+          0.14890277817587436
+        ]
+      },
+      "benchmark": {
+        "gain": 0.12413452027695349,
+        "interval_95": [
+          0.09994948405141978,
+          0.14890277817587436
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10 - U40 sitting",
+      "study": {
+        "gain": 0.022179363548697983,
+        "interval_95": [
+          0.013490860393327591,
+          0.03145959664910807
+        ]
+      },
+      "benchmark": {
+        "gain": 0.022179363548697983,
+        "interval_95": [
+          0.013490860393327591,
+          0.03145959664910807
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10 - U40 standing",
+      "study": {
+        "gain": 0.013233190271816797,
+        "interval_95": [
+          0.006794696024846139,
+          0.020923560653736843
+        ]
+      },
+      "benchmark": {
+        "gain": 0.013233190271816797,
+        "interval_95": [
+          0.006794696024846139,
+          0.020923560653736843
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10 - U40 other",
+      "study": {
+        "gain": 0.022015433499772974,
+        "interval_95": [
+          0.01734788901402381,
+          0.026410139385972878
+        ]
+      },
+      "benchmark": {
+        "gain": 0.022015433499772974,
+        "interval_95": [
+          0.01734788901402381,
+          0.026410139385972878
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10 - R30 lying",
+      "study": {
+        "gain": 0.030662710187932762,
+        "interval_95": [
+          0.011746365358532,
+          0.049502243285939926
+        ]
+      },
+      "benchmark": {
+        "gain": 0.030662710187932762,
+        "interval_95": [
+          0.011746365358532,
+          0.049502243285939926
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10 - R30 sitting",
+      "study": {
+        "gain": 0.015429122468659462,
+        "interval_95": [
+          0.007518735564401144,
+          0.023720883084179127
+        ]
+      },
+      "benchmark": {
+        "gain": 0.015429122468659462,
+        "interval_95": [
+          0.007518735564401144,
+          0.023720883084179127
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10 - R30 standing",
+      "study": {
+        "gain": 0.011087267525035749,
+        "interval_95": [
+          0.005066036829008799,
+          0.018393681257944966
+        ]
+      },
+      "benchmark": {
+        "gain": 0.011087267525035749,
+        "interval_95": [
+          0.005066036829008799,
+          0.018393681257944966
+        ]
+      },
+      "equal": true
+    },
+    {
+      "check": "polar_test FT10 - R30 other",
+      "study": {
+        "gain": 0.009986382206082611,
+        "interval_95": [
+          0.006427670752518241,
+          0.013493725794423693
+        ]
+      },
+      "benchmark": {
+        "gain": 0.009986382206082611,
+        "interval_95": [
+          0.006427670752518241,
+          0.013493725794423693
+        ]
+      },
+      "equal": true
+    }
+  ]
+}
